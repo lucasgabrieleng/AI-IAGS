@@ -351,6 +351,756 @@ async function startServer() {
     }
   });
 
+  // Feature 1: AI OT-CAB RFC & Rollback Package Generator (IAGS-03 / IAGS-11 / IAGS-14)
+  const RFC_DRAFT_SCHEMA = {
+    type: 'object',
+    properties: {
+      rdmCode: { type: 'string', description: 'Proposed RDM identifier (e.g., RDM-2026-0482).' },
+      title: { type: 'string', description: 'Concise formal RFC title.' },
+      changeCategory: {
+        type: 'string',
+        enum: ['Standard', 'Normal (OT-CAB)', 'Emergency'],
+      },
+      riskLevel: {
+        type: 'string',
+        enum: ['Critical', 'High', 'Medium', 'Low'],
+      },
+      maintenanceWindow: {
+        type: 'string',
+        description: 'Recommended maintenance window and priority (e.g., P6 Planned Outage Window).',
+      },
+      technicalJustification: {
+        type: 'string',
+        description: 'Technical justification referencing asset state, blast radius, CVEs, or operational need.',
+      },
+      preExecutionChecks: {
+        type: 'array',
+        items: { type: 'string' },
+        description: 'Mandatory pre-change gates (backups, off-line lab / stand-by validation, PAM approval, CMDB check).',
+      },
+      executionSteps: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            stepNumber: { type: 'string' },
+            owner: { type: 'string' },
+            duration: { type: 'string' },
+            action: { type: 'string' },
+          },
+          required: ['stepNumber', 'owner', 'duration', 'action'],
+        },
+      },
+      rollbackTrigger: {
+        type: 'string',
+        description: 'Objective technical trigger condition that mandates immediate rollback.',
+      },
+      rollbackSteps: {
+        type: 'array',
+        items: { type: 'string' },
+        description: 'Ordered rollback recovery steps respecting impacted plant RTO targets.',
+      },
+      stakeholderCommunications: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            audience: { type: 'string' },
+            timing: { type: 'string' },
+            message: { type: 'string' },
+          },
+          required: ['audience', 'timing', 'message'],
+        },
+      },
+      applicableProcedures: {
+        type: 'array',
+        items: { type: 'string' },
+        description: 'Applicable procedure codes from IAGS-01 to IAGS-15.',
+      },
+    },
+    required: [
+      'rdmCode',
+      'title',
+      'changeCategory',
+      'riskLevel',
+      'maintenanceWindow',
+      'technicalJustification',
+      'preExecutionChecks',
+      'executionSteps',
+      'rollbackTrigger',
+      'rollbackSteps',
+      'stakeholderCommunications',
+      'applicableProcedures',
+    ],
+  };
+
+  app.post('/api/ai/rfc-draft', async (req: Request, res: Response) => {
+    const body = req.body as {
+      assetTag?: string;
+      actionLabel?: string;
+      changeClassification?: string;
+      priorityWindow?: string;
+      impactedAssets?: string[];
+      impactedPlants?: { code: string; name: string; role: string; rtoHours: number }[];
+      requiredProcedures?: string[];
+      locale?: string;
+      context?: WorkspaceContextPayload;
+    };
+
+    const locale = typeof body?.locale === 'string' ? body.locale : 'en';
+    const context = body?.context && typeof body.context === 'object' ? body.context : {};
+    const lang = getLanguageName(locale);
+    const assetTag = typeof body?.assetTag === 'string' && body.assetTag.trim() ? body.assetTag.trim() : 'CLP-PROC-101';
+
+    let ai: GoogleGenAI;
+    try {
+      ai = getGeminiClient();
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+      return;
+    }
+
+    const simulationBrief = JSON.stringify(
+      {
+        targetAssetTag: assetTag,
+        proposedAction: body?.actionLabel || 'Logic / Firmware Intervention',
+        changeClassification: body?.changeClassification || 'Normal (OT-CAB)',
+        priorityWindow: body?.priorityWindow || 'P6 Planned Outage',
+        impactedAssets: body?.impactedAssets || [],
+        impactedPlants: body?.impactedPlants || [],
+        requiredProcedures: body?.requiredProcedures || ['IAGS-03'],
+      },
+      null,
+      2
+    );
+
+    const userPrompt = [
+      `Draft a formal, audit-ready OT Request for Change (RDM/RFC) and Rollback Package for the simulated industrial change below.`,
+      `Cross-reference the target asset's security gates, open CVEs, active SIEM logs, and plant RTO targets from the workspace snapshot.`,
+      `Ensure strict adherence to IAGS-03 (Change Management), IAGS-11 (Continuity/RTO), IAGS-14 (Homologation & Off-line/Stand-by Staging), and IAGS-09 (PAM window).`,
+      `Write all prose fields in ${lang}.`,
+      ``,
+      `=== SIMULATED CHANGE PARAMETERS ===`,
+      simulationBrief,
+    ].join('\n');
+
+    try {
+      const interaction = await ai.interactions.create({
+        model: MODEL_ID,
+        input: userPrompt,
+        system_instruction: buildSystemInstruction(locale, {
+          ...context,
+          focusedAssetTag: assetTag,
+        }),
+        generation_config: { thinking_level: 'low' },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: RFC_DRAFT_SCHEMA,
+        },
+        store: false,
+      });
+
+      const rawText = interaction.output_text?.trim();
+      if (!rawText) {
+        res.status(502).json({ error: 'Empty structured RFC response from Gemini API.' });
+        return;
+      }
+
+      res.json({ rfcDraft: JSON.parse(rawText), model: MODEL_ID });
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+    }
+  });
+
+  // Feature 2: AI Audit Readiness Simulator & Evidence Dossier (IAGS-02 / IAGS-10 / ISA 62443)
+  const AUDIT_READINESS_SCHEMA = {
+    type: 'object',
+    properties: {
+      auditCode: { type: 'string' },
+      readinessVerdict: {
+        type: 'string',
+        enum: ['Ready', 'Conditional', 'At Risk'],
+      },
+      executiveOutlook: {
+        type: 'string',
+        description: '2-3 sentence executive audit readiness assessment citing live workspace metrics and specific assets.',
+      },
+      predictedFindings: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            severity: { type: 'string', enum: ['Major NC', 'Minor NC', 'Observation'] },
+            assetTag: { type: 'string' },
+            procedureRef: { type: 'string' },
+            title: { type: 'string' },
+            evidenceGap: { type: 'string' },
+            recommendedAction: { type: 'string' },
+          },
+          required: ['severity', 'assetTag', 'procedureRef', 'title', 'evidenceGap', 'recommendedAction'],
+        },
+      },
+      evidenceChecklist: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            artifact: { type: 'string' },
+            sourceSystem: { type: 'string' },
+            owner: { type: 'string' },
+            status: { type: 'string', enum: ['Available', 'Incomplete', 'Missing'] },
+            procedureRef: { type: 'string' },
+          },
+          required: ['artifact', 'sourceSystem', 'owner', 'status', 'procedureRef'],
+        },
+      },
+      auditorQuestions: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            question: { type: 'string' },
+            targetRole: { type: 'string' },
+            recommendedResponse: { type: 'string' },
+            procedureRef: { type: 'string' },
+          },
+          required: ['question', 'targetRole', 'recommendedResponse', 'procedureRef'],
+        },
+      },
+    },
+    required: [
+      'auditCode',
+      'readinessVerdict',
+      'executiveOutlook',
+      'predictedFindings',
+      'evidenceChecklist',
+      'auditorQuestions',
+    ],
+  };
+
+  app.post('/api/ai/audit-readiness', async (req: Request, res: Response) => {
+    const body = req.body as {
+      auditCode?: string;
+      auditType?: string;
+      auditScope?: string;
+      procedureRef?: string;
+      locale?: string;
+      context?: WorkspaceContextPayload;
+    };
+
+    const locale = typeof body?.locale === 'string' ? body.locale : 'en';
+    const context = body?.context && typeof body.context === 'object' ? body.context : {};
+    const lang = getLanguageName(locale);
+    const auditCode = typeof body?.auditCode === 'string' && body.auditCode.trim() ? body.auditCode.trim() : 'AUD-2026-S2';
+
+    let ai: GoogleGenAI;
+    try {
+      ai = getGeminiClient();
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+      return;
+    }
+
+    const userPrompt = [
+      `Act as a Lead ISA/IEC 62443-2-1 & ISO/IEC 27001 OT Cybersecurity Auditor simulating a pre-audit readiness check for audit "${auditCode}" (${body?.auditType || 'Technical Compliance Audit'}).`,
+      `Scope: ${body?.auditScope || 'Full OT Asset Inventory, Vulnerability Management, and Governance Controls'}. Primary procedure focus: ${body?.procedureRef || 'IAGS-02 / IAGS-10'}.`,
+      `Inspect every asset's 6 security gates, ERP/CMDB sync, SIEM logging status, open CVEs & SLA burn, PLC/UPS pentest exclusions, open action plans, and SIEM incident logs in the live workspace snapshot.`,
+      `Produce: (1) overall readiness verdict, (2) 3–5 concrete predicted audit findings citing real asset tags and IAGS procedures, (3) 5–6 mandatory evidence artifacts with status, and (4) 3–4 realistic tough auditor interview questions with grounded answer guidance.`,
+      `Write all prose fields in ${lang}.`,
+    ].join('\n');
+
+    try {
+      const interaction = await ai.interactions.create({
+        model: MODEL_ID,
+        input: userPrompt,
+        system_instruction: buildSystemInstruction(locale, context),
+        generation_config: { thinking_level: 'low' },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: AUDIT_READINESS_SCHEMA,
+        },
+        store: false,
+      });
+
+      const rawText = interaction.output_text?.trim();
+      if (!rawText) {
+        res.status(502).json({ error: 'Empty audit readiness response from Gemini API.' });
+        return;
+      }
+
+      res.json({ auditReadiness: JSON.parse(rawText), model: MODEL_ID });
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+    }
+  });
+
+  // Feature 3: AI Executive Committee Minute & Governance Briefing Synthesizer (IAGS-01)
+  const COMMITTEE_BRIEF_SCHEMA = {
+    type: 'object',
+    properties: {
+      quarterLabel: { type: 'string', description: 'Suggested committee quarter/cycle label.' },
+      executiveSummary: {
+        type: 'string',
+        description: 'Concise 2-4 sentence executive governance minute summary referencing real KPIs, CVEs, and incidents.',
+      },
+      agendaHighlights: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            topic: { type: 'string' },
+            metricOrEvidence: { type: 'string' },
+            procedureRef: { type: 'string' },
+          },
+          required: ['topic', 'metricOrEvidence', 'procedureRef'],
+        },
+      },
+      keyDecisions: {
+        type: 'array',
+        items: { type: 'string' },
+        description: '4-5 formal committee resolutions ready to be recorded in the official minute.',
+      },
+      risksRequiringSignOff: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            riskTitle: { type: 'string' },
+            owner: { type: 'string' },
+            targetDeadline: { type: 'string' },
+            procedureRef: { type: 'string' },
+          },
+          required: ['riskTitle', 'owner', 'targetDeadline', 'procedureRef'],
+        },
+      },
+    },
+    required: [
+      'quarterLabel',
+      'executiveSummary',
+      'agendaHighlights',
+      'keyDecisions',
+      'risksRequiringSignOff',
+    ],
+  };
+
+  app.post('/api/ai/committee-brief', async (req: Request, res: Response) => {
+    const body = req.body as {
+      quarterHint?: string;
+      previousMinutes?: unknown[];
+      locale?: string;
+      context?: WorkspaceContextPayload;
+    };
+
+    const locale = typeof body?.locale === 'string' ? body.locale : 'en';
+    const context = body?.context && typeof body.context === 'object' ? body.context : {};
+    const lang = getLanguageName(locale);
+
+    let ai: GoogleGenAI;
+    try {
+      ai = getGeminiClient();
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+      return;
+    }
+
+    const userPrompt = [
+      `Synthesize an official Quarterly OT Governance Committee (IAGS-01) Executive Briefing and Formal Minute draft for cycle "${body?.quarterHint || 'Q4 2026'}".`,
+      `Ground every figure, risk, and resolution strictly in the live workspace state: compliant vs. non-compliant assets, ERP/CMDB/AMP sync gaps, critical/high CVEs and SLA burn (e.g., SCADA-SRV-01, OWS-OP-012), active P1 SIEM incidents, escalated SecOps action plans, and continuity/decommissioning priorities.`,
+      `Recent recorded committee minutes for continuity: ${JSON.stringify(body?.previousMinutes || []).slice(0, 2000)}`,
+      `Write all prose fields in ${lang}, using formal executive governance tone suitable for 3-year audit retention under IAGS-01.`,
+    ].join('\n');
+
+    try {
+      const interaction = await ai.interactions.create({
+        model: MODEL_ID,
+        input: userPrompt,
+        system_instruction: buildSystemInstruction(locale, context),
+        generation_config: { thinking_level: 'low' },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: COMMITTEE_BRIEF_SCHEMA,
+        },
+        store: false,
+      });
+
+      const rawText = interaction.output_text?.trim();
+      if (!rawText) {
+        res.status(502).json({ error: 'Empty committee brief response from Gemini API.' });
+        return;
+      }
+
+      res.json({ committeeBrief: JSON.parse(rawText), model: MODEL_ID });
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+    }
+  });
+
+  // Feature 4: AI Proactive OT Insights & GMUD Creation Proposals (Assets + SIEM Logs + CVEs)
+  const INSIGHTS_GMUD_SCHEMA = {
+    type: 'object',
+    properties: {
+      riskPulseSummary: {
+        type: 'string',
+        description:
+          '2-3 sentence executive synthesis of the current Cyber OT risk posture citing real assets, logs, and CVEs.',
+      },
+      insights: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            id: { type: 'string' },
+            category: {
+              type: 'string',
+              enum: ['Asset Hardening', 'SIEM Anomaly', 'Vulnerability SLA', 'Compliance Gap'],
+            },
+            severity: { type: 'string', enum: ['Critical', 'High', 'Medium'] },
+            title: { type: 'string' },
+            evidenceSummary: { type: 'string' },
+            impactedAssets: { type: 'array', items: { type: 'string' } },
+            relatedLogIds: { type: 'array', items: { type: 'string' } },
+            procedureRef: { type: 'string' },
+            recommendedNextStep: { type: 'string' },
+          },
+          required: [
+            'id',
+            'category',
+            'severity',
+            'title',
+            'evidenceSummary',
+            'impactedAssets',
+            'relatedLogIds',
+            'procedureRef',
+            'recommendedNextStep',
+          ],
+        },
+      },
+      gmudProposals: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            proposalCode: { type: 'string', description: 'Suggested GMUD/RDM draft code e.g. GMUD-2026-048.' },
+            title: { type: 'string' },
+            targetAssetTag: { type: 'string' },
+            gmudType: {
+              type: 'string',
+              enum: ['Standard', 'Normal (OT-CAB)', 'Emergency'],
+            },
+            creationStrategy: {
+              type: 'string',
+              description:
+                'Concrete guidance on HOW to structure and create this GMUD safely (e.g., phased staging off-line/stand-by, bundled outage, compensating IDMZ rule first).',
+            },
+            maintenanceWindow: { type: 'string' },
+            rtoAlignment: { type: 'string' },
+            preRequisites: { type: 'array', items: { type: 'string' } },
+            procedureRefs: { type: 'array', items: { type: 'string' } },
+          },
+          required: [
+            'proposalCode',
+            'title',
+            'targetAssetTag',
+            'gmudType',
+            'creationStrategy',
+            'maintenanceWindow',
+            'rtoAlignment',
+            'preRequisites',
+            'procedureRefs',
+          ],
+        },
+      },
+    },
+    required: ['riskPulseSummary', 'insights', 'gmudProposals'],
+  };
+
+  app.post('/api/ai/insights', async (req: Request, res: Response) => {
+    const body = req.body as {
+      scopeFilter?: string;
+      locale?: string;
+      context?: WorkspaceContextPayload;
+    };
+
+    const locale = typeof body?.locale === 'string' ? body.locale : 'pt';
+    const context = body?.context && typeof body.context === 'object' ? body.context : {};
+    const lang = getLanguageName(locale);
+    const scopeFilter =
+      typeof body?.scopeFilter === 'string' && body.scopeFilter.trim()
+        ? body.scopeFilter.trim()
+        : 'All OT Assets & SIEM Logs';
+
+    let ai: GoogleGenAI;
+    try {
+      ai = getGeminiClient();
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+      return;
+    }
+
+    const userPrompt = [
+      `Analyze the live OT workspace snapshot (focus scope: "${scopeFilter}") by cross-referencing OT assets, their 6 security gates, SIEM/Firewall/PAM/PLC logs, open CVEs, action plans, and industrial plant topology.`,
+      `Produce:`,
+      `1) A sharp executive riskPulseSummary grounded in real asset tags and log IDs.`,
+      `2) 4–5 prioritized operational insights correlating asset posture with SIEM logs, vulnerabilities, and IAGS procedures.`,
+      `3) 3–4 actionable GMUD (Change Request / RDM) creation proposals explaining *how* the OT team should structure and open each GMUD safely (classification, staging strategy under IAGS-14, compensating controls, maintenance window, plant RTO alignment under IAGS-11, and pre-requisites under IAGS-03/IAGS-09).`,
+      `Write all prose fields in ${lang}.`,
+    ].join('\n');
+
+    try {
+      const interaction = await ai.interactions.create({
+        model: MODEL_ID,
+        input: userPrompt,
+        system_instruction: buildSystemInstruction(locale, context),
+        generation_config: { thinking_level: 'low' },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: INSIGHTS_GMUD_SCHEMA,
+        },
+        store: false,
+      });
+
+      const rawText = interaction.output_text?.trim();
+      if (!rawText) {
+        res.status(502).json({ error: 'Empty structured insights response from Gemini API.' });
+        return;
+      }
+
+      const parsed = JSON.parse(rawText) as Record<string, unknown>;
+      res.json({
+        insightsReport: {
+          generatedAt: new Date().toISOString(),
+          ...parsed,
+        },
+        model: MODEL_ID,
+      });
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+    }
+  });
+
+  // Feature 5: AI Periodic OT Asset Governance Report & Dispatch (Email Digest / Webhook / Markdown)
+  const PERIODIC_REPORT_SCHEMA = {
+    type: 'object',
+    properties: {
+      periodCovered: { type: 'string' },
+      complianceHeadline: { type: 'string' },
+      executiveBrief: { type: 'string' },
+      kpiSnapshot: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            label: { type: 'string' },
+            value: { type: 'string' },
+            trendNote: { type: 'string' },
+          },
+          required: ['label', 'value', 'trendNote'],
+        },
+      },
+      assetHighlights: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            assetTag: { type: 'string' },
+            statusSummary: { type: 'string' },
+            openRisks: { type: 'string' },
+            recommendedAction: { type: 'string' },
+            procedureRef: { type: 'string' },
+          },
+          required: ['assetTag', 'statusSummary', 'openRisks', 'recommendedAction', 'procedureRef'],
+        },
+      },
+      upcomingGmuds: {
+        type: 'array',
+        items: {
+          type: 'object',
+          properties: {
+            targetAssetTag: { type: 'string' },
+            gmudSummary: { type: 'string' },
+            priority: { type: 'string' },
+          },
+          required: ['targetAssetTag', 'gmudSummary', 'priority'],
+        },
+      },
+      emailSubject: { type: 'string' },
+      emailBodyPlainText: {
+        type: 'string',
+        description: 'Ready-to-send concise plain-text email digest body summarizing the periodic report.',
+      },
+    },
+    required: [
+      'periodCovered',
+      'complianceHeadline',
+      'executiveBrief',
+      'kpiSnapshot',
+      'assetHighlights',
+      'upcomingGmuds',
+      'emailSubject',
+      'emailBodyPlainText',
+    ],
+  };
+
+  function isSafeExternalWebhookUrl(rawUrl: string): boolean {
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol !== 'https:') return false;
+      const host = parsed.hostname.toLowerCase();
+      if (
+        host === 'localhost' ||
+        host === '0.0.0.0' ||
+        host === '::1' ||
+        host.startsWith('127.') ||
+        host.startsWith('10.') ||
+        host.startsWith('192.168.') ||
+        host.startsWith('169.254.') ||
+        /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+        host.endsWith('.local') ||
+        host.endsWith('.internal')
+      ) {
+        return false;
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  app.post('/api/ai/periodic-report', async (req: Request, res: Response) => {
+    const body = req.body as {
+      reportTitle?: string;
+      cadence?: 'Daily' | 'Weekly' | 'Biweekly' | 'Monthly';
+      scopeLabel?: string;
+      recipients?: string[];
+      webhookUrl?: string;
+      locale?: string;
+      context?: WorkspaceContextPayload;
+    };
+
+    const locale = typeof body?.locale === 'string' ? body.locale : 'pt';
+    const context = body?.context && typeof body.context === 'object' ? body.context : {};
+    const lang = getLanguageName(locale);
+    const reportTitle =
+      typeof body?.reportTitle === 'string' && body.reportTitle.trim()
+        ? body.reportTitle.trim()
+        : 'Periodic OT Asset Governance Report';
+    const cadence = body?.cadence || 'Weekly';
+    const scopeLabel = body?.scopeLabel || 'All OT Assets';
+    const recipients = Array.isArray(body?.recipients)
+      ? body.recipients.filter((r) => typeof r === 'string' && r.trim().length > 0).slice(0, 15)
+      : [];
+    const webhookUrl = typeof body?.webhookUrl === 'string' ? body.webhookUrl.trim() : '';
+
+    let ai: GoogleGenAI;
+    try {
+      ai = getGeminiClient();
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+      return;
+    }
+
+    const userPrompt = [
+      `Generate a formal periodic OT Asset Governance & Cybersecurity Report titled "${reportTitle}" (Cadence: ${cadence}, Scope: ${scopeLabel}).`,
+      `Recipients: ${recipients.length ? recipients.join(', ') : 'OT Governance Committee & Automation Leads'}.`,
+      `Consolidate live asset compliance rates, ERP/CMDB sync status, SIEM telemetry coverage, open critical/high CVEs, active SIEM alerts, and upcoming GMUDs needed for the next ${cadence.toLowerCase()} cycle.`,
+      `Highlight 4–6 priority assets with concrete status, open risks, recommended actions, and IAGS procedure references, plus 3–4 upcoming GMUDs and a crisp, ready-to-send email digest.`,
+      `Write all prose fields in ${lang}.`,
+    ].join('\n');
+
+    try {
+      const interaction = await ai.interactions.create({
+        model: MODEL_ID,
+        input: userPrompt,
+        system_instruction: buildSystemInstruction(locale, context),
+        generation_config: { thinking_level: 'low' },
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: PERIODIC_REPORT_SCHEMA,
+        },
+        store: false,
+      });
+
+      const rawText = interaction.output_text?.trim();
+      if (!rawText) {
+        res.status(502).json({ error: 'Empty periodic asset report response from Gemini API.' });
+        return;
+      }
+
+      const generatedReport = {
+        reportId: `RPT-${Date.now().toString(36).toUpperCase()}`,
+        generatedAt: new Date().toISOString(),
+        reportTitle,
+        cadence,
+        scopeLabel,
+        recipients,
+        ...(JSON.parse(rawText) as Record<string, unknown>),
+      };
+
+      let webhookDelivery: {
+        attempted: boolean;
+        ok?: boolean;
+        statusCode?: number;
+        message?: string;
+      } = { attempted: false };
+
+      if (webhookUrl) {
+        if (!isSafeExternalWebhookUrl(webhookUrl)) {
+          webhookDelivery = {
+            attempted: true,
+            ok: false,
+            message: 'Webhook URL must be a public HTTPS endpoint.',
+          };
+        } else {
+          try {
+            const hookRes = await fetch(webhookUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                source: 'IAGS v2.0 Periodic Asset Report',
+                report: generatedReport,
+              }),
+              signal: AbortSignal.timeout(8000),
+            });
+            webhookDelivery = {
+              attempted: true,
+              ok: hookRes.ok,
+              statusCode: hookRes.status,
+              message: hookRes.ok
+                ? `Dispatched to webhook (HTTP ${hookRes.status}).`
+                : `Webhook responded with HTTP ${hookRes.status}.`,
+            };
+          } catch (hookErr) {
+            webhookDelivery = {
+              attempted: true,
+              ok: false,
+              message:
+                hookErr instanceof Error ? hookErr.message : 'Webhook delivery failed.',
+            };
+          }
+        }
+      }
+
+      res.json({ report: generatedReport, webhookDelivery, model: MODEL_ID });
+    } catch (err) {
+      const parsed = extractApiError(err);
+      res.status(parsed.status).json({ error: parsed.message });
+    }
+  });
+
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

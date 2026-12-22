@@ -1,6 +1,6 @@
 {
   "name": "AI IAGS - Industrial Automation Governance Studio",
-  "description": "Industrial Automation Governance Studio (IAGS) — OT cybersecurity governance platform aligned with ISA/IEC 62443-2-1 and ISO/IEC 27001, integrating 15 sanitized governance procedures, interactive dashboards, animated process flows, OT asset lifecycle control, and compliance audits. With AI tool.",
+  "description": "Industrial Automation Governance Studio (IAGS) v2.0 — Cyber OT governance platform aligned with ISA/IEC 62443-2-1 and ISO/IEC 27001, featuring a dynamic interactive dashboard, Purdue posture mapping, 15 normative procedures, proactive AI insights & GMUD proposals, automated periodic OT asset reports, SIEM correlation lab, OT-CAB RFC generator, and audit readiness simulation.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -8,30 +8,62 @@
 
 # IAGS — Industrial Automation Governance Studio (v2.0)
 
-**Industrial Automation Governance Studio (IAGS)** is a comprehensive, vendor-agnostic web platform designed to centralize, visualize, simulate, and operationalize **Operational Technology (OT) Cybersecurity and Industrial Automation Service Governance** — now enhanced in **v2.0** with an **embedded AI Cybersecurity & Automation Analyst**, an **OT Telemetry & SIEM Log Correlation Lab**, and **Structured AI Asset Diagnostics**.
+**Industrial Automation Governance Studio (IAGS) v2.0** is a comprehensive, vendor-agnostic web platform designed to centralize, visualize, simulate, and operationalize **Operational Technology (OT) Cybersecurity and Industrial Automation Service Governance**.
 
-Aligned with **ISA/IEC 62443-2-1**, **ISO/IEC 27001**, **ISO/IEC 20000**, and **ITIL v4**, IAGS transforms static industrial cybersecurity policies into an interactive studio combining real-time governance dashboards, context-aware AI investigations, animated procedure-interaction maps, Purdue-model change impact simulation, critical OT asset lifecycle tracking, vulnerability/compliance pipelines, and 15 complete normative procedures ready for audit and export.
+Aligned with **ISA/IEC 62443-2-1**, **ISO/IEC 27001**, **ISO/IEC 20000**, and **ITIL v4**, v2.0 introduces a redesigned **Cyber OT Command Architecture** featuring thematic Light & Dark schematic backdrops, a **Dynamic Interactive Dashboard** with live cross-filtering charts and Purdue-layer posture mapping, **Proactive AI Insights & GMUD Creation Proposals**, **Automated Periodic OT Asset Reports & Dispatch Center**, an **OT-CAB RFC & Rollback Generator**, an **ISA/IEC 62443 Audit Readiness Simulator**, an **Executive Committee Minute Synthesizer**, a **Docked Streaming AI Analyst**, and an **OT Telemetry & SIEM Log Correlation Lab** — all preserving 100% of the 15 normative procedures and operational governance workflows from v1.0.
 
 ---
 
-## What's New in IAGS v2.0 — Embedded OT AI Capabilities
+## What's New in IAGS v2.0
 
-- **Docked IAGS AI Analyst (Live Streaming Chat):** Toggleable right-hand analyst panel accessible from any view, grounded strictly in the live OT asset inventory, 14 multi-source SIEM/Firewall/PAM/PLC logs, CVSS vulnerabilities, action plans, plant topology, and all 15 IAGS normative procedures. Responses stream over Server-Sent Events (SSE) with clickable `IAGS-01`–`IAGS-15` procedure links and interactive OT asset tags.
-- **OT Telemetry Lab & SIEM Log Correlation (`AI · Logs & Assets`):** Dedicated investigation workspace featuring 4 pre-correlated industrial incident & readiness chains (P1 lateral probe, engineering USB/PLC upload, HMI commissioning gaps, and SCADA patching/DRP readiness), multi-dimensional log filters (asset, severity, source, protocol), and one-click AI correlation.
-- **Structured AI Diagnostic Reports & Deep Asset Diagnostics:** Generates schema-validated diagnostic reports containing Assessed Risk, Executive Summary, Root Cause Hypothesis, Chronological Correlated Evidence, Purdue Blast-Radius Assessment, Triggered/Violated IAGS Procedures, and a prioritized Remediation Plan (Immediate / Short-Term / Planned OT-CAB).
-- **Contextual AI Entry Points Across Workflows:** Launch targeted AI investigations directly from **OT Assets (CMDB)** (`Analyze Asset with AI` and `Correlate Asset Logs`) or from individual CVE rows inside **Vulnerabilities & Audits** (`AI` risk & safe patching assessment), with seamless hand-off to the docked AI chat.
-- **Built-in OT Safety Guardrails & Trilingual AI Output:** Server-side prompt grounding enforces OT rules (active pentest exclusion for PLCs/RTUs and Industrial UPS units per `IAGS-10`, 5-stage industrial patching workflow, and OT-CAB/P6 planned outage gates per `IAGS-03`) and automatically responds in the active workspace language (**PT / EN / ES**).
+### 1. Cyber OT Command Layout & Thematic Backdrops
+- **Slim Collapsible Left Navigation Rail:** Expands/collapses smoothly between icon-rail (`72px`) and labeled command-rail (`256px`), freeing canvas width for topology maps, dynamic charts, and docked AI sessions.
+- **Searchable `15 Normas` Slide-Over Drawer:** Instant access to `IAGS-01` through `IAGS-15` from any screen without cluttering the primary workspace, including one-click `.md` full compendium export.
+- **Thematic Cyber OT Schematic Backdrops:** Custom Light and Dark industrial network & Purdue-layer architectural backdrops blended behind translucent command headers and frosted glass-slate panels.
+
+### 2. Dynamic Executive Dashboard & Live Interactive Charts
+- **Live Workspace Filters & Lens Switcher:** Filter dynamically by **Asset Class** and **Compliance Status** (`All`, `Pending / Incidents`, `Compliant`) or focus by lens (`Dynamic Overview`, `AI Insights & GMUDs`, `Periodic Reports`, `Analytics & Committee`).
+- **4-Card Interactive Recharts Visualization Suite (`DynamicDashboardCharts`):**
+  - **Live 6-Gates OT Hardening Radar ↔ IAGS Domains ComposedChart:** Dynamically computes fleet adherence across all 6 OT security gates (*Homologation*, *No Default Passwords*, *OT Hardening*, *Vuln Scan*, *ERP ↔ CMDB*, *SIEM Logs*) vs. the `90%` normative target with automatic weakest-gate callout, or toggles to domain maturity bars with a `90%` reference threshold.
+  - **OT Operational Pulse (`3M | 6M | 12M` · `Area | Bar`):** Interactive gradient `AreaChart` ↔ `BarChart` tracking monthly Changes (`IAGS-03`), OT Incidents (`IAGS-04`), and SIEM Alerts (`IAGS-15`) with per-series toggle chips and live period totals.
+  - **Live Vulnerabilities SLA (`IAGS-10`) ↔ SIEM Telemetry by Source (`IAGS-15`):** Switches seamlessly between CVSS remediation SLA burn and horizontal stacked SIEM severity counts (`Critical/High` vs. `Medium/Low`) reactive to active dashboard filters.
+  - **Interactive Fleet Compliance Donut + Cross-Filtering 6-Class Table:** Click any Donut slice (`Compliant`, `Pending`, `SI Incident`) or any row in the **6 Critical Asset Classes** table to cross-filter the entire dashboard on the fly.
+- **Live Purdue Layer OT Security Posture Map:** Visualizes active assets across **Level 3.5 (IDMZ)**, **Level 3 (SCADA / Historian)**, **Level 2 (HMI / Engineering)**, and **Level 1 (PLC / RTU / UPS)** with instant asset inspection, recent SIEM logs, and one-click AI/Simulator/Lab triggers.
+
+### 3. Seven Embedded OT AI Capabilities (Server-Side Grounded)
+- **Proactive AI Insights & GMUD Creation Proposals (`POST /api/ai/insights`):** Cross-references live assets, 6 security gates, SIEM logs, and open CVEs to detect silent operational risks and propose structured **GMUD / RDM creation pathways** (*Normal*, *Emergency*, *Standard*) with pre-change checklist, rollback trigger, OT-CAB approvers, and one-click conversion into an active Action Plan / RDM.
+- **Periodic OT Asset Reports & Dispatch Center (`POST /api/ai/periodic-report`):** Configure recurring schedules (Daily, Weekly, Biweekly, Monthly) by asset scope, trigger AI-generated executive asset governance reports on demand, export as `.md` or print-ready `.html`, open pre-filled email digests, or dispatch JSON/Markdown payloads directly to an HTTPS webhook (Teams / Slack / ITSM / Automation).
+- **Docked IAGS AI Analyst (`POST /api/ai/chat` — SSE Streaming):** Context-aware OT copilot accessible from any screen, streaming responses with clickable `IAGS-01`–`IAGS-15` procedure links and OT asset tags.
+- **OT Telemetry Lab & Deep Asset Diagnostics (`POST /api/ai/analyze`):** Correlates 14 multi-source logs (`SIEM`, `Firewall`, `PAM`, `PLC Audit`, `Endpoint`, `NTP / Syslog`) across 4 pre-correlated industrial chains into schema-validated technical diagnostic dossiers.
+- **OT-CAB RFC & Rollback Package Generator (`POST /api/ai/rfc-draft`):** Integrated directly into the **Change Impact Simulator** to generate OT-CAB-ready change packages (pre-checks, P6 outage window, 5-stage patching sequence, rollback triggers, and post-change validation) with `.md` export.
+- **ISA/IEC 62443 Audit Readiness Simulator (`POST /api/ai/audit-readiness`):** Integrated into **Compliance & Audits** to score current audit readiness (`0–100`), simulate likely auditor questions, highlight missing evidence, and export an audit readiness dossier.
+- **Executive Committee Minute Synthesizer (`POST /api/ai/committee-brief`):** Synthesizes live fleet KPIs, escalated SecOps items, and prior committee history into ready-to-approve quarterly minutes with one-click saving into the 3-year controlled minutes archive.
 
 ---
 
 ## Visual Tour & Live Snapshots
 
-### Executive Dashboard — Adaptive Light & Dark Modes
-Real-time KPIs across all 15 IAGS procedures, domain adherence vs. target, operational pulse (Changes, OT Incidents & SIEM Alerts), vulnerability SLA windows, and critical asset reconciliation — with instant **PT / EN / ES** language switching, one-click **AI Analyst** panel toggle, and dedicated Light & Dark visual identities for corporate offices and 24/7 OT control rooms.
+### Executive Dashboard v2.0 — Adaptive Light & Dark Cyber OT Modes
+The new Cyber OT command workspace pairs collapsible navigation, thematic schematic backdrops, live class/status filters, KPI drill-down cards, and the dynamic Recharts suite across Light and Dark modes — with instant **PT / EN / ES** localization.
 
 | Light Mode | Dark Mode |
 | :---: | :---: |
-| ![Executive Dashboard — Light Mode](docs/screenshots/01-executive-dashboard-light.png) | ![Executive Dashboard — Dark Mode](docs/screenshots/02-executive-dashboard-dark.png) |
+| ![Executive Dashboard v2.0 — Light Mode](docs/screenshots/01-executive-dashboard-light.png) | ![Executive Dashboard v2.0 — Dark Mode](docs/screenshots/02-executive-dashboard-dark.png) |
+
+### Dynamic Interactive Charts Suite (v2.0)
+All four dashboard visualizations respond live to asset class/status filters and support direct chart-mode toggles (`Radar 6-Gates` ↔ `IAGS Domains`, `3M/6M/12M`, `Area` ↔ `Bar`, `CVEs & SLA` ↔ `SIEM Logs by Source`) plus click-to-cross-filter on the Fleet Compliance Donut and 6-Class Reconciliation Table.
+
+![Dynamic Interactive Charts Suite](docs/screenshots/10-dynamic-charts-dark.png)
+
+### Proactive AI Insights & GMUD Creation Engine (v2.0)
+Analyze active OT assets, failing hardening gates, and SIEM anomalies to uncover hidden risks and receive concrete, procedure-compliant proposals on how to structure and open each GMUD/RDM (`IAGS-03`) — with one-click Action Plan creation.
+
+![Proactive AI Insights & GMUD Proposals](docs/screenshots/11-ai-insights-gmud-dark.png)
+
+### Periodic OT Asset Reports & Dispatch Center (v2.0)
+Configure recurring schedules for full-fleet or non-compliant OT asset digests, generate AI executive reports with live KPIs and upcoming GMUDs, dispatch via HTTPS webhooks or email digests, and download `.md` / `.html` dossiers.
+
+![Periodic OT Asset Reports & Dispatch Center](docs/screenshots/12-periodic-reports-light.png)
 
 ### OT Telemetry Lab — SIEM Log Correlation (AI v2.0)
 Investigate pre-detected OT correlation chains or filter multi-source telemetry (`SIEM`, `Firewall`, `PAM`, `PLC Audit`, `Endpoint`, `NTP / Syslog`) across industrial assets, then trigger one-click AI correlation or hand off selected events straight into the docked AI Analyst chat.
@@ -44,51 +76,29 @@ Run deep AI diagnostics on any OT asset or log chain to generate a structured te
 ![Structured AI Diagnostic Report](docs/screenshots/08-ai-diagnostic-report-light.png)
 
 ### Docked IAGS AI Analyst Copilot (AI v2.0)
-Keep the live-streaming AI Analyst docked alongside any workspace view (`Executive Dashboard`, `OT Assets`, `Impact Simulator`, `Vulns & Audits`, or `Procedures`) for real-time root-cause analysis, OT-CAB briefings, and clickable citations that jump straight to normative procedures or asset diagnostics.
+Keep the live-streaming AI Analyst docked alongside any workspace view (`Executive Dashboard`, `OT Assets`, `Impact Simulator`, `Vulns & Audits`, or `Procedures`) for real-time root-cause analysis, OT-CAB briefings, and clickable citations.
 
 ![Docked IAGS AI Analyst Copilot](docs/screenshots/09-ai-analyst-panel-dark.png)
 
 ### Interactive Map & Workflow Simulation (15 Procedures)
-Explore real upstream/downstream dependencies across `IAGS-01` through `IAGS-15` or play animated end-to-end operational scenarios (such as *SIEM Intrusion Alert to Full Recovery*, *Critical CVE to Plant Patch*, *Contractor Offboarding*, and *Critical Infrastructure Disruption*), complete with fullscreen expansion (`Maximize`).
+Explore real upstream/downstream dependencies across `IAGS-01` through `IAGS-15` or play animated end-to-end operational scenarios (*SIEM Intrusion Alert to Full Recovery*, *Critical CVE to Plant Patch*, *Contractor Offboarding*, and *Critical Infrastructure Disruption*), complete with fullscreen expansion (`Maximize`).
 
 ![Interactive Map & Workflow Simulation](docs/screenshots/03-interaction-studio-dark.png)
 
-### Change Impact Simulator — OT Assets, Plants & Systems
-Select any target industrial asset (PLC, SCADA, HMI, Historian, Firewall, Industrial Switch, UPS) and proposed intervention (*Logic/Firmware*, *Patch/Reboot*, *Power/Outage*, *Network/FW*, *Failure/Crisis*) to visualize direct and cascading blast radius across connected OT assets, affected industrial plants, RTO targets, and mandatory OT-CAB governance gates before submitting an RFC.
+### Change Impact Simulator & AI OT-CAB RFC Generator
+Select any target industrial asset (PLC, SCADA, HMI, Historian, Firewall, Industrial Switch, UPS) and proposed intervention (*Logic/Firmware*, *Patch/Reboot*, *Power/Outage*, *Network/FW*, *Failure/Crisis*) to visualize Purdue blast radius, affected plants, RTO targets, and generate a complete AI **OT-CAB RFC & Rollback Package**.
 
 ![Change Impact Simulator](docs/screenshots/04-impact-simulator-light.png)
 
 ### Dedicated Procedure Workspaces (`IAGS-01` – `IAGS-15`)
-Every procedure has its own dedicated view highlighting the **Primary Accountable Owner**, **Approver / Oversight**, **Executing Teams**, **Interfaces & Stakeholders**, operational summary, normative references, interactive **Correlation Map** (clickable inputs/outputs), full normative text reader, and one-click `.md` copy/download.
+Accessible via the searchable `15 Normas` slide-over drawer, every procedure highlights its **Primary Accountable Owner**, **Approver / Oversight**, **Executing Teams**, **Interfaces & Stakeholders**, interactive **Correlation Map**, full normative text reader, and one-click `.md` copy/download.
 
 ![Individual Procedure Workspace — IAGS-03 Change Management](docs/screenshots/05-procedure-detail-light.png)
 
-### Vulnerabilities (TVM/TCM), Safe OT Patching & AI Risk Assessment
-Track CVSS remediation SLAs (`60d / 90d / 120d / 180d`), launch per-CVE **AI Risk & Patching Analysis**, enforce the safe 5-stage OT patching sequence (*Vendor Approval → Off-line Test → Stand-by Deployment → Production via RFC → Mitigated/Closed*), flag safety-excluded PLC/UPS pentest assets, and manage action plans and periodic compliance audits.
+### Vulnerabilities (TVM/TCM), Safe OT Patching & AI Audit Simulator
+Track CVSS remediation SLAs (`60d / 90d / 120d / 180d`), launch per-CVE **AI Risk & Patching Analysis**, run the **ISA/IEC 62443 Audit Readiness Simulator (AI)**, enforce the safe 5-stage OT patching sequence, and manage action plans, physical security perimeters, and DRP continuity targets.
 
 ![Vulnerabilities, Patching & Audits](docs/screenshots/06-compliance-audits-dark.png)
-
----
-
-## Key Benefits of the Tool
-
-### 1. From Static PDFs to Living, AI-Assisted Governance
-Traditional OT cybersecurity procedures live in disconnected documents that engineers rarely consult during day-to-day maintenance or emergencies. IAGS turns all **15 normative procedures (`IAGS-01` through `IAGS-15`)** into interactive modules backed by a **context-aware AI Analyst** that correlates live asset posture, telemetry logs, and exact procedure requirements in seconds.
-
-### 2. Multi-Source OT Telemetry Correlation & Root-Cause Diagnostics
-SOC/NOC analysts and automation engineers can cross-reference Endpoint EDR alerts, IDMZ Firewall blocks, PAM vault anomalies, PLC logic audit trails, and NTP/Syslog gaps in one workspace—automatically reconstructing chronological attack or fault timelines and mapping every finding to the exact IAGS controls triggered or violated.
-
-### 3. Blast-Radius Visibility Before Touching Plant Equipment
-Modifying a PLC, SCADA server, industrial switch, or historian without understanding cross-plant dependencies can halt production or compromise safety. The **Change Impact Simulator** models Purdue-level propagation so engineering teams see which assets, industrial plants, supervisory systems, and mandatory governance gates (RDM approvals, homologation, backups, rollback plans) are affected before executing a change.
-
-### 4. Clear Accountability and Audit Readiness
-Every procedure explicitly highlights its **Accountable Owner, Supporting Roles, Governance Committee oversight, review cadence, and controlled records**. Combined with interactive audit tracking, corrective action plans, committee minutes, AI-generated diagnostic briefs, and one-click Markdown exports (single procedure or full 15-procedure compendium), audit preparation time drops dramatically.
-
-### 5. Safe OT Patching & Continuity Discipline
-Unlike standard IT patching, industrial environments require strict staging to protect continuous processes. IAGS embeds a 5-stage OT patching workflow (**Vendor Homologation → Off-line Lab Testing → Stand-by Node Application → Production via Change Control → Mitigated/Closed**) alongside RTO/RPO continuity tracking, pentest exclusion flags for PLCs/UPS units, and physical perimeter controls.
-
-### 6. Global, Multi-Team Usability
-Built-in **Trilingual Support (Português, English, Español)** switches every menu, chart, simulator node, asset table, telemetry log, AI response, normative procedure, and exported Markdown document on the fly, while **Light/Dark Theme Support** and **Fullscreen Graph Expansion** ensure comfortable use in both corporate offices and 24/7 industrial control rooms.
 
 ---
 
@@ -96,24 +106,22 @@ Built-in **Trilingual Support (Português, English, Español)** switches every m
 
 | Module | What It Does |
 | :--- | :--- |
-| **Executive Dashboard** | High-level KPI overview of OT governance maturity, domain coverage, SLA compliance, vulnerability remediation status, asset criticality breakdown, and interactive analytics charts. |
-| **IAGS AI Analyst (Docked Panel)** | Live-streaming, context-aware OT cybersecurity copilot grounded in the active workspace snapshot, featuring quick investigation presets, stop/clear controls, and clickable `IAGS-XX` procedure and asset-tag citations. |
-| **AI · Logs & Assets (Telemetry Lab)** | Dual-mode AI investigation workspace combining **SIEM Log Correlation** (4 detected incident/readiness chains + 14 filterable multi-source OT telemetry events) and **Deep Asset Diagnostics** producing structured JSON diagnostic reports with follow-up chat hand-off. |
-| **Process Interaction Studio** | Animated network graph illustrating relationships across all 15 IAGS procedures, with selectable operational scenarios (e.g., Cyber Incident Response, Emergency Change, Patch Lifecycle, Access Governance) and fullscreen mode. |
-| **Change Impact Simulator** | Interactive industrial topology simulator: select any OT asset (PLC, SCADA, HMI, Historian, Firewall, Industrial Switch, UPS) and proposed change action to visualize cascading impacts across connected assets, plant areas, safety/availability risk tiers, and required governance checkpoints. |
-| **OT Asset Inventory (CMDB)** | Lifecycle management of critical industrial assets with Purdue zones, 6 interactive security gates, ERP/CMDB reconciliation, new asset registration, and direct one-click **Analyze Asset with AI** / **Correlate Asset Logs** triggers. |
-| **Compliance, Vulnerabilities & Audits** | Unified workspace for Technical Vulnerability Management (TVM), inline per-CVE **AI Risk Analysis**, 5-stage OT patching progression, technical compliance audits, corrective action plans, physical security perimeters, and critical infrastructure continuity (DRP RTO/RPO targets). |
-| **Governance & Roles Matrix** | Centralized governance committee structure, RACI responsibility matrix across automation/cybersecurity/operations roles, and formal committee decision minutes. |
-| **15 Individual Procedure Workspaces (`IAGS-01`–`IAGS-15`)** | Dedicated sidebar navigation for every normative procedure featuring: executive summary, key SLA/control metrics, clearly highlighted responsible owners, interactive correlation map linking directly to related procedures, full normative text viewer, and Markdown export. |
-| **Fullscreen Graph Expansion** | Every interactive graph, topology, and correlation map includes a one-click maximize/fullscreen frame (`Esc` to exit) for detailed analysis and executive presentations. |
-| **Trilingual Engine (`PT` \| `EN` \| `ES`)** | Complete live localization of the UI, data views, charts, OT telemetry logs, AI prompts/responses, simulator outputs, all 15 full normative procedures, and exported Markdown documentation. |
-| **Adaptive Light & Dark Modes** | Dedicated high-DPI Light and Dark IAGS visual branding and theme-aware surfaces tailored for both daylight offices and low-light OT control centers. |
+| **Dynamic Executive Dashboard (v2.0)** | Live class & status filters, 4 interactive Recharts modules (6-Gates Radar, 3M/6M/12M Gradient Area/Bar Pulse, Live CVEs/SIEM Source Bar, Cross-Filtering Fleet Compliance Donut + 6-Class Table), Purdue Layer Posture Map, and Executive Committee Minutes with AI synthesis. |
+| **AI Insights & GMUD Engine (v2.0)** | Proactively correlates live assets, security gates, CVEs, and SIEM logs to propose safe GMUD/RDM structures (`Normal`, `Emergency`, `Standard`) with rollback triggers and one-click conversion into Action Plans. |
+| **Periodic Asset Reports Center (v2.0)** | Recurring report scheduler (Daily/Weekly/Biweekly/Monthly), on-demand AI executive reports, HTTPS webhook dispatch, email digest composer, and `.md`/`.html` export. |
+| **IAGS AI Analyst (Docked Panel)** | Live-streaming, context-aware OT cybersecurity copilot grounded in the active workspace snapshot, featuring quick investigation presets and clickable `IAGS-XX` procedure and asset-tag citations. |
+| **AI · Logs & Assets (Telemetry Lab)** | Dual-mode AI investigation workspace combining **SIEM Log Correlation** (4 detected incident/readiness chains + 14 filterable multi-source OT telemetry events) and **Deep Asset Diagnostics**. |
+| **Process Interaction Studio** | Animated network graph illustrating relationships across all 15 IAGS procedures, with selectable operational scenarios and fullscreen mode. |
+| **Change Impact Simulator + RFC AI** | Purdue-layer industrial blast-radius simulator paired with one-click AI generation of OT-CAB RFC & Rollback packages (`IAGS-03`). |
+| **OT Asset Inventory (CMDB)** | Lifecycle management of critical industrial assets with Purdue zones, 6 interactive security gates, ERP/CMDB reconciliation, new asset registration, and direct AI diagnostic triggers. |
+| **Compliance, Vulns & Audit Simulator** | Technical Vulnerability Management (TVM), per-CVE AI risk assessment, 5-stage OT patching workflow, **AI Audit Readiness Simulator**, corrective action plans, physical perimeters, and DRP continuity. |
+| **Governance & Roles Matrix** | Centralized governance committee structure, RACI responsibility matrix across automation/cybersecurity/operations roles, and formal committee minutes. |
+| **15 Normative Procedures Drawer (`IAGS-01`–`IAGS-15`)** | Searchable slide-over catalog opening dedicated per-procedure workspaces with accountable owners, correlation maps, full localized text, and Markdown export. |
+| **Trilingual Engine (`PT` \| `EN` \| `ES`)** | Complete live localization of the UI, dynamic charts, OT telemetry logs, AI outputs, simulator, all 15 normative procedures, and exported Markdown/HTML artifacts. |
 
 ---
 
 ## Normative Governance Catalog (15 Integrated Procedures)
-
-All procedures are sanitized, standardized, and structured under the **IAGS** framework:
 
 | Code | Procedure Title | Domain |
 | :--- | :--- | :--- |
@@ -135,47 +143,58 @@ All procedures are sanitized, standardized, and structured under the **IAGS** fr
 
 ---
 
-## Technology Stack
+## Technology Stack & Server-Side AI API
 
-- **Frontend Framework:** React 19 + TypeScript
-- **Backend & AI Proxy:** Express 4 (`server.ts` via `tsx`) serving Vite middleware in development and static assets in production, with server-side `/api/health`, `/api/ai/chat` (SSE streaming), and `/api/ai/analyze` (schema-validated structured JSON) endpoints
-- **AI Engine:** Gemini API via `@google/genai` SDK (server-side only; API key never exposed to the browser)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) with custom Light/Dark theme variants
-- **Data Visualization:** Recharts 3
-- **Animations:** Motion (`motion/react`)
-- **Icons:** Lucide React
-- **Build Tooling:** Vite 8
+- **Frontend Framework:** React 19 + TypeScript + Vite 8
+- **Backend & AI Proxy:** Express 4 (`server.ts` via `tsx`) serving Vite middleware in development and static assets in production
+- **AI Engine:** Gemini API via `@google/genai` SDK (strictly server-side; API key never exposed to the browser)
+- **Server-Side API Routes:**
+  - `GET /api/health` — Runtime health & AI availability status
+  - `POST /api/ai/chat` — SSE streaming grounded OT AI Analyst
+  - `POST /api/ai/analyze` — Structured JSON OT telemetry correlation & deep asset diagnostics
+  - `POST /api/ai/insights` — Proactive asset/log risk insights & GMUD creation proposals
+  - `POST /api/ai/periodic-report` — Periodic OT asset governance report generator + optional HTTPS webhook dispatch
+  - `POST /api/ai/rfc-draft` — OT-CAB RFC & Rollback package generator
+  - `POST /api/ai/audit-readiness` — ISA/IEC 62443 audit readiness simulator & evidence dossier
+  - `POST /api/ai/committee-brief` — Quarterly executive committee minute synthesizer
+- **Styling & Visualization:** Tailwind CSS v4 (`@tailwindcss/vite`), Recharts 3, Motion (`motion/react`), Lucide React
 
 ---
 
 ## Project Structure
 
 ```text
-├── README.md                              # Project documentation & live visual tour
+├── README.md                              # Project documentation & v2.0 visual tour
 ├── .env.example                           # Environment variable template (GEMINI_API_KEY, APP_URL)
-├── server.ts                              # Express full-stack server & server-side Gemini AI API routes
+├── server.ts                              # Express full-stack server & 7 server-side Gemini AI endpoints
 ├── docs/
-│   └── screenshots/                       # Live application snapshots embedded in README (01–09)
+│   └── screenshots/                       # Refreshed v2.0 application snapshots (01–12)
 ├── index.html                             # Application entry HTML, fonts, and theme-aware icons
 ├── metadata.json                          # Application metadata & server-side AI capability manifest
 ├── public/
 │   └── assets/aistudio/                   # High-DPI Light & Dark IAGS brand assets
 └── src/
     ├── main.tsx                           # React 19 root mount wrapped in I18nProvider
-    ├── App.tsx                            # App shell, navigation sidebar, theme/language switchers & AI state
+    ├── App.tsx                            # v2.0 command shell, collapsible icon rail, 15 Normas drawer & AI state
     ├── index.css                          # Tailwind CSS v4 configuration and typography tokens
+    ├── assets/
+    │   └── images/                        # Custom Cyber OT Light & Dark thematic backdrop artwork
     ├── services/
-    │   └── aiClient.ts                    # Workspace context builder, SSE chat client & structured report fetcher
+    │   └── aiClient.ts                    # Workspace context builder, SSE chat & typed AI endpoint clients
     ├── components/
     │   ├── IagsLogo.tsx                   # Theme-aware high-DPI IAGS banner & mark component
+    │   ├── CyberOtBackdrop.tsx            # Thematic Cyber OT canvas & Hero backdrop frames (Light & Dark)
     │   ├── GraphExpandableFrame.tsx       # Reusable fullscreen expansion wrapper for graphs & maps
-    │   ├── OverviewView.tsx               # Executive Dashboard KPIs & charts
+    │   ├── OverviewView.tsx               # v2.0 Dynamic Executive Dashboard, Purdue Posture Map & Committee Briefs
+    │   ├── DynamicDashboardCharts.tsx     # 4-card live interactive Recharts suite with cross-filtering
+    │   ├── AiInsightsGmudPanel.tsx        # Proactive AI Insights (Assets & Logs) + GMUD Creation Proposals
+    │   ├── PeriodicReportsPanel.tsx       # AI Periodic OT Asset Reports, Scheduler & Webhook/Digest Dispatch
     │   ├── AiAnalystPanel.tsx             # Docked streaming AI Analyst chat with clickable IAGS/asset citations
     │   ├── AiTelemetryLabView.tsx         # OT Telemetry Lab (SIEM log correlation & deep asset diagnostics)
     │   ├── InteractionStudioView.tsx      # Animated inter-procedure topology & scenario simulator
-    │   ├── ImpactSimulatorView.tsx        # Purdue-layer OT change blast-radius simulator
+    │   ├── ImpactSimulatorView.tsx        # Purdue-layer OT change blast-radius simulator + AI RFC Generator
     │   ├── AssetInventoryView.tsx         # OT asset inventory, security gates & AI diagnostic triggers
-    │   ├── ComplianceAuditView.tsx        # Vulnerabilities, per-CVE AI risk triggers, patching, audits & DRP
+    │   ├── ComplianceAuditView.tsx        # CVEs, per-CVE AI risk triggers, patching, DRP & AI Audit Simulator
     │   ├── GovernanceMatrixView.tsx       # Committee minutes & RACI governance matrix
     │   └── ProcedureDetailView.tsx        # Dedicated per-procedure summary, owners, correlations & full text
     ├── data/
@@ -190,7 +209,7 @@ All procedures are sanitized, standardized, and structured under the **IAGS** fr
     └── i18n/
         ├── I18nContext.tsx                # Persistent locale provider (PT | EN | ES)
         ├── uiStrings.ts                   # UI dictionaries & canonical enum translators
-        ├── aiStrings.ts                   # Trilingual strings for AI Analyst Panel & OT Telemetry Lab
+        ├── aiStrings.ts                   # Trilingual strings for v2.0 shell, dynamic charts & all 7 AI modules
         ├── dataTranslations.ts            # Localized datasets, charts & simulation labels
         ├── proceduresEn.ts                # Complete English normative texts (IAGS-01 to IAGS-15)
         ├── proceduresEs.ts                # Complete Spanish normative texts (IAGS-01 to IAGS-15)
@@ -203,7 +222,7 @@ All procedures are sanitized, standardized, and structured under the **IAGS** fr
 
 ### Prerequisites
 - **Node.js** 20+ and **npm**
-- A **Gemini API key** configured as `GEMINI_API_KEY` (required for the AI Analyst chat and OT Telemetry Lab diagnostics; all core governance dashboards, maps, and simulators also operate independently)
+- A **Gemini API key** configured as `GEMINI_API_KEY` (required for the 7 AI modules; all core governance dashboards, dynamic charts, maps, and simulators also operate independently)
 
 ### Installation & Local Development
 
@@ -235,8 +254,8 @@ NODE_ENV=production npm start
 
 ## Who Is IAGS Built For?
 
-- **OT Cybersecurity Managers & CISOs:** Monitor compliance maturity, remediation SLAs, risk exposure, AI-synthesized threat diagnostics, and audit readiness across industrial sites.
-- **Industrial SOC / NOC Analysts:** Correlate SIEM, IDMZ Firewall, PAM vault, Endpoint, and PLC audit logs with live asset gates and generate structured incident briefs mapped directly to `IAGS-01`–`IAGS-15`.
-- **Automation & Control Engineers:** Evaluate change blast radius before modifying PLCs/SCADA/network equipment, check required homologation/rollback gates, and consult exact procedure controls or AI asset diagnostics instantly.
-- **Plant Operations & Maintenance Leaders:** Coordinate maintenance windows, physical perimeter access, service requests, and continuity drills with zero ambiguity.
-- **Internal & External Auditors:** Review accountable owners, controlled records, RACI matrices, committee decisions, and export complete localized normative documentation in Markdown format.
+- **OT Cybersecurity Managers & CISOs:** Monitor dynamic 6-gate hardening radar, compliance maturity, automated periodic asset reports, AI-synthesized committee minutes, and audit readiness across industrial sites.
+- **Industrial SOC / NOC Analysts:** Correlate SIEM, IDMZ Firewall, PAM vault, Endpoint, and PLC audit logs with live asset posture and generate structured incident briefs mapped directly to `IAGS-01`–`IAGS-15`.
+- **Automation & Control Engineers:** Evaluate Purdue-layer change blast radius before touching PLCs/SCADA/network equipment, generate OT-CAB-ready GMUD/RFC & Rollback packages with AI, and verify exact normative controls instantly.
+- **Plant Operations & Maintenance Leaders:** Coordinate P6 maintenance windows, physical perimeter access, service requests, and continuity drills with zero ambiguity.
+- **Internal & External Auditors:** Run AI audit readiness simulations, review accountable owners, RACI matrices, controlled minutes, and export localized normative documentation in Markdown or HTML format.

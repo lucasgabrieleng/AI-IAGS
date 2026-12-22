@@ -1,32 +1,59 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
+  AlertCircle,
   AlertTriangle,
+  ArrowUpRight,
   BookOpen,
+  Bot,
+  Check,
   CheckCircle2,
+  Copy,
   Cpu,
+  Download,
   Factory,
   Layers,
+  Loader2,
   Play,
+  Plus,
   RotateCcw,
   ShieldAlert,
   Zap,
 } from 'lucide-react';
-import { OtAsset } from '../data/governanceData';
+import {
+  ActionPlanItem,
+  AuditRecord,
+  OtAsset,
+  VulnerabilityItem,
+} from '../data/governanceData';
 import { ChangeActionType } from '../data/impactTopologyData';
+import { OtLogEntry } from '../data/otLogsData';
 import { useI18n } from '../i18n/I18nContext';
+import { AI_UI_STRINGS } from '../i18n/aiStrings';
 import {
   getLocalizedChangeActions,
   getLocalizedSimulation,
   localizeAsset,
 } from '../i18n/dataTranslations';
 import { getLocalizedProcedureMap } from '../i18n/procedureLocaleHelper';
+import {
+  AiRfcDraft,
+  buildWorkspaceContextPayload,
+  requestAiRfcDraft,
+  rfcDraftToMarkdown,
+} from '../services/aiClient';
 import { GraphExpandableFrame } from './GraphExpandableFrame';
 
 interface ImpactSimulatorViewProps {
   assets: OtAsset[];
+  vulnerabilities: VulnerabilityItem[];
+  actionPlans: ActionPlanItem[];
+  audits: AuditRecord[];
+  logs: OtLogEntry[];
   isDark: boolean;
+  initialAssetTag?: string;
   onOpenProcedure: (code: string) => void;
+  onAddActionPlan: (plan: ActionPlanItem) => void;
 }
 
 const RELATION_LABELS: Record<string, { colorLight: string; colorDark: string }> = {
@@ -39,14 +66,36 @@ const RELATION_LABELS: Record<string, { colorLight: string; colorDark: string }>
 
 export const ImpactSimulatorView: React.FC<ImpactSimulatorViewProps> = ({
   assets,
+  vulnerabilities,
+  actionPlans,
+  audits,
+  logs,
   isDark,
+  initialAssetTag,
   onOpenProcedure,
+  onAddActionPlan,
 }) => {
   const { locale, t, trEnum } = useI18n();
-  const [selectedAssetTag, setSelectedAssetTag] = useState<string>('CLP-PROC-101');
+  const ai = AI_UI_STRINGS[locale];
+  const rfcStrings = ai.rfc;
+  const [selectedAssetTag, setSelectedAssetTag] = useState<string>(
+    initialAssetTag || 'CLP-PROC-101'
+  );
   const [selectedAction, setSelectedAction] = useState<ChangeActionType>('logica');
   const [waveStage, setWaveStage] = useState<number>(3);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (initialAssetTag && assets.some((a) => a.tag === initialAssetTag)) {
+      setSelectedAssetTag(initialAssetTag);
+    }
+  }, [initialAssetTag, assets]);
+
+  const [rfcDraft, setRfcDraft] = useState<AiRfcDraft | null>(null);
+  const [isDraftingRfc, setIsDraftingRfc] = useState(false);
+  const [rfcError, setRfcError] = useState<string | null>(null);
+  const [rfcCopied, setRfcCopied] = useState(false);
+  const [rfcRegistered, setRfcRegistered] = useState(false);
 
   const localizedAssets = useMemo(
     () => assets.map((a) => localizeAsset(a, locale)),
@@ -87,12 +136,105 @@ export const ImpactSimulatorView: React.FC<ImpactSimulatorViewProps> = ({
     setSelectedAssetTag(tag);
     setWaveStage(0);
     setIsSimulating(true);
+    setRfcDraft(null);
+    setRfcError(null);
+    setRfcRegistered(false);
   };
 
   const handleActionChange = (act: ChangeActionType) => {
     setSelectedAction(act);
     setWaveStage(0);
     setIsSimulating(true);
+    setRfcDraft(null);
+    setRfcError(null);
+    setRfcRegistered(false);
+  };
+
+  const handleGenerateRfcDraft = async () => {
+    if (isDraftingRfc) return;
+    setIsDraftingRfc(true);
+    setRfcError(null);
+    setRfcRegistered(false);
+    try {
+      const context = buildWorkspaceContextPayload({
+        activeView: 'Change Impact Simulator',
+        locale,
+        focusedAssetTag: selectedAssetTag,
+        assets,
+        vulnerabilities,
+        actionPlans,
+        audits,
+        logs,
+      });
+      const draft = await requestAiRfcDraft({
+        assetTag: selectedAssetTag,
+        actionLabel: `${result.action.shortLabel} — ${result.action.description}`,
+        changeClassification: result.changeClassification,
+        priorityWindow: result.priorityWindow,
+        impactedAssets: result.impactedAssets.map((a) => `${a.tag} (hop ${a.hop}, ${a.viaRelation})`),
+        impactedPlants: result.impactedPlants.map((p) => ({
+          code: p.code,
+          name: p.name,
+          role: p.impactRole,
+          rtoHours: p.rtoHours,
+        })),
+        requiredProcedures: result.requiredProcedures,
+        locale,
+        context,
+      });
+      setRfcDraft(draft);
+    } catch (err) {
+      setRfcError(err instanceof Error ? err.message : 'Unable to draft RFC package.');
+    } finally {
+      setIsDraftingRfc(false);
+    }
+  };
+
+  const handleCopyRfcMd = async () => {
+    if (!rfcDraft) return;
+    try {
+      await navigator.clipboard.writeText(rfcDraftToMarkdown(rfcDraft, selectedAssetTag));
+      setRfcCopied(true);
+      window.setTimeout(() => setRfcCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const handleDownloadRfcMd = () => {
+    if (!rfcDraft) return;
+    const blob = new Blob([rfcDraftToMarkdown(rfcDraft, selectedAssetTag)], {
+      type: 'text/markdown;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${rfcDraft.rdmCode}-${selectedAssetTag}.md`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleRegisterRfcAsActionPlan = () => {
+    if (!rfcDraft || rfcRegistered) return;
+    const due = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+    onAddActionPlan({
+      id: `pa-rfc-${Date.now()}`,
+      code: `PA-2026-RFC-${String(actionPlans.length + 1).padStart(2, '0')}`,
+      title: `${rfcDraft.title} (${rfcDraft.maintenanceWindow})`,
+      originProcedure: rfcDraft.applicableProcedures[0] || 'IAGS-03',
+      assetTag: selectedAssetTag,
+      deviationType: 'Hardening Incompleto',
+      rdmCode: rfcDraft.rdmCode,
+      owner: selectedAsset?.owner || 'Automation Team',
+      dueDate: due,
+      priority:
+        rfcDraft.riskLevel === 'Critical' || rfcDraft.riskLevel === 'High' ? 'Alta' : 'Média',
+      escalatedToSecOps: rfcDraft.riskLevel === 'Critical',
+      status: 'Aberto',
+    });
+    setRfcRegistered(true);
   };
 
   // Layout coordinates for the dynamic 4-column Impact Propagation Topology SVG
@@ -144,11 +286,24 @@ export const ImpactSimulatorView: React.FC<ImpactSimulatorViewProps> = ({
               {t.simulator.subtitle}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={isDraftingRfc}
+              onClick={() => void handleGenerateRfcDraft()}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-50 dark:bg-sky-600 dark:hover:bg-sky-500"
+            >
+              {isDraftingRfc ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Bot className="h-3.5 w-3.5" />
+              )}
+              {isDraftingRfc ? rfcStrings.generatingBtn : rfcStrings.generateBtn}
+            </button>
             <button
               type="button"
               onClick={runWaveAnimation}
-              className="inline-flex items-center gap-1.5 bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
             >
               <Play className="h-3.5 w-3.5" />
               {t.simulator.simulateBtn}
@@ -159,7 +314,7 @@ export const ImpactSimulatorView: React.FC<ImpactSimulatorViewProps> = ({
                 setWaveStage(3);
                 setIsSimulating(false);
               }}
-              className="inline-flex items-center gap-1.5 border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               title={t.simulator.fullViewTitle}
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -725,6 +880,263 @@ export const ImpactSimulatorView: React.FC<ImpactSimulatorViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* AI Generated OT-CAB RFC & Rollback Package */}
+      {(isDraftingRfc || rfcError || rfcDraft) && (
+        <div className="border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          {rfcError && (
+            <div className="flex items-start gap-2.5 border-b border-red-200 bg-red-50 px-5 py-3.5 text-xs text-red-900 dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-200">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
+              <span>{rfcError}</span>
+            </div>
+          )}
+
+          {isDraftingRfc ? (
+            <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
+              <Loader2 className="h-6 w-6 animate-spin text-blue-600 dark:text-sky-400" />
+              <h3 className="mt-3 font-display text-sm font-semibold text-slate-900 dark:text-white">
+                {rfcStrings.loadingTitle}
+              </h3>
+              <p className="mt-1 max-w-xl text-xs text-slate-500 dark:text-slate-400">
+                {rfcStrings.loadingSub}
+              </p>
+            </div>
+          ) : (
+            rfcDraft && (
+              <div className="divide-y divide-slate-200 dark:divide-slate-800">
+                {/* RFC Header */}
+                <div className="flex flex-col gap-3 p-5 lg:flex-row lg:items-start lg:justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="font-bold text-blue-700 dark:text-sky-400">
+                        {rfcDraft.rdmCode}
+                      </span>
+                      <span>·</span>
+                      <span>
+                        {rfcStrings.categoryLabel}:{' '}
+                        <strong className="text-slate-800 dark:text-slate-200">
+                          {rfcDraft.changeCategory}
+                        </strong>
+                      </span>
+                      <span>·</span>
+                      <span>
+                        {rfcStrings.riskLabel}:{' '}
+                        <strong
+                          className={
+                            rfcDraft.riskLevel === 'Critical'
+                              ? 'text-red-700 dark:text-red-400'
+                              : rfcDraft.riskLevel === 'High'
+                              ? 'text-amber-700 dark:text-amber-400'
+                              : 'text-blue-700 dark:text-sky-400'
+                          }
+                        >
+                          {ai.lab.severityLabels[rfcDraft.riskLevel] || rfcDraft.riskLevel}
+                        </strong>
+                      </span>
+                      <span>·</span>
+                      <span>
+                        {rfcStrings.windowLabel}:{' '}
+                        <strong className="text-slate-800 dark:text-slate-200">
+                          {rfcDraft.maintenanceWindow}
+                        </strong>
+                      </span>
+                    </div>
+                    <h3 className="mt-1.5 font-display text-base font-bold text-slate-900 dark:text-white">
+                      {rfcDraft.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                      {rfcStrings.sectionTitle} · {selectedAssetTag}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyRfcMd()}
+                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                    >
+                      {rfcCopied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          {rfcStrings.copiedLabel}
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          {rfcStrings.copyMdBtn}
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDownloadRfcMd}
+                      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      {rfcStrings.downloadMdBtn}
+                    </button>
+                    <button
+                      type="button"
+                      disabled={rfcRegistered}
+                      onClick={handleRegisterRfcAsActionPlan}
+                      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 text-xs font-semibold text-white transition-colors ${
+                        rfcRegistered
+                          ? 'bg-emerald-600 dark:bg-emerald-600'
+                          : 'bg-blue-600 hover:bg-blue-700'
+                      }`}
+                    >
+                      {rfcRegistered ? (
+                        <>
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          {rfcStrings.registeredRfcBtn}
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="h-3.5 w-3.5" />
+                          {rfcStrings.registerRfcBtn}
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Justification + Pre-Execution Checks */}
+                <div className="grid grid-cols-1 gap-5 p-5 lg:grid-cols-12">
+                  <div className="lg:col-span-5">
+                    <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      {rfcStrings.justificationTitle}
+                    </h4>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                      {rfcDraft.technicalJustification}
+                    </p>
+                    <div className="mt-4">
+                      <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        {rfcStrings.proceduresTitle}
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap gap-2 font-mono text-xs">
+                        {rfcDraft.applicableProcedures.map((code) => (
+                          <button
+                            key={code}
+                            type="button"
+                            onClick={() => onOpenProcedure(code)}
+                            className="inline-flex items-center gap-0.5 font-semibold text-blue-700 hover:underline dark:text-sky-400"
+                          >
+                            {code}
+                            <ArrowUpRight className="h-3 w-3" />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-7">
+                    <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      {rfcStrings.preChecksTitle}
+                    </h4>
+                    <ul className="mt-2 space-y-2 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                      {rfcDraft.preExecutionChecks.map((chk, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                          <span>{chk}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Execution Runbook Table */}
+                <div className="p-5">
+                  <h4 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    {rfcStrings.executionTitle}
+                  </h4>
+                  <div className="overflow-x-auto border border-slate-200 dark:border-slate-800">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-slate-200 bg-slate-50 text-[10.5px] font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-400">
+                          <th className="px-3 py-2">{rfcStrings.colStep}</th>
+                          <th className="px-3 py-2">{rfcStrings.colOwner}</th>
+                          <th className="px-3 py-2">{rfcStrings.colDuration}</th>
+                          <th className="px-3 py-2">{rfcStrings.colAction}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {rfcDraft.executionSteps.map((step, idx) => (
+                          <tr key={idx}>
+                            <td className="whitespace-nowrap px-3 py-2.5 font-mono font-semibold tabular-nums text-blue-700 dark:text-sky-400">
+                              {step.stepNumber}
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-2.5 font-medium text-slate-800 dark:text-slate-200">
+                              {step.owner}
+                            </td>
+                            <td className="whitespace-nowrap px-3 py-2.5 font-mono tabular-nums text-slate-500 dark:text-slate-400">
+                              {step.duration}
+                            </td>
+                            <td className="px-3 py-2.5 text-slate-700 dark:text-slate-200">
+                              {step.action}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Rollback Plan & Stakeholder Comms */}
+                <div className="grid grid-cols-1 gap-5 p-5 lg:grid-cols-12">
+                  <div className="lg:col-span-6">
+                    <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      {rfcStrings.rollbackTitle}
+                    </h4>
+                    <div className="mt-2 border border-amber-200 bg-amber-50/60 px-3.5 py-2.5 text-xs text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/35 dark:text-amber-200">
+                      <span className="font-mono text-[10.5px] font-semibold uppercase">
+                        {rfcStrings.rollbackTriggerLabel}:{' '}
+                      </span>
+                      {rfcDraft.rollbackTrigger}
+                    </div>
+                    <ol className="mt-3 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                      {rfcDraft.rollbackSteps.map((step, idx) => (
+                        <li key={idx}>{step}</li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div className="lg:col-span-6">
+                    <h4 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      {rfcStrings.commsTitle}
+                    </h4>
+                    <div className="mt-2 overflow-x-auto border border-slate-200 dark:border-slate-800">
+                      <table className="w-full text-left text-xs">
+                        <thead>
+                          <tr className="border-b border-slate-200 bg-slate-50 text-[10.5px] font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-400">
+                            <th className="px-3 py-2">{rfcStrings.colAudience}</th>
+                            <th className="px-3 py-2">{rfcStrings.colTiming}</th>
+                            <th className="px-3 py-2">{rfcStrings.colMessage}</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                          {rfcDraft.stakeholderCommunications.map((comm, idx) => (
+                            <tr key={idx}>
+                              <td className="whitespace-nowrap px-3 py-2 font-semibold text-slate-800 dark:text-slate-200">
+                                {comm.audience}
+                              </td>
+                              <td className="whitespace-nowrap px-3 py-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                                {comm.timing}
+                              </td>
+                              <td className="px-3 py-2 text-slate-700 dark:text-slate-300">
+                                {comm.message}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          )}
+        </div>
+      )}
     </div>
   );
 };
