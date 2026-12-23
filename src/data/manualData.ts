@@ -131,8 +131,9 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
       clearSearchBtn: 'Limpar busca',
       shortcutsTitle: 'Dicas de Navegação & Recursos Globais',
       shortcuts: [
-        { key: 'Rail Esquerdo', desc: 'Expanda ou recolha o menu lateral para ganhar área útil em gráficos e topologias.' },
-        { key: 'Gaveta 15 Normas', desc: 'Acesse IAGS-01 a IAGS-15 de qualquer tela sem perder o contexto atual.' },
+        { key: 'Deck Superior', desc: 'Navegue pelas 8 áreas principais no topo com ícones Cyber OT e retorno rápido ao Dashboard.' },
+        { key: 'Rail Direito', desc: 'Barra vertical ancorada à direita com 15 Normas, Insights, Relatórios IA, idioma e tema.' },
+        { key: 'Gaveta 15 Normas', desc: 'Desliza pela direita para abrir IAGS-01 a IAGS-15 sem perder o contexto atual.' },
         { key: 'Esc', desc: 'Fecha instantaneamente mapas em tela cheia (Maximize) e modais abertos.' },
         { key: 'PT | EN | ES', desc: 'Alterna ao vivo interface, gráficos, logs SIEM, relatórios de IA e normas.' },
         { key: 'Light / Dark', desc: 'Alterna entre modo escritório claro e modo sala de controle OT 24/7.' },
@@ -226,7 +227,7 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
           'Distribuição flexível: envie payload JSON/Markdown para Webhook HTTPS (Teams, Slack, ITSM), abra digest pronto de e-mail ou baixe em .md e .html pronto para impressão.',
         ],
         howToSteps: [
-          'Abra "Relatórios Periódicos (IA)" pelo Dashboard ou pelo atalho "Relatórios IA" na barra superior.',
+          'Abra "Relatórios Periódicos (IA)" pelo Dashboard ou pelo atalho "Relatórios IA" no rail direito.',
           'Clique em "+ Novo Agendamento" para definir destinatários, frequência, escopo e URL de webhook opcional.',
           'Use "Gerar & Enviar Agora (IA)" para produzir o dossiê imediatamente e visualizar o histórico de disparos.',
         ],
@@ -251,7 +252,7 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
         ],
         howToSteps: [
           'Clique em "Analista IA" no cabeçalho superior para abrir o copiloto sem sair da aba atual.',
-          'Acesse "IA · Logs & Ativos" no menu lateral para filtrar logs por ativo, severidade ou fonte e clicar em "Correlacionar com IA".',
+          'Acesse "Telemetria IA" na barra superior para filtrar logs por ativo, severidade ou fonte e clicar em "Correlacionar com IA".',
           'Em qualquer relatório gerado, clique nos códigos IAGS ou tags de ativos para saltar diretamente à norma ou investigação.',
         ],
         relatedProcedures: ['IAGS-04', 'IAGS-08', 'IAGS-09', 'IAGS-15'],
@@ -281,7 +282,7 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
           'Botão "Gerar RFC & Rollback (IA)" cria pacote pronto para OT-CAB com pré-requisitos, sequência segura de 5 etapas, critérios de rollback e exportação .md.',
         ],
         howToSteps: [
-          'Abra "Simulador de Impacto" no menu esquerdo e escolha um ativo alvo (ex.: SCADA-SRV-01 ou CLP-PROC-101).',
+          'Abra "Simulador" na barra superior e escolha um ativo alvo (ex.: SCADA-SRV-01 ou CLP-PROC-101).',
           'Selecione o tipo de intervenção para visualizar ativos afetados, plantas impactadas e gates obrigatórios.',
           'Clique em "Gerar RFC & Rollback (IA)" para produzir o dossiê completo de mudança e criar o item no plano de ação.',
         ],
@@ -306,7 +307,7 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
           'Cada ativo conta com botões rápidos para diagnóstico profundo no Analista IA ou correlação de logs no Lab SIEM.',
         ],
         howToSteps: [
-          'Abra "Ativos OT (CMDB)" no menu lateral e utilize a busca ou filtro por classe para localizar equipamentos.',
+          'Abra "Ativos OT" na barra superior e utilize a busca ou filtro por classe para localizar equipamentos.',
           'Marque ou desmarque gates de segurança durante o comissionamento para validar conformidade conforme IAGS-02.',
           'Use "Analisar com IA" em ativos não conformes (como IHM-LIN-207 ou EWS-ENG-004) para obter plano de regularização.',
         ],
@@ -356,7 +357,7 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
         howToSteps: [
           'Abra "Mapa de Interações" para simular um cenário operacional e ver a sequência exata de procedimentos acionados.',
           'Consulte "Governança & RACI" para verificar papéis e responsabilidades ou acesse "Métricas & Comitê" para sintetizar atas trimestrais com IA.',
-          'Clique em "15 Normas" no topo ou no rail esquerdo para abrir qualquer procedimento (IAGS-01 a IAGS-15) ou baixar o compêndio completo.',
+          'Clique em "15 Normas" no rail direito para abrir qualquer procedimento (IAGS-01 a IAGS-15) ou baixar o compêndio completo.',
         ],
         relatedProcedures: ['IAGS-01', 'IAGS-05', 'IAGS-06', 'IAGS-07'],
         actions: [
@@ -543,8 +544,9 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
       clearSearchBtn: 'Clear search',
       shortcutsTitle: 'Navigation Tips & Global Controls',
       shortcuts: [
-        { key: 'Left Rail', desc: 'Expand or collapse the command rail to maximize space for charts and topologies.' },
-        { key: '15 Norms Drawer', desc: 'Open IAGS-01 through IAGS-15 from any view without losing workspace context.' },
+        { key: 'Top Command Deck', desc: 'Jump across all 8 core modules from the top navigation deck with Cyber OT icons.' },
+        { key: 'Right Utility Rail', desc: 'Collapsible right-edge dock for 15 Norms, AI Insights, Periodic Reports, locale, and theme.' },
+        { key: '15 Norms Drawer', desc: 'Slides in from the right to open IAGS-01 through IAGS-15 without losing context.' },
         { key: 'Esc', desc: 'Instantly closes fullscreen graphs (Maximize) and open modal dialogs.' },
         { key: 'PT | EN | ES', desc: 'Switches UI, charts, SIEM telemetry logs, AI outputs, and procedures live.' },
         { key: 'Light / Dark', desc: 'Toggles between corporate daylight theme and 24/7 OT control-room dark mode.' },
@@ -638,7 +640,7 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
           'Multi-channel delivery: HTTPS Webhook dispatch (Teams/Slack/ITSM), pre-filled email digest, and downloadable .md / print-ready .html packages.',
         ],
         howToSteps: [
-          'Open "Periodic Reports (AI)" from the Dashboard lens bar or the header "AI Reports" shortcut.',
+          'Open "Periodic Reports (AI)" from the Dashboard lens bar or the right utility rail shortcut.',
           'Create or edit a schedule with recipients, cadence, scope, and optional webhook URL.',
           'Click "Generate & Dispatch Now (AI)" to build the report and inspect the dispatch history.',
         ],
@@ -693,7 +695,7 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
           'One-click "Generate RFC & Rollback (AI)" creates pre-checks, P6 window requirements, rollback triggers, and .md export.',
         ],
         howToSteps: [
-          'Open "Impact Simulator" from the left rail and pick a target OT asset (e.g., SCADA-SRV-01).',
+          'Open "Simulator" from the top navigation deck and pick a target OT asset (e.g., SCADA-SRV-01).',
           'Select the proposed change action to review impacted plants, RTO targets, and mandatory governance gates.',
           'Click "Generate RFC & Rollback (AI)" to assemble the change dossier ready for OT-CAB submission.',
         ],
@@ -767,7 +769,7 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
         howToSteps: [
           'Open "Interaction Studio" to replay operational scenarios and click any node to inspect that procedure.',
           'Use "Governance & RACI" to audit accountability across OT, IT, and Cybersecurity teams.',
-          'Click "15 Norms" in the header or rail to browse all procedures or export the full compendium.',
+          'Click "15 Norms" on the right utility rail to browse all procedures or export the full compendium.',
         ],
         relatedProcedures: ['IAGS-01', 'IAGS-05', 'IAGS-06', 'IAGS-07'],
         actions: [
@@ -954,8 +956,9 @@ export const MANUAL_DATA: Record<Locale, LocalizedManualBundle> = {
       clearSearchBtn: 'Limpiar búsqueda',
       shortcutsTitle: 'Consejos de Navegación y Controles Globales',
       shortcuts: [
-        { key: 'Rail Izquierdo', desc: 'Expanda o contraiga el menú lateral para ganar área en gráficos y topologías.' },
-        { key: 'Gaveta 15 Normas', desc: 'Abra IAGS-01 a IAGS-15 desde cualquier vista sin perder el contexto actual.' },
+        { key: 'Deck Superior', desc: 'Navegue por los 8 módulos principales en la barra superior con íconos Cyber OT.' },
+        { key: 'Rail Derecho', desc: 'Barra vertical derecha colapsable con 15 Normas, Insights, Reportes IA, idioma y tema.' },
+        { key: 'Gaveta 15 Normas', desc: 'Se desliza desde la derecha para abrir IAGS-01 a IAGS-15 sin perder el contexto.' },
         { key: 'Esc', desc: 'Cierra instantáneamente gráficos en pantalla completa (Maximize) y modales.' },
         { key: 'PT | EN | ES', desc: 'Cambia en vivo interfaz, gráficos, logs SIEM, salidas IA y normas.' },
         { key: 'Light / Dark', desc: 'Alterna entre modo oficina claro y sala de control OT 24/7.' },

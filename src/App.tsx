@@ -1,25 +1,25 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
-  BookOpen,
-  Bot,
-  CalendarClock,
-  ChevronLeft,
-  ChevronRight,
-  ClipboardCheck,
+  BookText,
+  Compass,
+  Cpu,
+  Crosshair,
   Download,
-  Globe,
-  HelpCircle,
-  LayoutDashboard,
+  HardDrive,
   Menu,
   Moon,
-  Radar,
+  Network,
+  PanelRightClose,
+  PanelRightOpen,
+  Scale,
+  ScrollText,
   Search,
-  Server,
-  SlidersHorizontal,
+  Send,
+  ShieldAlert,
   Sun,
-  Workflow,
+  Terminal,
   X,
+  Zap,
 } from 'lucide-react';
 import {
   ActionPlanItem,
@@ -75,18 +75,21 @@ type TabId =
 
 type ThemeMode = 'light' | 'dark';
 
+/**
+ * Brand-new Cyber OT icon language for v2.0 Top Command Deck
+ */
 const NAV_ICONS: Record<
   Exclude<TabId, 'procedure'>,
   React.ComponentType<{ className?: string }>
 > = {
-  overview: LayoutDashboard,
-  studio: Workflow,
-  simulator: Activity,
-  assets: Server,
-  'ai-lab': Radar,
-  compliance: ClipboardCheck,
-  governance: SlidersHorizontal,
-  manual: HelpCircle,
+  overview: Compass,
+  'ai-lab': Crosshair,
+  simulator: Cpu,
+  assets: HardDrive,
+  compliance: ShieldAlert,
+  studio: Network,
+  governance: Scale,
+  manual: BookText,
 };
 
 const NAV_ORDER: Exclude<TabId, 'procedure'>[] = [
@@ -124,7 +127,7 @@ export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [activeTab, setActiveTab] = useState<TabId>('overview');
   const [dashboardLens, setDashboardLens] = useState<DashboardLens>('all');
-  const [railExpanded, setRailExpanded] = useState(false);
+  const [rightDockExpanded, setRightDockExpanded] = useState(false);
   const [proceduresDrawerOpen, setProceduresDrawerOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedProcedureCode, setSelectedProcedureCode] = useState<string>('IAGS-01');
@@ -274,6 +277,43 @@ export default function App() {
     return t.nav[navId];
   };
 
+  // Concise single-line labels for the Top Command Navigation Deck
+  const getCompactNavLabel = (navId: Exclude<TabId, 'procedure'>): string => {
+    const labels: Record<typeof locale, Record<Exclude<TabId, 'procedure'>, string>> = {
+      pt: {
+        overview: 'Dashboard',
+        'ai-lab': 'Telemetria IA',
+        simulator: 'Simulador',
+        assets: 'Ativos OT',
+        compliance: 'CVEs & Audit',
+        studio: 'Interações',
+        governance: 'RACI',
+        manual: 'Manual',
+      },
+      en: {
+        overview: 'Dashboard',
+        'ai-lab': 'AI Telemetry',
+        simulator: 'Simulator',
+        assets: 'OT Assets',
+        compliance: 'CVEs & Audit',
+        studio: 'Interactions',
+        governance: 'RACI',
+        manual: 'Manual',
+      },
+      es: {
+        overview: 'Dashboard',
+        'ai-lab': 'Telemetría IA',
+        simulator: 'Simulador',
+        assets: 'Activos OT',
+        compliance: 'CVEs y Audit',
+        studio: 'Interacciones',
+        governance: 'RACI',
+        manual: 'Manual',
+      },
+    };
+    return labels[locale][navId];
+  };
+
   const headerTitle =
     activeTab === 'procedure'
       ? `${activeProcedure.code} — ${activeProcedure.shortTitle}`
@@ -407,10 +447,18 @@ export default function App() {
     setMobileMenuOpen(false);
   };
 
+  const handleOpenInsightsLens = () => {
+    setDashboardLens('insights');
+    setActiveTab('overview');
+    setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleOpenPeriodicReports = () => {
     setDashboardLens('reports');
     setActiveTab('overview');
     setMobileMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleExecuteManualDeepLink = (target: ManualDeepLinkTarget) => {
@@ -470,7 +518,7 @@ export default function App() {
             type="button"
             onClick={handleExportAllProcedures}
             title={t.sidebar.exportAllTitle}
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px] font-semibold text-blue-700 hover:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-sky-400"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px] font-semibold text-teal-700 hover:border-teal-600 dark:border-slate-700 dark:bg-slate-800 dark:text-cyan-400"
           >
             <Download className="h-3.5 w-3.5" />
             .md
@@ -484,7 +532,7 @@ export default function App() {
             value={sidebarProcFilter}
             onChange={(e) => setSidebarProcFilter(e.target.value)}
             placeholder={t.sidebar.filterPlaceholder}
-            className="w-full border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="w-full rounded-md border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-cyan-400"
           />
         </div>
       </div>
@@ -498,19 +546,19 @@ export default function App() {
               key={proc.code}
               type="button"
               onClick={() => handleOpenProcedure(proc.code)}
-              className={`flex w-full items-center gap-2.5 px-2.5 py-2 text-left transition-colors ${
+              className={`flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors ${
                 active
-                  ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                  ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                   : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70'
               }`}
             >
               <span
-                className="h-2 w-2 shrink-0"
-                style={{ backgroundColor: active ? '#ffffff' : dom.accentHex }}
+                className="h-2 w-2 shrink-0 rounded-xs"
+                style={{ backgroundColor: active ? (isDark ? '#020617' : '#ffffff') : dom.accentHex }}
               />
               <span
                 className={`shrink-0 font-mono text-[11px] font-semibold ${
-                  active ? 'text-sky-200' : 'text-blue-700 dark:text-sky-400'
+                  active ? 'opacity-90' : 'text-teal-700 dark:text-cyan-400'
                 }`}
               >
                 {proc.code}
@@ -523,150 +571,307 @@ export default function App() {
     </div>
   );
 
+  // Right rail utility items (distinct Cyber OT icon set & repositioned to RIGHT edge)
+  const rightDockUtilities = [
+    {
+      id: 'norms',
+      icon: ScrollText,
+      label: aiStrings.shell.proceduresDrawerBtn,
+      sub: 'IAGS-01 → IAGS-15',
+      active: activeTab === 'procedure' || proceduresDrawerOpen,
+      onClick: () => setProceduresDrawerOpen((prev) => !prev),
+    },
+    {
+      id: 'insights',
+      icon: Zap,
+      label: locale === 'pt' ? 'Insights & GMUDs' : locale === 'es' ? 'Insights y GMUDs' : 'Insights & GMUDs',
+      sub: locale === 'pt' ? 'Propostas IA' : locale === 'es' ? 'Propuestas IA' : 'AI Proposals',
+      active: activeTab === 'overview' && dashboardLens === 'insights',
+      onClick: handleOpenInsightsLens,
+    },
+    {
+      id: 'reports',
+      icon: Send,
+      label: aiStrings.shell.quickReportsBtn,
+      sub: locale === 'pt' ? 'Envio Periódico' : locale === 'es' ? 'Envío Periódico' : 'Scheduled Dispatch',
+      active: activeTab === 'overview' && dashboardLens === 'reports',
+      onClick: handleOpenPeriodicReports,
+    },
+    {
+      id: 'manual',
+      icon: BookText,
+      label: MANUAL_DATA[locale].ui.navLabel,
+      sub: MANUAL_DATA[locale].ui.navSubtitle,
+      active: activeTab === 'manual',
+      onClick: () => {
+        setActiveTab('manual');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    },
+    {
+      id: 'export',
+      icon: Download,
+      label: locale === 'pt' ? 'Exportar Normas' : locale === 'es' ? 'Exportar Normas' : 'Export Norms',
+      sub: 'Markdown (.md)',
+      active: false,
+      onClick: handleExportAllProcedures,
+    },
+  ];
+
   return (
-    <div className="relative min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
-      {/* v2.0 Thematic Cyber OT Ambient Backdrop */}
+    <div className="relative min-h-screen bg-slate-100 text-slate-900 transition-colors duration-200 dark:bg-[#030913] dark:text-slate-100">
+      {/* v2.0 Full-Viewport Modern Cyber OT Backdrop */}
       <CyberOtBackdrop isDark={isDark} />
 
-      {/* v2.0 Slim Collapsible Command Rail (Desktop) */}
-      <aside
-        className={`fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-slate-200/90 bg-white/90 backdrop-blur-md transition-[width] duration-200 dark:border-slate-800/90 dark:bg-slate-950/90 lg:flex ${
-          railExpanded ? 'w-64' : 'w-[72px]'
-        }`}
-      >
-        {/* Brand Anchor */}
-        <div className="flex h-16 items-center justify-center border-b border-slate-200/80 px-2.5 dark:border-slate-800/80">
-          <button
-            type="button"
-            onClick={() => {
-              setDashboardLens('all');
-              setActiveTab('overview');
-            }}
-            aria-label={t.backToDashboardAria}
-            className="flex w-full items-center justify-center overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-          >
-            {railExpanded ? <IagsLogo variant="full" /> : <IagsLogo variant="mark" size="md" />}
-          </button>
-        </div>
-
-        {/* Navigation Rail Items */}
-        <nav className="flex-1 space-y-1 overflow-y-auto p-2.5">
-          {NAV_ORDER.map((navId) => {
-            const Icon = NAV_ICONS[navId];
-            const active = activeTab === navId;
-            const navMeta = getNavMeta(navId);
-            return (
-              <button
-                key={navId}
-                type="button"
-                title={railExpanded ? undefined : `${navMeta.label} — ${navMeta.subtitle}`}
-                onClick={() => {
-                  if (navId === 'overview') setDashboardLens('all');
-                  setActiveTab(navId);
-                }}
-                className={`group flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors ${
-                  railExpanded ? 'justify-start' : 'justify-center'
-                } ${
-                  active
-                    ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-white'
-                }`}
-              >
-                <Icon
-                  className={`h-4 w-4 shrink-0 ${
-                    active ? 'text-sky-300 dark:text-white' : 'text-slate-500 dark:text-slate-400'
-                  }`}
-                />
-                {railExpanded && (
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-xs font-semibold leading-tight">
-                      {navMeta.label}
-                    </div>
-                    <div
-                      className={`mt-0.5 truncate text-[10.5px] leading-tight ${
-                        active
-                          ? 'text-slate-300 dark:text-blue-100'
-                          : 'text-slate-500 dark:text-slate-400'
-                      }`}
-                    >
-                      {navMeta.subtitle}
-                    </div>
-                  </div>
-                )}
-              </button>
-            );
-          })}
-
-          {/* Procedures Library Rail Trigger */}
-          <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800/80">
+      {/* v2.0 Top Command Bar (Brand + Horizontal Primary Navigation + AI Analyst CTA) */}
+      <header className="sticky top-0 z-30 border-b border-slate-300/75 bg-white/82 backdrop-blur-xl transition-colors duration-200 dark:border-cyan-500/20 dark:bg-[#06101e]/84">
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6">
+          {/* Zone 1: Brand Lockup */}
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
-              title={railExpanded ? undefined : aiStrings.shell.proceduresDrawerTitle}
-              onClick={() => setProceduresDrawerOpen((prev) => !prev)}
-              className={`flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors ${
-                railExpanded ? 'justify-start' : 'justify-center'
-              } ${
-                activeTab === 'procedure' || proceduresDrawerOpen
-                  ? 'bg-blue-50 text-blue-800 dark:bg-sky-950/60 dark:text-sky-300'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/80 dark:hover:text-white'
+              onClick={() => setMobileMenuOpen(true)}
+              className="rounded-lg border border-slate-300 p-1.5 text-slate-700 dark:border-slate-700 dark:text-slate-200 lg:hidden"
+              aria-label={t.openNavAria}
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setDashboardLens('all');
+                setActiveTab('overview');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              aria-label={t.backToDashboardAria}
+              className="flex shrink-0 items-center gap-2.5 text-left focus:outline-none"
+            >
+              <IagsLogo variant="mark" size="md" />
+              <div className="hidden sm:block">
+                <div className="font-display text-sm font-bold tracking-tight text-slate-900 whitespace-nowrap dark:text-white">
+                  IAGS <span className="font-mono text-xs text-teal-700 dark:text-cyan-400">2.0</span>
+                </div>
+                <div className="font-mono text-[10px] text-slate-500 whitespace-nowrap dark:text-slate-400">
+                  Cyber OT Command
+                </div>
+              </div>
+            </button>
+          </div>
+
+          {/* Zone 2: Horizontal Top Module Navigation Deck (Repositioned from Left Sidebar!) */}
+          <nav
+            aria-label="Primary Workspace Navigation"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-1 overflow-x-auto lg:flex"
+          >
+            {NAV_ORDER.map((navId) => {
+              const Icon = NAV_ICONS[navId];
+              const active = activeTab === navId;
+              return (
+                <button
+                  key={navId}
+                  type="button"
+                  onClick={() => {
+                    if (navId === 'overview') setDashboardLens('all');
+                    setActiveTab(navId);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors ${
+                    active
+                      ? 'bg-teal-700/10 text-teal-800 dark:bg-cyan-500/15 dark:text-cyan-300'
+                      : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+                  }`}
+                >
+                  <Icon
+                    className={`h-3.5 w-3.5 shrink-0 ${
+                      active
+                        ? 'text-teal-700 dark:text-cyan-400'
+                        : 'text-slate-400 dark:text-slate-500'
+                    }`}
+                  />
+                  <span>{getCompactNavLabel(navId)}</span>
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-2 -bottom-[13px] h-0.5 bg-teal-700 dark:bg-cyan-400"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Primary Command Action (AI Analyst) */}
+          <div className="flex shrink-0 items-center gap-2">
+            {/* Mobile-only Theme + Norms shortcuts */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? t.switchToLightAria : t.switchToDarkAria}
+              className="inline-flex shrink-0 items-center rounded-lg border border-slate-300 bg-white/90 p-2 text-slate-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200 lg:hidden"
+            >
+              {isDark ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAiPanelOpen((prev) => !prev)}
+              aria-expanded={aiPanelOpen}
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+                aiPanelOpen
+                  ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-950'
+                  : 'bg-teal-700 text-white hover:bg-teal-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400'
               }`}
             >
-              <BookOpen className="h-4 w-4 shrink-0" />
-              {railExpanded && (
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-xs font-semibold leading-tight">
-                    {aiStrings.shell.proceduresDrawerBtn}
-                  </div>
-                  <div className="mt-0.5 truncate text-[10.5px] text-slate-500 dark:text-slate-400">
-                    IAGS-01 → IAGS-15
-                  </div>
-                </div>
+              <Terminal className="h-3.5 w-3.5 shrink-0" />
+              <span>{aiPanelOpen ? aiStrings.headerBtnClose : aiStrings.headerBtnOpen}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* NEW v2.0 Right-Edge Floating Cyber OT Command Rail (Repositioned from Left to Right!) */}
+      {!aiPanelOpen && (
+        <aside
+          aria-label="Cyber OT Utility Rail"
+          className={`fixed bottom-0 right-0 top-16 z-20 hidden flex-col border-l border-slate-300/75 bg-white/82 backdrop-blur-xl transition-[width] duration-200 dark:border-cyan-500/20 dark:bg-[#06101e]/84 lg:flex ${
+            rightDockExpanded ? 'w-60' : 'w-[68px]'
+          }`}
+        >
+          {/* Utility Quick Launchers */}
+          <div className="flex-1 space-y-1.5 overflow-y-auto p-2.5">
+            {rightDockUtilities.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  title={rightDockExpanded ? undefined : `${item.label} — ${item.sub}`}
+                  onClick={item.onClick}
+                  className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-left transition-colors ${
+                    rightDockExpanded ? 'justify-start' : 'justify-center'
+                  } ${
+                    item.active
+                      ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
+                      : 'text-slate-600 hover:bg-slate-200/75 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-cyan-500/15 dark:hover:text-cyan-300'
+                  }`}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  {rightDockExpanded && (
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-xs font-semibold leading-tight">
+                        {item.label}
+                      </div>
+                      <div
+                        className={`mt-0.5 truncate font-mono text-[10px] leading-tight ${
+                          item.active
+                            ? 'opacity-85'
+                            : 'text-slate-500 dark:text-slate-400'
+                        }`}
+                      >
+                        {item.sub}
+                      </div>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Bottom Controls: Locale Switcher + Light/Dark Theme + Expand/Collapse */}
+          <div className="space-y-2 border-t border-slate-200/80 p-2.5 dark:border-slate-800/80">
+            {/* Compact Locale Switcher */}
+            <div
+              role="group"
+              aria-label={t.languageLabel}
+              className={`grid gap-1 rounded-lg border border-slate-200 bg-slate-100/80 p-1 dark:border-slate-800 dark:bg-slate-950/80 ${
+                rightDockExpanded ? 'grid-cols-3' : 'grid-cols-1'
+              }`}
+            >
+              {LOCALE_OPTIONS.map((opt) => {
+                const selected = locale === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setLocale(opt.id)}
+                    aria-pressed={selected}
+                    title={opt.label}
+                    className={`rounded-md py-1 font-mono text-[10.5px] font-semibold transition-colors ${
+                      selected
+                        ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
+                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    }`}
+                  >
+                    {opt.code}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? t.switchToLightAria : t.switchToDarkAria}
+              title={isDark ? t.themeLight : t.themeDark}
+              className={`flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white/90 px-2.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-teal-600 dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-cyan-400 ${
+                rightDockExpanded ? 'justify-start' : 'justify-center'
+              }`}
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4 shrink-0 text-amber-400" />
+              ) : (
+                <Moon className="h-4 w-4 shrink-0 text-teal-700" />
+              )}
+              {rightDockExpanded && (
+                <span className="truncate">{isDark ? t.themeLight : t.themeDark}</span>
+              )}
+            </button>
+
+            {/* Expand / Collapse Right Rail */}
+            <button
+              type="button"
+              onClick={() => setRightDockExpanded((prev) => !prev)}
+              title={rightDockExpanded ? aiStrings.shell.collapseRail : aiStrings.shell.expandRail}
+              className={`flex w-full items-center gap-2 rounded-lg border border-slate-200 bg-white/80 px-2.5 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white ${
+                rightDockExpanded ? 'justify-start' : 'justify-center'
+              }`}
+            >
+              {rightDockExpanded ? (
+                <>
+                  <PanelRightClose className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{aiStrings.shell.collapseRail}</span>
+                </>
+              ) : (
+                <PanelRightOpen className="h-4 w-4 shrink-0" />
               )}
             </button>
           </div>
-        </nav>
+        </aside>
+      )}
 
-        {/* Bottom Rail Expand / Collapse Button */}
-        <div className="border-t border-slate-200/80 p-2.5 dark:border-slate-800/80">
-          <button
-            type="button"
-            onClick={() => setRailExpanded((prev) => !prev)}
-            title={railExpanded ? aiStrings.shell.collapseRail : aiStrings.shell.expandRail}
-            className="flex w-full items-center justify-center gap-2 border border-slate-200 bg-white/80 px-2 py-2 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
-          >
-            {railExpanded ? (
-              <>
-                <ChevronLeft className="h-4 w-4 shrink-0" />
-                <span className="truncate">{aiStrings.shell.collapseRail}</span>
-              </>
-            ) : (
-              <ChevronRight className="h-4 w-4 shrink-0" />
-            )}
-          </button>
-        </div>
-      </aside>
-
-      {/* Slide-Over Normative Procedures Library Drawer (All 15 IAGS Norms) */}
+      {/* Slide-Over Normative Procedures Library Drawer (Opens from RIGHT side!) */}
       {proceduresDrawerOpen && (
-        <div className="fixed inset-0 z-40 flex">
+        <div className="fixed inset-0 z-40 flex justify-end">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[2px]"
             onClick={() => setProceduresDrawerOpen(false)}
           />
           <div
-            className={`relative z-50 flex h-full w-80 max-w-[90vw] flex-col border-r border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900 ${
-              railExpanded ? 'lg:ml-64' : 'lg:ml-[72px]'
+            className={`relative z-50 flex h-full w-80 max-w-[90vw] flex-col border-l border-slate-200 bg-white shadow-2xl dark:border-cyan-500/25 dark:bg-[#081322] ${
+              !aiPanelOpen ? (rightDockExpanded ? 'lg:mr-60' : 'lg:mr-[68px]') : ''
             }`}
           >
             <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-              <span className="font-mono text-[11px] font-semibold text-blue-700 dark:text-sky-400">
+              <span className="font-mono text-[11px] font-semibold text-teal-700 dark:text-cyan-400">
                 IAGS-01 · IAGS-15
               </span>
               <button
                 type="button"
                 onClick={() => setProceduresDrawerOpen(false)}
                 aria-label={t.closeNavAria}
-                className="border border-slate-200 p-1 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                className="rounded-md border border-slate-200 p-1 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -686,7 +891,7 @@ export default function App() {
             className="fixed inset-0 bg-slate-950/60"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative flex w-80 max-w-[88vw] flex-col bg-white shadow-xl dark:bg-slate-900">
+          <div className="relative flex w-80 max-w-[88vw] flex-col bg-white shadow-xl dark:bg-[#081322]">
             <div className="flex items-center gap-2 border-b border-slate-200 p-3 dark:border-slate-800">
               <button
                 type="button"
@@ -704,7 +909,7 @@ export default function App() {
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label={t.closeNavAria}
-                className="shrink-0 self-start border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
+                className="shrink-0 self-start rounded-md border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -725,9 +930,9 @@ export default function App() {
                         setActiveTab(navId);
                         setMobileMenuOpen(false);
                       }}
-                      className={`flex w-full items-center gap-2.5 px-2.5 py-2 text-left text-xs font-semibold ${
+                      className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-semibold ${
                         active
-                          ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                          ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                           : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
                       }`}
                     >
@@ -737,6 +942,22 @@ export default function App() {
                   );
                 })}
               </div>
+              <div className="mt-3 flex items-center gap-1 border-t border-slate-200 pt-2.5 dark:border-slate-800">
+                {LOCALE_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setLocale(opt.id)}
+                    className={`flex-1 rounded-md py-1 font-mono text-xs font-semibold ${
+                      locale === opt.id
+                        ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
+                        : 'border border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300'
+                    }`}
+                  >
+                    {opt.code}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {renderProceduresList()}
@@ -744,135 +965,39 @@ export default function App() {
         </div>
       )}
 
-      {/* Main Content Wrapper */}
+      {/* Main Content Canvas (Balanced cleanly against Right Utility Rail / AI Panel) */}
       <div
         className={`relative z-10 transition-[padding] duration-200 ${
-          railExpanded ? 'lg:pl-64' : 'lg:pl-[72px]'
-        } ${aiPanelOpen ? 'xl:pr-[420px]' : ''}`}
+          aiPanelOpen
+            ? 'xl:pr-[420px]'
+            : rightDockExpanded
+            ? 'lg:pr-60'
+            : 'lg:pr-[68px]'
+        }`}
       >
-        {/* v2.0 Translucent Command Header */}
-        <header className="sticky top-0 z-20 border-b border-slate-200/85 bg-white/85 backdrop-blur-md transition-colors duration-200 dark:border-slate-800/85 dark:bg-slate-950/82">
-          <div className="mx-auto flex h-16 max-w-[1520px] items-center justify-between gap-4 px-4 sm:px-6">
-            {/* Left Zone: Active Context & Breadcrumb */}
-            <div className="flex min-w-0 items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(true)}
-                className="border border-slate-200 p-1.5 text-slate-700 dark:border-slate-700 dark:text-slate-200 lg:hidden"
-                aria-label={t.openNavAria}
-              >
-                <Menu className="h-4 w-4" />
-              </button>
-              <IagsLogo variant="mark" size="md" className="lg:hidden" />
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  <span className="font-semibold text-blue-700 dark:text-sky-400">
-                    {aiStrings.shell.cyberOtEdition}
-                  </span>
-                </div>
-                <h1 className="truncate font-display text-sm font-bold text-slate-900 sm:text-base dark:text-white">
+        <main className="mx-auto max-w-[1520px] px-4 py-6 sm:px-6">
+          {/* Subtle Contextual View Breadcrumb for non-Overview tabs */}
+          {activeTab !== 'overview' && (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-2 font-mono">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDashboardLens('all');
+                    setActiveTab('overview');
+                  }}
+                  className="font-semibold text-teal-700 hover:underline dark:text-cyan-400"
+                >
+                  IAGS 2.0
+                </button>
+                <span aria-hidden="true">/</span>
+                <h1 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                   {headerTitle}
                 </h1>
               </div>
             </div>
+          )}
 
-            {/* Right Zone: Manual + Procedures Drawer + Periodic Reports + AI Analyst + Locale + Theme */}
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('manual');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className={`hidden shrink-0 items-center gap-1.5 whitespace-nowrap border px-3 py-1.5 text-xs font-semibold transition-colors xl:inline-flex ${
-                  activeTab === 'manual'
-                    ? 'border-slate-900 bg-slate-900 text-white dark:border-blue-600 dark:bg-blue-600 dark:text-white'
-                    : 'border-slate-200 bg-white/90 text-slate-700 hover:border-blue-600 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-sky-500 dark:hover:text-sky-300'
-                }`}
-              >
-                <HelpCircle className="h-3.5 w-3.5 shrink-0" />
-                <span>Manual</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setProceduresDrawerOpen((prev) => !prev)}
-                className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-600 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-sky-500 dark:hover:text-sky-300 md:inline-flex"
-              >
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                <span>{aiStrings.shell.proceduresDrawerBtn}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleOpenPeriodicReports}
-                className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-600 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-sky-500 dark:hover:text-sky-300 sm:inline-flex"
-              >
-                <CalendarClock className="h-3.5 w-3.5 shrink-0" />
-                <span>{aiStrings.shell.quickReportsBtn}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setAiPanelOpen((prev) => !prev)}
-                aria-expanded={aiPanelOpen}
-                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  aiPanelOpen
-                    ? 'border-slate-900 bg-slate-900 text-white dark:border-blue-600 dark:bg-blue-600 dark:text-white'
-                    : 'border-blue-600 bg-blue-600 text-white hover:bg-blue-700 dark:border-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500'
-                }`}
-              >
-                <Bot className="h-3.5 w-3.5 shrink-0" />
-                <span>{aiPanelOpen ? aiStrings.headerBtnClose : aiStrings.headerBtnOpen}</span>
-              </button>
-
-              <div
-                className="inline-flex shrink-0 items-center border border-slate-200 bg-white/90 dark:border-slate-700 dark:bg-slate-900/90"
-                role="group"
-                aria-label={t.languageLabel}
-              >
-                <span className="hidden items-center px-2 text-slate-400 dark:text-slate-500 sm:inline-flex">
-                  <Globe className="h-3.5 w-3.5" />
-                </span>
-                {LOCALE_OPTIONS.map((opt) => {
-                  const selected = locale === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setLocale(opt.id)}
-                      aria-pressed={selected}
-                      title={opt.label}
-                      className={`px-2 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
-                        selected
-                          ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
-                      }`}
-                    >
-                      {opt.code}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={isDark ? t.switchToLightAria : t.switchToDarkAria}
-                title={isDark ? t.themeLight : t.themeDark}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-200 bg-white/90 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:bg-slate-800"
-              >
-                {isDark ? (
-                  <Sun className="h-3.5 w-3.5 text-amber-400" />
-                ) : (
-                  <Moon className="h-3.5 w-3.5 text-slate-600" />
-                )}
-              </button>
-            </div>
-          </div>
-        </header>
-
-        <main className="mx-auto max-w-[1520px] px-4 py-6 sm:px-6">
           {activeTab === 'overview' && (
             <OverviewView
               assets={assets}

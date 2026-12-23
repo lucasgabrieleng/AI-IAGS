@@ -353,207 +353,209 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* v2.0 Cyber OT Thematic Command Hero + Live Dynamic Filters */}
-      <CyberOtHeroFrame isDark={isDark}>
-        <div className="p-5 sm:p-6">
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-            <div className="min-w-0 max-w-2xl">
-              <div className="font-mono text-[11px] font-semibold text-blue-700 dark:text-sky-400">
-                {dashV2.heroEyebrow}
-              </div>
-              <h2 className="mt-1.5 font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
-                {dashV2.heroTitle}
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
-                {dashV2.heroSubtitle}
-              </p>
-            </div>
+      {/* v2.0 Asymmetric Cyber OT Command Deck: Hero Showcase (8 cols) + 2x2 Live Telemetry Grid (4 cols) */}
+      <div className="grid grid-cols-1 items-stretch gap-5 xl:grid-cols-12">
+        <div className="xl:col-span-8">
+          <CyberOtHeroFrame isDark={isDark} className="h-full">
+            <div className="flex h-full flex-col justify-between p-5 sm:p-6">
+              <div>
+                <div className="font-mono text-[11px] font-semibold text-teal-700 dark:text-cyan-400">
+                  {dashV2.heroEyebrow}
+                </div>
+                <h2 className="mt-1.5 max-w-xl font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+                  {dashV2.heroTitle}
+                </h2>
+                <p className="mt-1.5 max-w-lg text-xs leading-relaxed text-slate-700 sm:text-sm dark:text-slate-300">
+                  {dashV2.heroSubtitle}
+                </p>
 
-            {/* Interactive Dashboard Lens Switcher (strict single-line tabs) */}
-            <div
-              role="tablist"
-              className="flex shrink-0 items-center gap-1 overflow-x-auto border border-slate-200 bg-white/90 p-1 dark:border-slate-700 dark:bg-slate-950/85"
-            >
-              {lensTabs.map((tab) => {
-                const active = activeLens === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveLens(tab.id)}
-                    className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs font-semibold transition-colors ${
-                      active
-                        ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Live Dynamic Filter Bar */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 pt-4 dark:border-slate-700/70">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                <Filter className="h-3.5 w-3.5" />
-                {filteredAssets.length}/{assets.length} OT
-              </span>
-
-              <select
-                value={classFilter}
-                onChange={(e) => setClassFilter(e.target.value)}
-                aria-label={dashV2.filterAllClasses}
-                className="border border-slate-300 bg-white/95 px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-              >
-                <option value="ALL">{dashV2.filterAllClasses}</option>
-                {ASSET_CLASSES.map((cls) => (
-                  <option key={cls} value={cls}>
-                    {trEnum(cls)}
-                  </option>
-                ))}
-              </select>
-
-              <div className="inline-flex border border-slate-300 bg-white/95 dark:border-slate-700 dark:bg-slate-900">
-                {(
-                  [
-                    { id: 'ALL', label: dashV2.filterAllStatus },
-                    { id: 'NON_COMPLIANT', label: dashV2.filterNonCompliant },
-                    { id: 'COMPLIANT', label: dashV2.filterCompliant },
-                  ] as const
-                ).map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setStatusFilter(opt.id)}
-                    className={`whitespace-nowrap px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                      statusFilter === opt.id
-                        ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
-                        : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-
-              {hasActiveFilter && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setClassFilter('ALL');
-                    setStatusFilter('ALL');
-                  }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline dark:text-sky-400"
+                {/* Interactive Dashboard Lens Switcher (strict single-line tabs) */}
+                <div
+                  role="tablist"
+                  className="mt-4 inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-slate-300/80 bg-white/85 p-1 backdrop-blur-md dark:border-cyan-500/25 dark:bg-slate-950/80"
                 >
-                  <RotateCcw className="h-3 w-3" />
-                  {dashV2.resetFilters}
-                </button>
-              )}
-            </div>
+                  {lensTabs.map((tab) => {
+                    const active = activeLens === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveLens(tab.id)}
+                        className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                          active
+                            ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
+                            : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-            <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] text-slate-600 tabular-nums dark:text-slate-300">
-              <span>SIEM High/Crit: {metrics.criticalLogs}</span>
-              <span className="text-slate-300 dark:text-slate-700">·</span>
-              <span>ERP/CMDB: {metrics.pgaSynced}/{metrics.scopeCount}</span>
+              {/* Live Dynamic Filter Bar */}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-300/70 pt-3.5 dark:border-cyan-500/20">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-slate-600 dark:text-slate-300">
+                    <Filter className="h-3.5 w-3.5 text-teal-700 dark:text-cyan-400" />
+                    {filteredAssets.length}/{assets.length} OT
+                  </span>
+
+                  <select
+                    value={classFilter}
+                    onChange={(e) => setClassFilter(e.target.value)}
+                    aria-label={dashV2.filterAllClasses}
+                    className="rounded-lg border border-slate-300 bg-white/95 px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-teal-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900/95 dark:text-slate-100 dark:focus:border-cyan-400"
+                  >
+                    <option value="ALL">{dashV2.filterAllClasses}</option>
+                    {ASSET_CLASSES.map((cls) => (
+                      <option key={cls} value={cls}>
+                        {trEnum(cls)}
+                      </option>
+                    ))}
+                  </select>
+
+                  <div className="inline-flex rounded-lg border border-slate-300 bg-white/95 p-0.5 dark:border-slate-700 dark:bg-slate-900/95">
+                    {(
+                      [
+                        { id: 'ALL', label: dashV2.filterAllStatus },
+                        { id: 'NON_COMPLIANT', label: dashV2.filterNonCompliant },
+                        { id: 'COMPLIANT', label: dashV2.filterCompliant },
+                      ] as const
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setStatusFilter(opt.id)}
+                        className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                          statusFilter === opt.id
+                            ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
+                            : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {hasActiveFilter && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setClassFilter('ALL');
+                        setStatusFilter('ALL');
+                      }}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:underline dark:text-cyan-400"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      {dashV2.resetFilters}
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-slate-700 tabular-nums dark:text-slate-300">
+                  <span>SIEM High/Crit: {metrics.criticalLogs}</span>
+                  <span className="text-slate-400 dark:text-slate-600">·</span>
+                  <span>ERP/CMDB: {metrics.pgaSynced}/{metrics.scopeCount}</span>
+                </div>
+              </div>
             </div>
-          </div>
+          </CyberOtHeroFrame>
         </div>
-      </CyberOtHeroFrame>
 
-      {/* Dynamic Executive KPI Ribbon (Interactive Drill-Down Tiles) */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <button
-          type="button"
-          onClick={() => onNavigate('studio')}
-          className="border border-slate-200/90 bg-white/92 p-4 text-left backdrop-blur-sm transition-colors hover:border-blue-500 dark:border-slate-800 dark:bg-slate-900/88 dark:hover:border-sky-500"
-        >
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-medium">{t.overview.kpiNormsTitle}</span>
-            <FileText className="h-4 w-4 text-slate-400 dark:text-slate-500" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-display text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
-              {ALL_PROCEDURES.length}
-            </span>
-            <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
-              {t.overview.kpiNormsBadge}
-            </span>
-          </div>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-            {GOVERNANCE_DOMAINS.length} {t.overview.kpiNormsFooter}
-          </p>
-        </button>
+        {/* Right 2x2 Frosted Telemetry KPI Deck */}
+        <div className="grid grid-cols-2 gap-3 xl:col-span-4">
+          <button
+            type="button"
+            onClick={() => onNavigate('studio')}
+            className="flex flex-col justify-between rounded-xl border border-slate-300/80 bg-white/80 p-4 text-left backdrop-blur-xl transition-colors hover:border-teal-600 dark:border-cyan-500/20 dark:bg-[#081322]/78 dark:hover:border-cyan-400"
+          >
+            <div className="flex items-start justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span className="font-medium leading-tight">{t.overview.kpiNormsTitle}</span>
+              <FileText className="h-4 w-4 shrink-0 text-teal-700 dark:text-cyan-400" />
+            </div>
+            <div className="my-2 flex items-baseline gap-2">
+              <span className="font-display text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
+                {ALL_PROCEDURES.length}
+              </span>
+              <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
+                {t.overview.kpiNormsBadge}
+              </span>
+            </div>
+            <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+              {GOVERNANCE_DOMAINS.length} {t.overview.kpiNormsFooter}
+            </p>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('assets')}
-          className="border border-slate-200/90 bg-white/92 p-4 text-left backdrop-blur-sm transition-colors hover:border-blue-500 dark:border-slate-800 dark:bg-slate-900/88 dark:hover:border-sky-500"
-        >
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-medium">{t.overview.kpiAssetsTitle}</span>
-            <ShieldCheck className="h-4 w-4 text-blue-600 dark:text-sky-400" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-display text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
-              {metrics.complianceRate}%
-            </span>
-            <span className="font-mono text-xs text-slate-500 tabular-nums dark:text-slate-400">
-              {metrics.compliantAssets}/{metrics.scopeCount} {t.overview.kpiAssetsCompliant}
-            </span>
-          </div>
-          <p className="mt-1.5 text-xs text-slate-500 tabular-nums dark:text-slate-400">
-            {metrics.pgaSynced}/{metrics.scopeCount} {t.overview.kpiAssetsSynced}
-          </p>
-        </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('assets')}
+            className="flex flex-col justify-between rounded-xl border border-slate-300/80 bg-white/80 p-4 text-left backdrop-blur-xl transition-colors hover:border-teal-600 dark:border-cyan-500/20 dark:bg-[#081322]/78 dark:hover:border-cyan-400"
+          >
+            <div className="flex items-start justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span className="font-medium leading-tight">{t.overview.kpiAssetsTitle}</span>
+              <ShieldCheck className="h-4 w-4 shrink-0 text-teal-700 dark:text-cyan-400" />
+            </div>
+            <div className="my-2 flex items-baseline gap-2">
+              <span className="font-display text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
+                {metrics.complianceRate}%
+              </span>
+              <span className="font-mono text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
+                {metrics.compliantAssets}/{metrics.scopeCount}
+              </span>
+            </div>
+            <p className="text-[11px] leading-snug text-slate-500 tabular-nums dark:text-slate-400">
+              {metrics.pgaSynced}/{metrics.scopeCount} {t.overview.kpiAssetsSynced}
+            </p>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('compliance')}
-          className="border border-slate-200/90 bg-white/92 p-4 text-left backdrop-blur-sm transition-colors hover:border-blue-500 dark:border-slate-800 dark:bg-slate-900/88 dark:hover:border-sky-500"
-        >
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-medium">{t.overview.kpiVulnsTitle}</span>
-            <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-display text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
-              {metrics.openHighVulns}
-            </span>
-            <span className="font-mono text-xs text-amber-700 dark:text-amber-400">
-              {t.overview.kpiVulnsBadge}
-            </span>
-          </div>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-            {t.overview.kpiVulnsFooter}
-          </p>
-        </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('compliance')}
+            className="flex flex-col justify-between rounded-xl border border-slate-300/80 bg-white/80 p-4 text-left backdrop-blur-xl transition-colors hover:border-teal-600 dark:border-cyan-500/20 dark:bg-[#081322]/78 dark:hover:border-cyan-400"
+          >
+            <div className="flex items-start justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span className="font-medium leading-tight">{t.overview.kpiVulnsTitle}</span>
+              <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+            </div>
+            <div className="my-2 flex items-baseline gap-2">
+              <span className="font-display text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
+                {metrics.openHighVulns}
+              </span>
+              <span className="font-mono text-[11px] text-amber-700 dark:text-amber-400">
+                {t.overview.kpiVulnsBadge}
+              </span>
+            </div>
+            <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+              {t.overview.kpiVulnsFooter}
+            </p>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('ai-lab')}
-          className="border border-slate-200/90 bg-white/92 p-4 text-left backdrop-blur-sm transition-colors hover:border-blue-500 dark:border-slate-800 dark:bg-slate-900/88 dark:hover:border-sky-500"
-        >
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span className="font-medium">{t.overview.kpiActionsTitle}</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="font-display text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
-              {metrics.openActions}
-            </span>
-            <span className="font-mono text-xs text-red-700 tabular-nums dark:text-red-400">
-              {metrics.secOpsEscalations} {t.overview.kpiActionsEscalated}
-            </span>
-          </div>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-            {t.overview.kpiActionsFooter}
-          </p>
-        </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('ai-lab')}
+            className="flex flex-col justify-between rounded-xl border border-slate-300/80 bg-white/80 p-4 text-left backdrop-blur-xl transition-colors hover:border-teal-600 dark:border-cyan-500/20 dark:bg-[#081322]/78 dark:hover:border-cyan-400"
+          >
+            <div className="flex items-start justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span className="font-medium leading-tight">{t.overview.kpiActionsTitle}</span>
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            </div>
+            <div className="my-2 flex items-baseline gap-2">
+              <span className="font-display text-2xl font-bold text-slate-900 tabular-nums dark:text-white">
+                {metrics.openActions}
+              </span>
+              <span className="font-mono text-[11px] text-red-700 tabular-nums dark:text-red-400">
+                {metrics.secOpsEscalations} {t.overview.kpiActionsEscalated}
+              </span>
+            </div>
+            <p className="text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+              {t.overview.kpiActionsFooter}
+            </p>
+          </button>
+        </div>
       </div>
 
       {/* Dynamic Interactive Charts Suite (Reactive to Filters & Cross-Filterable) */}
@@ -575,7 +577,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
 
       {/* Live Purdue Layer OT Security Posture Interactive Map (shown in Dynamic Overview) */}
       {activeLens === 'all' && (
-        <section className="border border-slate-200/90 bg-white/92 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88">
+        <section className="overflow-hidden rounded-xl border border-slate-300/80 bg-white/80 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78">
           <div className="flex flex-col gap-2 border-b border-slate-200 px-5 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
@@ -817,7 +819,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       {/* Quarterly IAGS Committee Minutes + AI Executive Minute Synthesizer */}
       {(activeLens === 'all' || activeLens === 'analytics') && (
         <>
-          <div className="border border-slate-200/90 bg-white/92 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88">
+          <div className="overflow-hidden rounded-xl border border-slate-300/80 bg-white/80 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78">
             <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">

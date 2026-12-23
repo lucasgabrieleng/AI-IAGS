@@ -18,10 +18,12 @@ Aligned with **ISA/IEC 62443-2-1**, **ISO/IEC 27001**, **ISO/IEC 20000**, and **
 
 ## What's New in IAGS v2.0
 
-### 1. Cyber OT Command Layout & Thematic Backdrops
-- **Slim Collapsible Left Navigation Rail:** Expands/collapses smoothly between icon-rail (`72px`) and labeled command-rail (`256px`), freeing canvas width for topology maps, dynamic charts, and docked AI sessions.
-- **Searchable `15 Normas` Slide-Over Drawer:** Instant access to `IAGS-01` through `IAGS-15` from any screen without cluttering the primary workspace, including one-click `.md` full compendium export.
-- **Thematic Cyber OT Schematic Backdrops:** Custom Light and Dark industrial network & Purdue-layer architectural backdrops blended behind translucent command headers and frosted glass-slate panels.
+### 1. Redesigned Cyber OT Command Architecture & Thematic Backdrops
+- **Horizontal Top Command Navigation Deck:** Primary workspace navigation (`Dashboard`, `Telemetria IA`, `Simulador`, `Ativos OT`, `CVEs & Audit`, `Interações`, `RACI`, `Manual`) moved into a sleek frosted top command bar with dedicated Cyber OT iconography (`Compass`, `Crosshair`, `Cpu`, `HardDrive`, `ShieldAlert`, `Network`, `Scale`, `BookText`) and an active petrol-teal / electric-cyan highlight.
+- **Right-Edge Floating Cyber OT Utility Rail:** Collapsible vertical dock anchored on the right edge (`68px` icon dock ↔ `240px` expanded) housing quick actions for **`15 Normas`** (`ScrollText`), **`Insights & GMUDs`** (`Zap`), **`Relatórios IA`** (`Send`), **`Manual`** (`BookText`), **Compendium `.md` Export** (`Download`), **`PT | EN | ES`** locale switching, and **Light / Dark** mode toggling — automatically yielding when the docked **AI Analyst** panel opens.
+- **Right-Side Searchable `15 Normas` Slide-Over Drawer:** Slides smoothly from the right edge for instant access to `IAGS-01` through `IAGS-15` from any screen without cluttering the primary workspace.
+- **Asymmetric 12-Column Dashboard Command Deck:** Pairs a widescreen 8-column **Cyber OT Hero Showcase** (with integrated lens switcher and live scope filters) alongside a 4-column **2×2 Frosted Glass Telemetry KPI Deck**.
+- **Custom High-Resolution Cyber OT Backdrops (Light & Dark):** Dedicated architectural SCADA/PLC/Purdue schematic canvases and isometric Cyber OT hero artwork rendered behind translucent `rounded-xl` frosted glass cards (`#081322/78` dark obsidian with cyan hairlines · crisp ceramic-white glass with petrol-teal accents in light mode).
 
 ### 2. Dynamic Executive Dashboard & Live Interactive Charts
 - **Live Workspace Filters & Lens Switcher:** Filter dynamically by **Asset Class** and **Compliance Status** (`All`, `Pending / Incidents`, `Compliant`) or focus by lens (`Dynamic Overview`, `AI Insights & GMUDs`, `Periodic Reports`, `Analytics & Committee`).
@@ -46,7 +48,7 @@ Aligned with **ISA/IEC 62443-2-1**, **ISO/IEC 27001**, **ISO/IEC 20000**, and **
 ## Visual Tour & Live Snapshots
 
 ### Executive Dashboard v2.0 — Adaptive Light & Dark Cyber OT Modes
-The new Cyber OT command workspace pairs collapsible navigation, thematic schematic backdrops, live class/status filters, KPI drill-down cards, and the dynamic Recharts suite across Light and Dark modes — with instant **PT / EN / ES** localization.
+The redesigned Cyber OT v2.0 workspace features the **Horizontal Top Command Navigation Deck**, **Right-Edge Floating Utility Rail**, **Asymmetric Hero + 2×2 KPI Command Deck**, custom high-resolution Light/Dark Cyber OT thematic backdrops, live class/status filters, and the dynamic Recharts suite — with instant **PT / EN / ES** localization.
 
 | Light Mode | Dark Mode |
 | :---: | :---: |
@@ -103,7 +105,7 @@ Track CVSS remediation SLAs (`60d / 90d / 120d / 180d`), launch per-CVE **AI Ris
 ![Vulnerabilities, Patching & Audits](docs/screenshots/06-compliance-audits-dark.png)
 
 ### Dynamic Interactive User Manual (In-App & GitHub HTML)
-Access the searchable, trilingual **Interactive User Manual** directly from the left command rail or top bar to jump live into any Dashboard lens, chart, AI tool, asset, or `IAGS-01`–`IAGS-15` procedure, follow persistent role-based playbooks, or open the standalone navigable HTML guide at [`docs/manual-iags-v2.html`](docs/manual-iags-v2.html).
+Access the searchable, trilingual **Interactive User Manual** directly from the top command deck or right-edge utility rail to jump live into any Dashboard lens, chart, AI tool, asset, or `IAGS-01`–`IAGS-15` procedure, follow persistent role-based playbooks, or open the standalone navigable HTML guide at [`docs/manual-iags-v2.html`](docs/manual-iags-v2.html).
 
 ![Dynamic Interactive User Manual](docs/screenshots/13-interactive-manual-dark.png)
 
@@ -184,15 +186,15 @@ Access the searchable, trilingual **Interactive User Manual** directly from the 
 │   └── assets/aistudio/                   # High-DPI Light & Dark IAGS brand assets
 └── src/
     ├── main.tsx                           # React 19 root mount wrapped in I18nProvider
-    ├── App.tsx                            # v2.0 command shell, collapsible icon rail, 15 Normas drawer & AI state
+    ├── App.tsx                            # v2.0 Top Command Navigation Deck, Right-Edge Utility Rail, 15 Normas drawer & AI state
     ├── index.css                          # Tailwind CSS v4 configuration and typography tokens
     ├── assets/
-    │   └── images/                        # Custom Cyber OT Light & Dark thematic backdrop artwork
+    │   └── images/                        # High-resolution Light & Dark Cyber OT canvas & hero artwork
     ├── services/
     │   └── aiClient.ts                    # Workspace context builder, SSE chat & typed AI endpoint clients
     ├── components/
     │   ├── IagsLogo.tsx                   # Theme-aware high-DPI IAGS banner & mark component
-    │   ├── CyberOtBackdrop.tsx            # Thematic Cyber OT canvas & Hero backdrop frames (Light & Dark)
+    │   ├── CyberOtBackdrop.tsx            # Thematic Cyber OT full-canvas & Hero backdrop frames (Light & Dark)
     │   ├── GraphExpandableFrame.tsx       # Reusable fullscreen expansion wrapper for graphs & maps
     │   ├── OverviewView.tsx               # v2.0 Dynamic Executive Dashboard, Purdue Posture Map & Committee Briefs
     │   ├── DynamicDashboardCharts.tsx     # 4-card live interactive Recharts suite with cross-filtering

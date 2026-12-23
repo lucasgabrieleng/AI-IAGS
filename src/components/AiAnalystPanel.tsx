@@ -325,12 +325,12 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
       {/* Docked Right-Hand AI Analyst Panel */}
       <aside
         aria-label={ai.panel.title}
-        className="fixed inset-y-0 right-0 z-40 flex w-full flex-col border-l border-slate-200 bg-white transition-colors duration-200 dark:border-slate-800 dark:bg-slate-900 sm:w-[420px] xl:z-30"
+        className="fixed inset-y-0 right-0 z-40 flex w-full flex-col border-l border-slate-200/80 bg-white/95 backdrop-blur-xl transition-colors duration-200 dark:border-cyan-500/20 dark:bg-[#060f1d]/95 sm:w-[420px] xl:top-16 xl:z-30"
       >
         {/* Top Header */}
-        <div className="flex items-start justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
+        <div className="flex items-start justify-between gap-2 border-b border-slate-200/80 px-4 py-3 dark:border-cyan-500/15">
           <div className="flex min-w-0 items-start gap-2.5">
-            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-slate-200 bg-slate-900 text-white dark:border-slate-700 dark:bg-blue-600">
+            <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-teal-600/20 bg-teal-700 text-white dark:border-cyan-400/30 dark:bg-cyan-500 dark:text-slate-950">
               <Bot className="h-4 w-4" />
             </div>
             <div className="min-w-0">
@@ -338,7 +338,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
                 <h2 className="truncate font-display text-sm font-bold text-slate-900 dark:text-white">
                   {ai.panel.title}
                 </h2>
-                <span className="font-mono text-[10px] font-semibold text-blue-700 dark:text-sky-400">
+                <span className="font-mono text-[10px] font-semibold text-teal-700 dark:text-cyan-400">
                   {ai.versionBadge}
                 </span>
               </div>
@@ -356,7 +356,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
                 disabled={isStreaming}
                 title={ai.panel.clearChat}
                 aria-label={ai.panel.clearChat}
-                className="border border-slate-200 p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                className="rounded-md border border-slate-200 p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40 dark:border-cyan-500/20 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -366,7 +366,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
               onClick={onClose}
               title={ai.panel.closePanel}
               aria-label={ai.panel.closePanel}
-              className="border border-slate-200 p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="rounded-md border border-slate-200 p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-cyan-500/20 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -374,7 +374,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
         </div>
 
         {/* Active Context Strip (Unboxed typographic metadata, zero pills) */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2 font-mono text-[10.5px] text-slate-600 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/90 px-4 py-2 font-mono text-[10.5px] text-slate-600 dark:border-cyan-500/15 dark:bg-[#050b14]/85 dark:text-slate-400">
           <div className="flex min-w-0 items-center gap-1.5 truncate">
             <span className="uppercase tracking-wider text-slate-400 dark:text-slate-500">
               {ai.panel.contextLabel}:
@@ -393,7 +393,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenAssetInLab(focusedAssetTag)}
-                className="font-semibold text-blue-700 hover:underline dark:text-sky-400"
+                className="font-semibold text-teal-700 hover:underline dark:text-cyan-400"
               >
                 {focusedAssetTag}
               </button>
@@ -413,7 +413,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
         <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
           {messages.length === 0 ? (
             <div className="space-y-4">
-              <div className="border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/70">
+              <div className="rounded-lg border border-slate-200/80 bg-slate-50/80 p-3.5 dark:border-cyan-500/15 dark:bg-[#081322]/75">
                 <h3 className="font-display text-xs font-semibold text-slate-900 dark:text-white">
                   {ai.panel.emptyTitle}
                 </h3>
@@ -433,10 +433,10 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
                       type="button"
                       disabled={isStreaming}
                       onClick={() => onSendMessage(item.prompt)}
-                      className="flex w-full items-center justify-between gap-2 border border-slate-200 bg-white px-3 py-2.5 text-left text-xs font-medium text-slate-800 transition-colors hover:border-blue-600 hover:bg-blue-50/40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-500 dark:hover:bg-slate-800/80"
+                      className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200/90 bg-white px-3 py-2.5 text-left text-xs font-medium text-slate-800 transition-colors hover:border-teal-600 hover:bg-teal-50/40 dark:border-cyan-500/15 dark:bg-[#081322]/70 dark:text-slate-200 dark:hover:border-cyan-400/60 dark:hover:bg-[#0c1d33]"
                     >
                       <span className="leading-snug">{item.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-teal-700 dark:text-cyan-400" />
                     </button>
                   ))}
                 </div>
@@ -454,12 +454,12 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
                     <span className="tabular-nums">{msg.timestamp}</span>
                   </div>
                   <div
-                    className={`border px-3 py-2.5 ${
+                    className={`rounded-lg border px-3 py-2.5 ${
                       isUser
-                        ? 'border-slate-900 bg-slate-900 text-white dark:border-blue-600 dark:bg-blue-600 dark:text-white'
+                        ? 'border-teal-700 bg-teal-700 text-white dark:border-cyan-500 dark:bg-cyan-500 dark:text-slate-950'
                         : msg.error
                         ? 'border-red-300 bg-red-50 text-red-900 dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-200'
-                        : 'border-slate-200 bg-slate-50/70 text-slate-800 dark:border-slate-800 dark:bg-slate-950/70 dark:text-slate-200'
+                        : 'border-slate-200/80 bg-slate-50/80 text-slate-800 dark:border-cyan-500/15 dark:bg-[#081322]/80 dark:text-slate-200'
                     }`}
                   >
                     {isUser ? (
@@ -474,7 +474,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
                       />
                     ) : (
                       <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                        <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600 dark:text-sky-400" />
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-teal-600 dark:text-cyan-400" />
                         <span>{ai.panel.streamingLabel}</span>
                       </div>
                     )}
@@ -485,7 +485,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
           )}
 
           {error && (
-            <div className="flex items-start gap-2 border border-red-300 bg-red-50 px-3 py-2.5 text-xs text-red-900 dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-200">
+            <div className="flex items-start gap-2 rounded-lg border border-red-300 bg-red-50 px-3 py-2.5 text-xs text-red-900 dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-200">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
               <span className="leading-snug">{error}</span>
             </div>
@@ -495,7 +495,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
         {/* Composer */}
         <form
           onSubmit={handleSubmit}
-          className="border-t border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/70"
+          className="border-t border-slate-200/80 bg-slate-50/80 p-3 dark:border-cyan-500/15 dark:bg-[#050b14]/90"
         >
           <div className="flex flex-col gap-2">
             <textarea
@@ -504,7 +504,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={ai.panel.inputPlaceholder}
-              className="w-full resize-none border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none dark:border-cyan-500/25 dark:bg-[#081322] dark:text-slate-100 dark:focus:border-cyan-400"
             />
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10px] leading-tight text-slate-500 dark:text-slate-400">
@@ -514,7 +514,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
                 <button
                   type="button"
                   onClick={onStopStreaming}
-                  className="inline-flex shrink-0 items-center gap-1.5 border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"
                 >
                   <Square className="h-3 w-3" />
                   {ai.panel.stopBtn}
@@ -523,7 +523,7 @@ export const AiAnalystPanel: React.FC<AiAnalystPanelProps> = ({
                 <button
                   type="submit"
                   disabled={!draft.trim()}
-                  className="inline-flex shrink-0 items-center gap-1.5 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-40 dark:bg-blue-600 dark:hover:bg-blue-500"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-teal-800 disabled:opacity-40 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
                 >
                   <Send className="h-3 w-3" />
                   {ai.panel.sendBtn}

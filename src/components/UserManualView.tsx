@@ -216,8 +216,8 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(ui.heroTitle)}</title>
   <style>
-    :root { --bg:#f8fafc; --surface:#ffffff; --border:#e2e8f0; --text:#0f172a; --muted:#475569; --accent:#2563eb; }
-    [data-theme="dark"] { --bg:#020617; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+    :root { --bg:#f4f7f9; --surface:#ffffff; --border:#d5e2ea; --text:#0f172a; --muted:#475569; --accent:#0f766e; }
+    [data-theme="dark"] { --bg:#050b14; --surface:#081322; --border:#163147; --text:#f8fafc; --muted:#94a3b8; --accent:#22d3ee; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
@@ -320,7 +320,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
         <div className="p-5 sm:p-6">
           <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
             <div className="min-w-0 max-w-3xl">
-              <div className="font-mono text-[11px] font-semibold text-blue-700 dark:text-sky-400">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-teal-700 dark:text-cyan-400">
                 {ui.eyebrow}
               </div>
               <h2 className="mt-1.5 font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
@@ -335,7 +335,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               <button
                 type="button"
                 onClick={handleDownloadStandaloneHtml}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
               >
                 <Download className="h-3.5 w-3.5" />
                 {ui.exportHtmlBtn}
@@ -343,7 +343,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               <button
                 type="button"
                 onClick={() => onExecuteDeepLink({ type: 'procedures-drawer' })}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-300 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:border-sky-500 dark:hover:text-sky-300"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300/90 bg-white/90 px-3 py-2 text-xs font-semibold text-slate-800 backdrop-blur-md transition-colors hover:border-teal-600 hover:text-teal-700 dark:border-cyan-500/25 dark:bg-[#081322]/90 dark:text-slate-100 dark:hover:border-cyan-400 dark:hover:text-cyan-300"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 {ui.openNormsBtn}
@@ -351,7 +351,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               <button
                 type="button"
                 onClick={() => onExecuteDeepLink({ type: 'ai-chat' })}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-slate-300 bg-white/95 px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-blue-600 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:border-sky-500 dark:hover:text-sky-300"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300/90 bg-white/90 px-3 py-2 text-xs font-semibold text-slate-800 backdrop-blur-md transition-colors hover:border-teal-600 hover:text-teal-700 dark:border-cyan-500/25 dark:bg-[#081322]/90 dark:text-slate-100 dark:hover:border-cyan-400 dark:hover:text-cyan-300"
               >
                 <Bot className="h-3.5 w-3.5" />
                 {ui.openAiBtn}
@@ -360,7 +360,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
           </div>
 
           {/* Search & Category Filter Bar */}
-          <div className="mt-5 flex flex-col gap-3 border-t border-slate-200/80 pt-4 dark:border-slate-700/70 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-5 flex flex-col gap-3 border-t border-slate-200/80 pt-4 dark:border-cyan-500/15 lg:flex-row lg:items-center lg:justify-between">
             <div className="relative w-full lg:max-w-md">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
@@ -368,7 +368,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={ui.searchPlaceholder}
-                className="w-full border border-slate-300 bg-white/95 py-2 pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-300/90 bg-white/95 py-2 pl-9 pr-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none dark:border-cyan-500/25 dark:bg-[#060f1d] dark:text-slate-100 dark:focus:border-cyan-400"
               />
               {searchQuery && (
                 <button
@@ -382,7 +382,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               )}
             </div>
 
-            <div className="flex shrink-0 items-center gap-1 overflow-x-auto border border-slate-200 bg-white/90 p-1 dark:border-slate-700 dark:bg-slate-950/85">
+            <div className="flex shrink-0 items-center gap-1 overflow-x-auto rounded-lg border border-slate-200/90 bg-white/85 p-1 dark:border-cyan-500/20 dark:bg-[#060f1d]/90">
               {categoryOrder.map((cat) => {
                 const active = selectedCategory === cat;
                 return (
@@ -390,10 +390,10 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                       active
-                        ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                        ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white'
                     }`}
                   >
                     {ui.categories[cat]}
@@ -410,7 +410,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
         <button
           type="button"
           onClick={() => onExecuteDeepLink({ type: 'procedures-drawer' })}
-          className="flex items-center justify-between border border-slate-200/90 bg-white/92 px-4 py-3.5 text-left backdrop-blur-sm transition-colors hover:border-blue-500 dark:border-slate-800 dark:bg-slate-900/88 dark:hover:border-sky-500"
+          className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white/80 px-4 py-3.5 text-left backdrop-blur-xl transition-colors hover:border-teal-500 dark:border-cyan-500/20 dark:bg-[#081322]/78 dark:hover:border-cyan-400/60"
         >
           <div>
             <div className="text-xs text-slate-500 dark:text-slate-400">{ui.liveNormsLabel}</div>
@@ -418,13 +418,13 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               {liveMetrics.totalNorms}
             </div>
           </div>
-          <ArrowUpRight className="h-4 w-4 text-blue-700 dark:text-sky-400" />
+          <ArrowUpRight className="h-4 w-4 text-teal-700 dark:text-cyan-400" />
         </button>
 
         <button
           type="button"
           onClick={() => onExecuteDeepLink({ type: 'tab', tab: 'assets' })}
-          className="flex items-center justify-between border border-slate-200/90 bg-white/92 px-4 py-3.5 text-left backdrop-blur-sm transition-colors hover:border-blue-500 dark:border-slate-800 dark:bg-slate-900/88 dark:hover:border-sky-500"
+          className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white/80 px-4 py-3.5 text-left backdrop-blur-xl transition-colors hover:border-teal-500 dark:border-cyan-500/20 dark:bg-[#081322]/78 dark:hover:border-cyan-400/60"
         >
           <div>
             <div className="text-xs text-slate-500 dark:text-slate-400">{ui.liveAssetsLabel}</div>
@@ -432,13 +432,13 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               {liveMetrics.compliant}/{liveMetrics.totalAssets}
             </div>
           </div>
-          <ArrowUpRight className="h-4 w-4 text-blue-700 dark:text-sky-400" />
+          <ArrowUpRight className="h-4 w-4 text-teal-700 dark:text-cyan-400" />
         </button>
 
         <button
           type="button"
           onClick={() => onExecuteDeepLink({ type: 'tab', tab: 'compliance' })}
-          className="flex items-center justify-between border border-slate-200/90 bg-white/92 px-4 py-3.5 text-left backdrop-blur-sm transition-colors hover:border-blue-500 dark:border-slate-800 dark:bg-slate-900/88 dark:hover:border-sky-500"
+          className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white/80 px-4 py-3.5 text-left backdrop-blur-xl transition-colors hover:border-teal-500 dark:border-cyan-500/20 dark:bg-[#081322]/78 dark:hover:border-cyan-400/60"
         >
           <div>
             <div className="text-xs text-slate-500 dark:text-slate-400">{ui.liveCvesLabel}</div>
@@ -446,13 +446,13 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               {liveMetrics.openHighCves}
             </div>
           </div>
-          <ArrowUpRight className="h-4 w-4 text-blue-700 dark:text-sky-400" />
+          <ArrowUpRight className="h-4 w-4 text-teal-700 dark:text-cyan-400" />
         </button>
 
         <button
           type="button"
           onClick={() => onExecuteDeepLink({ type: 'tab', tab: 'ai-lab' })}
-          className="flex items-center justify-between border border-slate-200/90 bg-white/92 px-4 py-3.5 text-left backdrop-blur-sm transition-colors hover:border-blue-500 dark:border-slate-800 dark:bg-slate-900/88 dark:hover:border-sky-500"
+          className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-white/80 px-4 py-3.5 text-left backdrop-blur-xl transition-colors hover:border-teal-500 dark:border-cyan-500/20 dark:bg-[#081322]/78 dark:hover:border-cyan-400/60"
         >
           <div>
             <div className="text-xs text-slate-500 dark:text-slate-400">{ui.liveLogsLabel}</div>
@@ -460,13 +460,13 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               {liveMetrics.highLogs}
             </div>
           </div>
-          <ArrowUpRight className="h-4 w-4 text-blue-700 dark:text-sky-400" />
+          <ArrowUpRight className="h-4 w-4 text-teal-700 dark:text-cyan-400" />
         </button>
       </div>
 
       {/* Interactive Role-Based Playbooks */}
-      <section className="border border-slate-200/90 bg-white/92 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88">
-        <div className="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800 xl:flex-row xl:items-center xl:justify-between">
+      <section className="overflow-hidden rounded-xl border border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78">
+        <div className="flex flex-col gap-3 border-b border-slate-200/80 px-5 py-4 dark:border-cyan-500/15 xl:flex-row xl:items-center xl:justify-between">
           <div>
             <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
               {ui.playbooksTitle}
@@ -476,7 +476,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1 overflow-x-auto border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-950">
+          <div className="flex shrink-0 items-center gap-1 overflow-x-auto rounded-lg border border-slate-200/90 bg-slate-50/90 p-1 dark:border-cyan-500/20 dark:bg-[#060f1d]/90">
             {bundle.playbooks.map((pb) => {
               const active = pb.id === currentPlaybook.id;
               return (
@@ -484,9 +484,9 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                   key={pb.id}
                   type="button"
                   onClick={() => setActiveRole(pb.id)}
-                  className={`shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                      ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                       : 'text-slate-600 hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
                   }`}
                 >
@@ -501,7 +501,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-xs">
             <p className="text-slate-600 dark:text-slate-300">{currentPlaybook.focus}</p>
             <div className="flex items-center gap-3 font-mono text-[11px] tabular-nums">
-              <span className="font-semibold text-blue-700 dark:text-sky-400">
+              <span className="font-semibold text-teal-700 dark:text-cyan-400">
                 {playbookCompletedCount}/{currentPlaybook.steps.length} {ui.progressLabel}
               </span>
               {playbookCompletedCount > 0 && (
@@ -523,10 +523,10 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               return (
                 <div
                   key={step.id}
-                  className={`flex flex-col justify-between gap-3 border p-4 transition-colors ${
+                  className={`flex flex-col justify-between gap-3 rounded-lg border p-4 transition-colors ${
                     done
-                      ? 'border-emerald-300/80 bg-emerald-50/40 dark:border-emerald-800/70 dark:bg-emerald-950/20'
-                      : 'border-slate-200 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-950/50'
+                      ? 'border-emerald-300/80 bg-emerald-50/40 dark:border-emerald-700/60 dark:bg-emerald-950/25'
+                      : 'border-slate-200/80 bg-slate-50/60 dark:border-cyan-500/15 dark:bg-[#060f1d]/65'
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -534,10 +534,10 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                       type="button"
                       onClick={() => togglePlaybookStep(step.id)}
                       aria-pressed={done}
-                      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border transition-colors ${
+                      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
                         done
                           ? 'border-emerald-600 bg-emerald-600 text-white'
-                          : 'border-slate-300 bg-white text-transparent hover:border-blue-600 dark:border-slate-600 dark:bg-slate-900'
+                          : 'border-slate-300 bg-white text-transparent hover:border-teal-600 dark:border-slate-600 dark:bg-slate-900 dark:hover:border-cyan-400'
                       }`}
                     >
                       <Check className="h-3.5 w-3.5" />
@@ -565,7 +565,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onExecuteDeepLink(step.action.target)}
-                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-blue-700 transition-colors hover:border-blue-600 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-900 dark:text-sky-400 dark:hover:border-sky-500 dark:hover:bg-slate-800"
+                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-slate-300/90 bg-white px-2.5 py-1.5 text-xs font-semibold text-teal-700 transition-colors hover:border-teal-600 hover:bg-teal-50 dark:border-cyan-500/25 dark:bg-[#081322] dark:text-cyan-300 dark:hover:border-cyan-400 dark:hover:bg-cyan-500/10"
                     >
                       {step.action.label}
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -582,19 +582,19 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Sticky Chapter Index + Global Shortcuts */}
         <aside className="space-y-5 lg:col-span-3">
-          <div className="border border-slate-200/90 bg-white/92 p-4 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88 lg:sticky lg:top-20">
+          <div className="rounded-xl border border-slate-200/80 bg-white/80 p-4 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78 lg:sticky lg:top-20">
             <h3 className="font-display text-xs font-bold text-slate-900 dark:text-white">
               {ui.tocTitle}
             </h3>
-            <nav className="mt-3 divide-y divide-slate-100 dark:divide-slate-800/80">
+            <nav className="mt-3 divide-y divide-slate-100 dark:divide-cyan-500/10">
               {filteredChapters.map((ch) => (
                 <button
                   key={ch.id}
                   type="button"
                   onClick={() => scrollToChapter(ch.id)}
-                  className="flex w-full items-start gap-2.5 py-2 text-left text-xs text-slate-600 transition-colors hover:text-blue-700 dark:text-slate-300 dark:hover:text-sky-400"
+                  className="flex w-full items-start gap-2.5 py-2 text-left text-xs text-slate-600 transition-colors hover:text-teal-700 dark:text-slate-300 dark:hover:text-cyan-300"
                 >
-                  <span className="shrink-0 font-mono text-[11px] font-semibold text-blue-700 tabular-nums dark:text-sky-400">
+                  <span className="shrink-0 font-mono text-[11px] font-semibold text-teal-700 tabular-nums dark:text-cyan-400">
                     {ch.number}
                   </span>
                   <span className="leading-snug">{ch.title}</span>
@@ -602,14 +602,14 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               ))}
             </nav>
 
-            <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
+            <div className="mt-5 border-t border-slate-200/80 pt-4 dark:border-cyan-500/15">
               <h4 className="font-display text-xs font-bold text-slate-900 dark:text-white">
                 {ui.shortcutsTitle}
               </h4>
               <dl className="mt-2.5 space-y-2.5 text-xs">
                 {ui.shortcuts.map((sc) => (
                   <div key={sc.key}>
-                    <dt className="font-mono text-[11px] font-semibold text-slate-800 dark:text-slate-200">
+                    <dt className="font-mono text-[11px] font-semibold text-teal-800 dark:text-cyan-300">
                       {sc.key}
                     </dt>
                     <dd className="mt-0.5 leading-snug text-slate-500 dark:text-slate-400">
@@ -625,7 +625,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
         {/* Dynamic Interactive Chapter Stream */}
         <div className="space-y-5 lg:col-span-9">
           {filteredChapters.length === 0 ? (
-            <div className="border border-slate-200/90 bg-white/92 p-10 text-center backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88">
+            <div className="rounded-xl border border-slate-200/80 bg-white/80 p-10 text-center backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78">
               <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                 {ui.noResultsTitle}
               </h3>
@@ -638,7 +638,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="mt-4 inline-flex items-center gap-1.5 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400"
               >
                 {ui.clearSearchBtn}
               </button>
@@ -648,11 +648,11 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
               <article
                 key={ch.id}
                 id={`manual-ch-${ch.id}`}
-                className="scroll-mt-24 border border-slate-200/90 bg-white/92 p-5 backdrop-blur-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900/88"
+                className="scroll-mt-24 rounded-xl border border-slate-200/80 bg-white/80 p-5 backdrop-blur-xl sm:p-6 dark:border-cyan-500/20 dark:bg-[#081322]/78"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span className="font-semibold text-blue-700 dark:text-sky-400">
+                    <span className="font-semibold text-teal-700 dark:text-cyan-400">
                       {ui.categories[ch.category]}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -664,7 +664,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onOpenProcedure(code)}
-                            className="font-semibold text-slate-700 underline-offset-2 hover:text-blue-700 hover:underline dark:text-slate-200 dark:hover:text-sky-400"
+                            className="font-semibold text-slate-700 underline-offset-2 hover:text-teal-700 hover:underline dark:text-slate-200 dark:hover:text-cyan-300"
                           >
                             {code}
                           </button>
@@ -684,7 +684,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                   {ch.summary}
                 </p>
 
-                <div className="mt-5 grid grid-cols-1 gap-5 border-t border-slate-200 pt-4 dark:border-slate-800 md:grid-cols-2">
+                <div className="mt-5 grid grid-cols-1 gap-5 border-t border-slate-200/80 pt-4 dark:border-cyan-500/15 md:grid-cols-2">
                   <div>
                     <h4 className="font-display text-xs font-bold text-slate-900 dark:text-white">
                       {ui.highlightsTitle}
@@ -692,7 +692,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                     <ul className="mt-2 space-y-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                       {ch.highlights.map((item, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <span className="mt-0.5 font-mono text-[11px] font-bold text-blue-700 dark:text-sky-400">
+                          <span className="mt-0.5 font-mono text-[11px] font-bold text-teal-700 dark:text-cyan-400">
                             •
                           </span>
                           <span>{item}</span>
@@ -719,7 +719,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                 </div>
 
                 {/* Live Interactive Deep Links */}
-                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-4 dark:border-cyan-500/15">
                   <span className="mr-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                     {ui.quickActionsTitle}:
                   </span>
@@ -728,10 +728,10 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                       key={idx}
                       type="button"
                       onClick={() => onExecuteDeepLink(act.target)}
-                      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                         act.primary
-                          ? 'bg-slate-900 text-white hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500'
-                          : 'border border-slate-300 bg-white text-slate-800 hover:border-blue-600 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:border-sky-500 dark:hover:text-sky-300'
+                          ? 'bg-teal-700 text-white hover:bg-teal-800 dark:bg-cyan-500 dark:text-slate-950 dark:hover:bg-cyan-400'
+                          : 'border border-slate-300/90 bg-white text-slate-800 hover:border-teal-600 hover:text-teal-700 dark:border-cyan-500/25 dark:bg-[#060f1d] dark:text-slate-200 dark:hover:border-cyan-400 dark:hover:text-cyan-300'
                       }`}
                     >
                       {act.label}
@@ -746,7 +746,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
       </div>
 
       {/* Quick Jump Grid to All 15 IAGS Normative Procedures */}
-      <section className="border border-slate-200/90 bg-white/92 p-5 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88">
+      <section className="rounded-xl border border-slate-200/80 bg-white/80 p-5 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78">
         <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
@@ -767,11 +767,11 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                 key={proc.code}
                 type="button"
                 onClick={() => onOpenProcedure(proc.code)}
-                className="group flex items-start justify-between gap-2 border border-slate-200 bg-slate-50/60 p-3 text-left transition-colors hover:border-blue-600 hover:bg-white dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-sky-500 dark:hover:bg-slate-900"
+                className="group flex items-start justify-between gap-2 rounded-lg border border-slate-200/80 bg-slate-50/70 p-3 text-left transition-colors hover:border-teal-600 hover:bg-white dark:border-cyan-500/15 dark:bg-[#060f1d]/70 dark:hover:border-cyan-400/60 dark:hover:bg-[#0b1b30]"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 font-mono text-[11px]">
-                    <span className="font-bold text-blue-700 dark:text-sky-400">{proc.code}</span>
+                    <span className="font-bold text-teal-700 dark:text-cyan-400">{proc.code}</span>
                     <span className="truncate text-slate-500 dark:text-slate-400">
                       {domain?.label}
                     </span>
@@ -780,7 +780,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
                     {proc.shortTitle}
                   </div>
                 </div>
-                <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-blue-700 dark:group-hover:text-sky-400" />
+                <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400 transition-colors group-hover:text-teal-700 dark:group-hover:text-cyan-400" />
               </button>
             );
           })}

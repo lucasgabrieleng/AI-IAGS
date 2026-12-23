@@ -10,18 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --bg-grid: rgba(15, 23, 42, 0.045);
+      --bg: #f4f7f9;
+      --bg-grid: rgba(15, 118, 110, 0.055);
       --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --surface-alt: #f0f6f8;
+      --border: #d5e2ea;
+      --border-strong: #b8cdd9;
       --text: #0f172a;
       --text-secondary: #334155;
       --muted: #64748b;
-      --accent: #1d4ed8;
-      --accent-bg: #eff6ff;
-      --accent-solid: #0f172a;
+      --accent: #0f766e;
+      --accent-bg: #f0fdfa;
+      --accent-solid: #0f766e;
       --accent-solid-text: #ffffff;
       --emerald: #047857;
       --amber: #b45309;
@@ -29,19 +29,19 @@
     }
 
     [data-theme="dark"] {
-      --bg: #020617;
-      --bg-grid: rgba(56, 189, 248, 0.055);
-      --surface: #0f172a;
-      --surface-alt: #0b1224;
-      --border: #1e293b;
-      --border-strong: #334155;
+      --bg: #050b14;
+      --bg-grid: rgba(34, 211, 238, 0.065);
+      --surface: #081322;
+      --surface-alt: #0b1b30;
+      --border: #163147;
+      --border-strong: #234766;
       --text: #f8fafc;
       --text-secondary: #cbd5e1;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-bg: rgba(14, 165, 233, 0.12);
-      --accent-solid: #2563eb;
-      --accent-solid-text: #ffffff;
+      --accent: #22d3ee;
+      --accent-bg: rgba(34, 211, 238, 0.12);
+      --accent-solid: #06b6d4;
+      --accent-solid-text: #020617;
       --emerald: #34d399;
       --amber: #fbbf24;
       --red: #f87171;
@@ -696,7 +696,8 @@
         <div style="font-size: 12px; color: var(--muted); display: grid; gap: 6px;">
           <div><strong class="mono" style="color: var(--text);">Esc</strong> — Fecha gráficos Maximize e modais</div>
           <div><strong class="mono" style="color: var(--text);">PT | EN | ES</strong> — Tradução total em tempo real</div>
-          <div><strong class="mono" style="color: var(--text);">15 Normas</strong> — Gaveta rápida no cabeçalho</div>
+          <div><strong class="mono" style="color: var(--text);">Deck Superior</strong> — 8 módulos com ícones Cyber OT</div>
+          <div><strong class="mono" style="color: var(--text);">Rail Direito</strong> — 15 Normas, Insights, Relatórios, idioma e tema</div>
           <div><strong class="mono" style="color: var(--text);">Clique na imagem</strong> — Zoom em tela cheia</div>
         </div>
       </div>
@@ -792,9 +793,9 @@
           <span class="cat">DASHBOARD &amp; GRÁFICOS</span> · <span>Normas: IAGS-01 / IAGS-02 / IAGS-15</span>
         </div>
         <h2>01. Dashboard Executivo Dinâmico &amp; Arquitetura Cyber OT</h2>
-        <p class="chapter-subtitle">Barra de comando translúcida, menu lateral recolhível, filtros ao vivo e Mapa Purdue</p>
+        <p class="chapter-subtitle">Deck de navegação horizontal no topo, rail utilitário à direita, Bento assimétrico e Mapa Purdue</p>
         <p class="chapter-summary">
-          A versão 2.0 reformula completamente a experiência de navegação com um <strong>rail lateral compacto e expansível</strong>, uma <strong>gaveta pesquisável com as 15 Normas</strong> e fundos temáticos de <strong>Cyber OT</strong> para modos Claro e Escuro. No Dashboard, filtros globais de <em>Classe de Ativo</em> e <em>Status de Conformidade</em> atualizam instantaneamente KPIs, gráficos e o escopo analisado pela IA.
+          A versão 2.0 reformula completamente a interface com um <strong>deck de navegação horizontal no topo</strong> (com ícones Cyber OT dedicados), um <strong>rail utilitário retrátil ancorado à direita</strong> (com acesso às <strong>15 Normas</strong>, Insights, Relatórios IA, idioma e tema), <strong>Dashboard assimétrico</strong> (Hero Cyber OT + deck 2×2 de KPIs em vidro fosco) e fundos temáticos em alta definição de <strong>Cyber OT</strong> para modos Claro e Escuro. No Dashboard, filtros globais de <em>Classe de Ativo</em> e <em>Status de Conformidade</em> atualizam instantaneamente KPIs, gráficos e o escopo analisado pela IA.
         </p>
 
         <div class="two-col">
@@ -948,7 +949,7 @@
           <div class="col-block">
             <h3>Como Utilizar na Prática</h3>
             <ol>
-              <li>Clique em <strong>Relatórios IA</strong> na barra superior ou selecione a lente <em>Relatórios Periódicos (IA)</em>.</li>
+              <li>Clique em <strong>Relatórios IA</strong> no rail direito ou selecione a lente <em>Relatórios Periódicos (IA)</em> no Dashboard.</li>
               <li>Clique em <strong>+ Novo Agendamento</strong> para cadastrar destinatários, periodicidade, escopo e URL de webhook opcional.</li>
               <li>Use <strong>Gerar &amp; Enviar Agora (IA)</strong> para emitir o relatório imediatamente e consultá-lo no histórico lateral.</li>
             </ol>
@@ -985,7 +986,7 @@
             <h3>Como Utilizar na Prática</h3>
             <ol>
               <li>Clique em <strong>Analista IA</strong> no topo direito para tirar dúvidas técnicas ou usar prompts rápidos recomendados.</li>
-              <li>Acesse <strong>IA · Logs &amp; Ativos</strong> no menu lateral para filtrar logs por fonte (SIEM, Firewall, PAM, PLC Audit, Endpoint, NTP) e rodar correlação IA.</li>
+              <li>Acesse <strong>Telemetria IA</strong> na barra superior para filtrar logs por fonte (SIEM, Firewall, PAM, PLC Audit, Endpoint, NTP) e rodar correlação IA.</li>
               <li>Use <em>Continuar no Chat IA</em> a partir de qualquer diagnóstico para aprofundar medidas de contenção.</li>
             </ol>
           </div>
@@ -1031,7 +1032,7 @@
           <div class="col-block">
             <h3>Como Utilizar na Prática</h3>
             <ol>
-              <li>Abra <strong>Simulador de Impacto</strong> no rail esquerdo e selecione o ativo industrial alvo.</li>
+              <li>Abra <strong>Simulador</strong> na barra superior e selecione o ativo industrial alvo.</li>
               <li>Escolha o tipo de intervenção para visualizar o raio de explosão e as plantas afetadas.</li>
               <li>Clique em <strong>Gerar RFC &amp; Rollback (IA)</strong> para baixar o pacote formal e registrar a RDM no Plano de Ação.</li>
             </ol>
@@ -1241,7 +1242,7 @@ NODE_ENV=production npm start</pre>
         </details>
         <details>
           <summary>Como acessar o Manual Dinâmico diretamente dentro da aplicação?</summary>
-          <p>Clique no ícone de <strong>Manual Interativo</strong> no rail lateral esquerdo ou no botão <strong>Manual</strong> na barra superior. Dentro da ferramenta, todos os links do manual navegam ao vivo para abas, lentes do Dashboard, ativos no Simulador/Lab, normas específicas e Analista IA.</p>
+          <p>Clique em <strong>Manual</strong> na barra de navegação superior ou no ícone de <strong>Manual</strong> no rail utilitário à direita. Dentro da ferramenta, todos os links do manual navegam ao vivo para abas, lentes do Dashboard, ativos no Simulador/Lab, normas específicas e Analista IA.</p>
         </details>
         <details>
           <summary>Como exportar documentos para auditoria ou reuniões de diretoria?</summary>

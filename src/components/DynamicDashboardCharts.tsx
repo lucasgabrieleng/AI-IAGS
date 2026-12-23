@@ -271,7 +271,7 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
       {/* Row 1: Dynamic 6-Gates Radar / Domain Maturity + Interactive Operations Timeline */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Card 1: 6-Gates Live Radar <-> IAGS Domains ComposedChart */}
-        <div className="border border-slate-200/90 bg-white/92 p-5 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88">
+        <div className="rounded-xl border border-slate-300/80 bg-white/80 p-5 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78">
           <div className="mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
@@ -281,13 +281,13 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
                 {postureChartMode === 'radar' ? c.radarSub : t.overview.chartDomainSub}
               </p>
             </div>
-            <div className="inline-flex shrink-0 self-start border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-950">
+            <div className="inline-flex shrink-0 self-start rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 dark:border-slate-700 dark:bg-slate-950/80">
               <button
                 type="button"
                 onClick={() => setPostureChartMode('radar')}
-                className={`whitespace-nowrap px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                className={`whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   postureChartMode === 'radar'
-                    ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                    ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -296,9 +296,9 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
               <button
                 type="button"
                 onClick={() => setPostureChartMode('domains')}
-                className={`whitespace-nowrap px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                className={`whitespace-nowrap rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   postureChartMode === 'domains'
-                    ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                    ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -339,14 +339,16 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
                     fill={isDark ? '#64748b' : '#cbd5e1'}
                     fillOpacity={0.12}
                     strokeDasharray="4 4"
+                    animationDuration={300}
                   />
                   <Radar
                     name={c.radarLiveSeries}
                     dataKey="atual"
-                    stroke={isDark ? '#38bdf8' : '#2563eb'}
-                    fill={isDark ? '#0ea5e9' : '#3b82f6'}
-                    fillOpacity={isDark ? 0.34 : 0.28}
+                    stroke={isDark ? '#22d3ee' : '#0f766e'}
+                    fill={isDark ? '#06b6d4' : '#0d9488'}
+                    fillOpacity={isDark ? 0.34 : 0.26}
                     strokeWidth={2}
+                    animationDuration={300}
                   />
                 </RadarChart>
               ) : (
@@ -434,7 +436,7 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('assets')}
-                className="font-semibold text-blue-700 hover:underline dark:text-sky-400"
+                className="font-semibold text-teal-700 hover:underline dark:text-cyan-400"
               >
                 {t.overview.classTableLink}
               </button>
@@ -443,7 +445,7 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
         </div>
 
         {/* Card 2: Interactive OT Telemetry & Operations Timeline */}
-        <div className="border border-slate-200/90 bg-white/92 p-5 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88">
+        <div className="rounded-xl border border-slate-300/80 bg-white/80 p-5 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78">
           <div className="mb-3 flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
@@ -456,7 +458,7 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
 
             <div className="flex flex-wrap items-center gap-1.5">
               {/* Timeframe Switcher */}
-              <div className="inline-flex border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-950">
+              <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 dark:border-slate-700 dark:bg-slate-950/80">
                 {(
                   [
                     { id: '3M', label: c.opsRange3m },
@@ -468,9 +470,9 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
                     key={r.id}
                     type="button"
                     onClick={() => setOpsRange(r.id)}
-                    className={`px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
+                    className={`rounded-md px-2 py-1 font-mono text-[10.5px] font-semibold transition-colors ${
                       opsRange === r.id
-                        ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                        ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                         : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                     }`}
                   >
@@ -480,13 +482,13 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
               </div>
 
               {/* Chart Style Toggle */}
-              <div className="inline-flex border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-950">
+              <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 dark:border-slate-700 dark:bg-slate-950/80">
                 <button
                   type="button"
                   onClick={() => setOpsChartStyle('area')}
-                  className={`px-2 py-1 text-[10.5px] font-semibold transition-colors ${
+                  className={`rounded-md px-2 py-1 text-[10.5px] font-semibold transition-colors ${
                     opsChartStyle === 'area'
-                      ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                      ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -495,9 +497,9 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
                 <button
                   type="button"
                   onClick={() => setOpsChartStyle('bar')}
-                  className={`px-2 py-1 text-[10.5px] font-semibold transition-colors ${
+                  className={`rounded-md px-2 py-1 text-[10.5px] font-semibold transition-colors ${
                     opsChartStyle === 'bar'
-                      ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                      ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -702,7 +704,7 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
       {/* Row 2: Live CVEs / SIEM Source Chart + Live Compliance Donut & Class Reconciliation */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Card 3: Live Vulnerability SLA <-> SIEM Source Distribution */}
-        <div className="border border-slate-200/90 bg-white/92 p-5 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88 lg:col-span-5">
+        <div className="rounded-xl border border-slate-300/80 bg-white/80 p-5 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78 lg:col-span-5">
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
@@ -712,13 +714,13 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
                 {riskChartMode === 'vulns' ? t.overview.chartVulnSub : c.siemSourceSub}
               </p>
             </div>
-            <div className="inline-flex shrink-0 self-start border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-950">
+            <div className="inline-flex shrink-0 self-start rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 dark:border-slate-700 dark:bg-slate-950/80">
               <button
                 type="button"
                 onClick={() => setRiskChartMode('vulns')}
-                className={`whitespace-nowrap px-2 py-1 text-[10.5px] font-semibold transition-colors ${
+                className={`whitespace-nowrap rounded-md px-2 py-1 text-[10.5px] font-semibold transition-colors ${
                   riskChartMode === 'vulns'
-                    ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                    ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -727,9 +729,9 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
               <button
                 type="button"
                 onClick={() => setRiskChartMode('siem')}
-                className={`whitespace-nowrap px-2 py-1 text-[10.5px] font-semibold transition-colors ${
+                className={`whitespace-nowrap rounded-md px-2 py-1 text-[10.5px] font-semibold transition-colors ${
                   riskChartMode === 'siem'
-                    ? 'bg-slate-900 text-white dark:bg-blue-600 dark:text-white'
+                    ? 'bg-teal-700 text-white dark:bg-cyan-500 dark:text-slate-950'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -854,7 +856,7 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
             <button
               type="button"
               onClick={() => onNavigate(riskChartMode === 'vulns' ? 'compliance' : 'ai-lab')}
-              className="font-semibold text-blue-700 hover:underline dark:text-sky-400"
+              className="font-semibold text-teal-700 hover:underline dark:text-cyan-400"
             >
               {riskChartMode === 'vulns' ? t.overview.chartVulnLink : c.siemSourceLink}
             </button>
@@ -862,7 +864,7 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
         </div>
 
         {/* Card 4: Live Compliance Donut + Cross-Filtering Asset Class Table */}
-        <div className="border border-slate-200/90 bg-white/92 p-5 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/88 lg:col-span-7">
+        <div className="rounded-xl border border-slate-300/80 bg-white/80 p-5 backdrop-blur-xl dark:border-cyan-500/20 dark:bg-[#081322]/78 lg:col-span-7">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
@@ -875,7 +877,7 @@ export const DynamicDashboardCharts: React.FC<DynamicDashboardChartsProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('assets')}
-              className="text-xs font-semibold text-blue-700 hover:underline dark:text-sky-400"
+              className="text-xs font-semibold text-teal-700 hover:underline dark:text-cyan-400"
             >
               {t.overview.classTableLink}
             </button>
