@@ -10,7 +10,9 @@
 
 **Industrial Automation Governance Studio (IAGS) v2.0** is a comprehensive, vendor-agnostic web platform designed to centralize, visualize, simulate, and operationalize **Operational Technology (OT) Cybersecurity and Industrial Automation Service Governance**.
 
-Aligned with **ISA/IEC 62443-2-1**, **ISO/IEC 27001**, **ISO/IEC 20000**, and **ITIL v4**, v2.0 introduces a redesigned **Cyber OT Command Architecture** featuring thematic Light & Dark schematic backdrops, a **Dynamic Interactive Dashboard** with live cross-filtering charts and Purdue-layer posture mapping, **Proactive AI Insights & GMUD Creation Proposals**, **Automated Periodic OT Asset Reports & Dispatch Center**, an **OT-CAB RFC & Rollback Generator**, an **ISA/IEC 62443 Audit Readiness Simulator**, an **Executive Committee Minute Synthesizer**, a **Docked Streaming AI Analyst**, and an **OT Telemetry & SIEM Log Correlation Lab** — all preserving 100% of the 15 normative procedures and operational governance workflows from v1.0.
+Aligned with **ISA/IEC 62443-2-1**, **ISO/IEC 27001**, **ISO/IEC 20000**, and **ITIL v4**, v2.0 introduces a redesigned **Cyber OT Command Architecture** featuring thematic Light & Dark schematic backdrops, a **Dynamic Interactive Dashboard** with live cross-filtering charts and Purdue-layer posture mapping, **Proactive AI Insights & GMUD Creation Proposals**, **Automated Periodic OT Asset Reports & Dispatch Center**, an **OT-CAB RFC & Rollback Generator**, an **ISA/IEC 62443 Audit Readiness Simulator**, an **Executive Committee Minute Synthesizer**, a **Docked Streaming AI Analyst**, an **OT Telemetry & SIEM Log Correlation Lab**, and a **Dynamic Interactive User Manual** (available both inside the app and as a standalone navigable HTML guide at [`docs/manual-iags-v2.html`](docs/manual-iags-v2.html)) — all preserving 100% of the 15 normative procedures and operational governance workflows from v1.0.
+
+> **Interactive User Manual:** Open **[`docs/manual-iags-v2.html`](docs/manual-iags-v2.html)** directly in any browser (or via GitHub Pages) for the full searchable, navigable HTML handbook with scroll-spy TOC, interactive role playbooks, screenshots, and Light/Dark modes — or click **Manual** inside the running app for live deep links straight into every tab, dashboard lens, asset, and procedure.
 
 ---
 
@@ -100,6 +102,11 @@ Track CVSS remediation SLAs (`60d / 90d / 120d / 180d`), launch per-CVE **AI Ris
 
 ![Vulnerabilities, Patching & Audits](docs/screenshots/06-compliance-audits-dark.png)
 
+### Dynamic Interactive User Manual (In-App & GitHub HTML)
+Access the searchable, trilingual **Interactive User Manual** directly from the left command rail or top bar to jump live into any Dashboard lens, chart, AI tool, asset, or `IAGS-01`–`IAGS-15` procedure, follow persistent role-based playbooks, or open the standalone navigable HTML guide at [`docs/manual-iags-v2.html`](docs/manual-iags-v2.html).
+
+![Dynamic Interactive User Manual](docs/screenshots/13-interactive-manual-dark.png)
+
 ---
 
 ## Core Modules & Capabilities
@@ -116,6 +123,7 @@ Track CVSS remediation SLAs (`60d / 90d / 120d / 180d`), launch per-CVE **AI Ris
 | **OT Asset Inventory (CMDB)** | Lifecycle management of critical industrial assets with Purdue zones, 6 interactive security gates, ERP/CMDB reconciliation, new asset registration, and direct AI diagnostic triggers. |
 | **Compliance, Vulns & Audit Simulator** | Technical Vulnerability Management (TVM), per-CVE AI risk assessment, 5-stage OT patching workflow, **AI Audit Readiness Simulator**, corrective action plans, physical perimeters, and DRP continuity. |
 | **Governance & Roles Matrix** | Centralized governance committee structure, RACI responsibility matrix across automation/cybersecurity/operations roles, and formal committee minutes. |
+| **Dynamic Interactive Manual (v2.0)** | Searchable in-app handbook (`PT \| EN \| ES`) with live workspace metrics, role-based interactive checklists (CISO, SOC, Automation Engineer, Auditor), one-click deep links to every tab/dashboard lens/asset/procedure/AI prompt, and offline HTML export — paired with [`docs/manual-iags-v2.html`](docs/manual-iags-v2.html) for GitHub. |
 | **15 Normative Procedures Drawer (`IAGS-01`–`IAGS-15`)** | Searchable slide-over catalog opening dedicated per-procedure workspaces with accountable owners, correlation maps, full localized text, and Markdown export. |
 | **Trilingual Engine (`PT` \| `EN` \| `ES`)** | Complete live localization of the UI, dynamic charts, OT telemetry logs, AI outputs, simulator, all 15 normative procedures, and exported Markdown/HTML artifacts. |
 
@@ -168,7 +176,8 @@ Track CVSS remediation SLAs (`60d / 90d / 120d / 180d`), launch per-CVE **AI Ris
 ├── .env.example                           # Environment variable template (GEMINI_API_KEY, APP_URL)
 ├── server.ts                              # Express full-stack server & 7 server-side Gemini AI endpoints
 ├── docs/
-│   └── screenshots/                       # Refreshed v2.0 application snapshots (01–12)
+│   ├── manual-iags-v2.html                # Standalone navigable HTML user manual for GitHub / offline use
+│   └── screenshots/                       # Refreshed v2.0 application snapshots (01–13)
 ├── index.html                             # Application entry HTML, fonts, and theme-aware icons
 ├── metadata.json                          # Application metadata & server-side AI capability manifest
 ├── public/
@@ -196,11 +205,13 @@ Track CVSS remediation SLAs (`60d / 90d / 120d / 180d`), launch per-CVE **AI Ris
     │   ├── AssetInventoryView.tsx         # OT asset inventory, security gates & AI diagnostic triggers
     │   ├── ComplianceAuditView.tsx        # CVEs, per-CVE AI risk triggers, patching, DRP & AI Audit Simulator
     │   ├── GovernanceMatrixView.tsx       # Committee minutes & RACI governance matrix
+    │   ├── UserManualView.tsx             # Dynamic in-app user manual with live deep links & role playbooks
     │   └── ProcedureDetailView.tsx        # Dedicated per-procedure summary, owners, correlations & full text
     ├── data/
     │   ├── governanceData.ts              # Operational datasets (assets, CVEs, audits, DRP, minutes, scenarios)
     │   ├── impactTopologyData.ts          # Plant/asset dependency topology & change impact rules
     │   ├── otLogsData.ts                  # 14 localized OT SIEM/Firewall/PAM/PLC logs & 4 correlation chains
+    │   ├── manualData.ts                  # Trilingual dynamic manual chapters, playbooks & deep-link definitions
     │   ├── procedureGovernanceDetails.ts  # Ownership, roles, and review cadence per procedure
     │   ├── procedures.ts                  # Combined 15-procedure catalog & Markdown generators
     │   ├── proceduresPart1.ts             # Normative definitions (IAGS-01 to IAGS-08)

@@ -9,6 +9,7 @@ import {
   ClipboardCheck,
   Download,
   Globe,
+  HelpCircle,
   LayoutDashboard,
   Menu,
   Moon,
@@ -43,6 +44,8 @@ import { ProcedureDetailView } from './components/ProcedureDetailView';
 import { AiAnalystPanel } from './components/AiAnalystPanel';
 import { AiTelemetryLabView } from './components/AiTelemetryLabView';
 import { CyberOtBackdrop } from './components/CyberOtBackdrop';
+import { UserManualView } from './components/UserManualView';
+import { MANUAL_DATA, ManualDeepLinkTarget } from './data/manualData';
 import { INITIAL_OT_LOGS } from './data/otLogsData';
 import {
   AiChatMessage,
@@ -67,6 +70,7 @@ type TabId =
   | 'ai-lab'
   | 'compliance'
   | 'governance'
+  | 'manual'
   | 'procedure';
 
 type ThemeMode = 'light' | 'dark';
@@ -82,6 +86,7 @@ const NAV_ICONS: Record<
   'ai-lab': Radar,
   compliance: ClipboardCheck,
   governance: SlidersHorizontal,
+  manual: HelpCircle,
 };
 
 const NAV_ORDER: Exclude<TabId, 'procedure'>[] = [
@@ -92,6 +97,7 @@ const NAV_ORDER: Exclude<TabId, 'procedure'>[] = [
   'compliance',
   'studio',
   'governance',
+  'manual',
 ];
 
 const PATCH_SEQUENCE: VulnerabilityItem['treatmentStep'][] = [
@@ -259,6 +265,12 @@ export default function App() {
     if (navId === 'ai-lab') {
       return { label: aiStrings.navLabel, subtitle: aiStrings.navSubtitle };
     }
+    if (navId === 'manual') {
+      return {
+        label: MANUAL_DATA[locale].ui.navLabel,
+        subtitle: MANUAL_DATA[locale].ui.navSubtitle,
+      };
+    }
     return t.nav[navId];
   };
 
@@ -399,6 +411,37 @@ export default function App() {
     setDashboardLens('reports');
     setActiveTab('overview');
     setMobileMenuOpen(false);
+  };
+
+  const handleExecuteManualDeepLink = (target: ManualDeepLinkTarget) => {
+    setMobileMenuOpen(false);
+    if (target.type === 'procedures-drawer') {
+      setProceduresDrawerOpen(true);
+      return;
+    }
+    if (target.type === 'procedure') {
+      handleOpenProcedure(target.code);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (target.type === 'ai-chat') {
+      if (target.prompt) {
+        handleHandOffToChat(target.prompt, target.assetTag);
+      } else {
+        if (target.assetTag) setFocusedAssetTag(target.assetTag);
+        setAiPanelOpen(true);
+      }
+      return;
+    }
+    if (target.tab === 'overview') {
+      setDashboardLens(target.lens || 'all');
+    } else if (target.tab === 'ai-lab' && target.assetTag) {
+      setAiLabAssetTag(target.assetTag);
+    } else if (target.tab === 'simulator' && target.assetTag) {
+      setSimulatorAssetTag(target.assetTag);
+    }
+    setActiveTab(target.tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleAskAiAboutVuln = (cve: string, assetTag: string) => {
@@ -733,8 +776,24 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Zone: Procedures Drawer + Periodic Reports + AI Analyst + Locale + Theme */}
+            {/* Right Zone: Manual + Procedures Drawer + Periodic Reports + AI Analyst + Locale + Theme */}
             <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('manual');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`hidden shrink-0 items-center gap-1.5 whitespace-nowrap border px-3 py-1.5 text-xs font-semibold transition-colors xl:inline-flex ${
+                  activeTab === 'manual'
+                    ? 'border-slate-900 bg-slate-900 text-white dark:border-blue-600 dark:bg-blue-600 dark:text-white'
+                    : 'border-slate-200 bg-white/90 text-slate-700 hover:border-blue-600 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-sky-500 dark:hover:text-sky-300'
+                }`}
+              >
+                <HelpCircle className="h-3.5 w-3.5 shrink-0" />
+                <span>Manual</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => setProceduresDrawerOpen((prev) => !prev)}
@@ -907,6 +966,17 @@ export default function App() {
 
           {activeTab === 'governance' && (
             <GovernanceMatrixView onOpenProcedure={handleOpenProcedure} />
+          )}
+
+          {activeTab === 'manual' && (
+            <UserManualView
+              assets={assets}
+              vulnerabilities={vulnerabilities}
+              logs={INITIAL_OT_LOGS}
+              isDark={isDark}
+              onExecuteDeepLink={handleExecuteManualDeepLink}
+              onOpenProcedure={handleOpenProcedure}
+            />
           )}
         </main>
       </div>

@@ -1,0 +1,1449 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Oficial — IAGS v2.0 (Industrial Automation Governance Studio)</title>
+  <meta name="description" content="Manual navegável oficial do IAGS v2.0 — Plataforma de Governança de Cibersegurança OT com IA embarcada, dashboard dinâmico, propostas de GMUD, relatórios periódicos e 15 procedimentos normativos ISA/IEC 62443." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-grid: rgba(15, 23, 42, 0.045);
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-bg: #eff6ff;
+      --accent-solid: #0f172a;
+      --accent-solid-text: #ffffff;
+      --emerald: #047857;
+      --amber: #b45309;
+      --red: #b91c1c;
+    }
+
+    [data-theme="dark"] {
+      --bg: #020617;
+      --bg-grid: rgba(56, 189, 248, 0.055);
+      --surface: #0f172a;
+      --surface-alt: #0b1224;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-bg: rgba(14, 165, 233, 0.12);
+      --accent-solid: #2563eb;
+      --accent-solid-text: #ffffff;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Command Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      width: 300px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 32px 0 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn {
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent-solid);
+      border-color: var(--accent-solid);
+      color: var(--accent-solid-text);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: var(--accent-solid-text);
+    }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 88px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      max-height: calc(100vh - 112px);
+      overflow-y: auto;
+    }
+
+    .sidebar-section {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-section:last-child { border-bottom: none; }
+
+    .sidebar-heading {
+      margin: 0 0 10px;
+      font-size: 11px;
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 7px 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .toc-link:last-child { border-bottom: none; }
+    .toc-link:hover { color: var(--accent); background: var(--surface-alt); }
+    .toc-link.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toc-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .toc-link.active .toc-num { color: var(--accent); }
+
+    /* Content Area */
+    .content { min-width: 0; }
+
+    .panel {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 24px;
+    }
+
+    .hero {
+      padding: 32px;
+      background:
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--surface)) 0%, var(--surface) 60%);
+    }
+
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+      max-width: 780px;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .hero-links {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Filter Segmented Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 24px;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+    }
+
+    /* KPI Quick Jump Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: border-color 150ms ease;
+    }
+
+    .kpi-card:hover { border-color: var(--accent); }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val {
+      margin-top: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .kpi-sub { margin-top: 4px; font-size: 12px; color: var(--accent); font-weight: 600; }
+
+    /* Chapters */
+    .chapter {
+      padding: 28px 30px;
+      scroll-margin-top: 84px;
+    }
+
+    .chapter-meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chapter-meta .cat { color: var(--accent); font-weight: 600; }
+
+    .chapter h2 {
+      margin: 8px 0 4px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .chapter-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .chapter-summary {
+      margin: 14px 0 0;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .col-block h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .col-block ul, .col-block ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .col-block li { margin-bottom: 7px; }
+
+    /* Screenshots */
+    .figure {
+      margin: 22px 0 0;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .figure-caption {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chapter-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .chapter-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .chapter-footer a:hover { text-decoration: underline; }
+
+    /* Interactive Playbooks */
+    .playbook-header {
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .playbook-body { padding: 22px 26px; }
+
+    .playbook-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .step-card.done {
+      border-color: color-mix(in srgb, var(--emerald) 55%, var(--border));
+    }
+
+    .step-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .step-card.done .step-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .step-desc {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+    tbody tr:hover { background: var(--surface-alt); }
+
+    /* Accordion FAQ */
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+    }
+    details p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    }
+
+    .empty-state {
+      display: none;
+      padding: 40px 24px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 24px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1080px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; max-height: none; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .search-wrap { width: 170px; }
+      .two-col, .figure-grid, .playbook-steps, .kpi-grid { grid-template-columns: 1fr; }
+      .chapter, .hero { padding: 20px; }
+    }
+
+    @media print {
+      .topbar, .sidebar, .filter-bar, .hero-links, .lightbox { display: none !important; }
+      .shell { display: block; padding: 0; }
+      body { background: #fff; color: #000; }
+      .panel { break-inside: avoid; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- Sticky Top Command Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <span class="brand-mark">OT</span>
+        <span class="brand-title">IAGS v2.0 — Manual Navegável</span>
+      </a>
+
+      <div class="topbar-controls">
+        <div class="search-wrap">
+          <input
+            id="globalSearch"
+            class="search-input"
+            type="search"
+            placeholder="Buscar capítulos, gráficos, IA, GMUD, normas..."
+            aria-label="Pesquisar no manual"
+          />
+        </div>
+        <button id="themeToggle" class="btn" type="button">Tema Claro</button>
+        <button class="btn btn-primary" type="button" onclick="window.print()">Imprimir / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="topo" class="shell">
+    <!-- Sticky Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Índice do Manual">
+      <div class="sidebar-section">
+        <div class="sidebar-heading">NAVEGAÇÃO DO MANUAL</div>
+        <ul class="toc-list" id="tocList">
+          <li><a class="toc-link active" href="#visao-geral"><span class="toc-num">00</span>Visão Geral &amp; Início Rápido</a></li>
+          <li><a class="toc-link" href="#trilhas-perfil"><span class="toc-num">★</span>Trilhas por Perfil Operacional</a></li>
+          <li><a class="toc-link" href="#dashboard"><span class="toc-num">01</span>Dashboard Dinâmico &amp; Purdue</a></li>
+          <li><a class="toc-link" href="#graficos-dinamicos"><span class="toc-num">02</span>Gráficos Dinâmicos &amp; Cross-Filter</a></li>
+          <li><a class="toc-link" href="#insights-gmud"><span class="toc-num">03</span>Insights IA &amp; Propostas GMUD</a></li>
+          <li><a class="toc-link" href="#relatorios-periodicos"><span class="toc-num">04</span>Relatórios Periódicos de Ativos</a></li>
+          <li><a class="toc-link" href="#analista-ia"><span class="toc-num">05</span>Analista IA &amp; Lab Telemetria</a></li>
+          <li><a class="toc-link" href="#simulador-impacto"><span class="toc-num">06</span>Simulador de Impacto &amp; RFC</a></li>
+          <li><a class="toc-link" href="#inventario-ot"><span class="toc-num">07</span>Inventário OT &amp; 6 Gates</a></li>
+          <li><a class="toc-link" href="#conformidade-auditoria"><span class="toc-num">08</span>CVEs, Patching &amp; Auditoria IA</a></li>
+          <li><a class="toc-link" href="#mapa-interacoes"><span class="toc-num">09</span>Mapa de Interações &amp; RACI</a></li>
+          <li><a class="toc-link" href="#normas-iags"><span class="toc-num">10</span>Catálogo das 15 Normas IAGS</a></li>
+          <li><a class="toc-link" href="#arquitetura-api"><span class="toc-num">11</span>Arquitetura, APIs IA &amp; Setup</a></li>
+          <li><a class="toc-link" href="#faq"><span class="toc-num">12</span>Perguntas Frequentes</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-heading">ATALHOS RÁPIDOS</div>
+        <div style="font-size: 12px; color: var(--muted); display: grid; gap: 6px;">
+          <div><strong class="mono" style="color: var(--text);">Esc</strong> — Fecha gráficos Maximize e modais</div>
+          <div><strong class="mono" style="color: var(--text);">PT | EN | ES</strong> — Tradução total em tempo real</div>
+          <div><strong class="mono" style="color: var(--text);">15 Normas</strong> — Gaveta rápida no cabeçalho</div>
+          <div><strong class="mono" style="color: var(--text);">Clique na imagem</strong> — Zoom em tela cheia</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Stream -->
+    <main class="content">
+      <!-- Hero -->
+      <section id="visao-geral" class="panel hero">
+        <div class="eyebrow">MANUAL OFICIAL DE OPERAÇÃO · IAGS v2.0 · ISA/IEC 62443-2-1 &amp; ISO/IEC 27001</div>
+        <h1>Manual Completo do IAGS — Industrial Automation Governance Studio v2.0</h1>
+        <p>
+          Este guia interativo documenta todas as telas, gráficos dinâmicos, fluxos de inteligência artificial, simuladores de impacto e 15 procedimentos normativos do <strong>IAGS v2.0</strong>. Use a barra de busca acima, filtre por área de interesse ou siga as trilhas práticas por perfil operacional abaixo.
+        </p>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="#trilhas-perfil">Começar por Trilha de Perfil →</a>
+          <a class="btn" href="#graficos-dinamicos">Ver Gráficos Dinâmicos</a>
+          <a class="btn" href="#insights-gmud">Ver Insights IA &amp; GMUDs</a>
+          <a class="btn" href="#relatorios-periodicos">Ver Relatórios Periódicos</a>
+          <a class="btn" href="#normas-iags">Ver 15 Normas IAGS</a>
+        </div>
+      </section>
+
+      <!-- Quick Orientation KPI Strip -->
+      <div class="kpi-grid">
+        <a class="kpi-card" href="#normas-iags">
+          <div class="kpi-label">Arquitetura Normativa</div>
+          <div class="kpi-val">15 Normas</div>
+          <div class="kpi-sub">IAGS-01 a IAGS-15 →</div>
+        </a>
+        <a class="kpi-card" href="#graficos-dinamicos">
+          <div class="kpi-label">Analytics ao Vivo</div>
+          <div class="kpi-val">4 Gráficos</div>
+          <div class="kpi-sub">Radar, 12M, SIEM &amp; Donut →</div>
+        </a>
+        <a class="kpi-card" href="#arquitetura-api">
+          <div class="kpi-label">Inteligência Artificial</div>
+          <div class="kpi-val">7 Motores IA</div>
+          <div class="kpi-sub">GMUD, Relatórios, RFC, SIEM →</div>
+        </a>
+        <a class="kpi-card" href="#trilhas-perfil">
+          <div class="kpi-label">Trilhas Guiadas</div>
+          <div class="kpi-val">4 Perfis</div>
+          <div class="kpi-sub">CISO, SOC, Engenheiro, Auditor →</div>
+        </a>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="filter-bar">
+        <div class="seg-group" role="tablist" aria-label="Filtrar capítulos por categoria">
+          <button class="seg-btn active" type="button" data-cat="all">Todos os Capítulos</button>
+          <button class="seg-btn" type="button" data-cat="dashboard">Dashboard &amp; Gráficos</button>
+          <button class="seg-btn" type="button" data-cat="ai">Inteligência Artificial</button>
+          <button class="seg-btn" type="button" data-cat="operations">Operação &amp; Simulação</button>
+          <button class="seg-btn" type="button" data-cat="governance">Normas &amp; API</button>
+        </div>
+        <div id="visibleCounter" class="mono" style="font-size: 12px; color: var(--muted);">Exibindo todos os capítulos</div>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <h3 style="margin: 0 0 6px;">Nenhum capítulo encontrado para sua busca</h3>
+        <p style="margin: 0 0 14px; font-size: 13px; color: var(--muted);">Limpe o filtro ou tente outro termo como "GMUD", "Radar", "SIEM", "RFC" ou "IAGS-03".</p>
+        <button id="clearFiltersBtn" class="btn btn-primary" type="button">Limpar Filtros</button>
+      </div>
+
+      <!-- Interactive Role-Based Playbooks -->
+      <section id="trilhas-perfil" class="panel" style="scroll-margin-top: 84px;">
+        <div class="playbook-header">
+          <div>
+            <div class="eyebrow">ROTEIROS PRÁTICOS INTERATIVOS</div>
+            <h2 style="margin: 4px 0 2px; font-size: 19px;">Trilhas Operacionais por Perfil</h2>
+            <p style="margin: 0; font-size: 13px; color: var(--muted);">Selecione seu perfil e marque cada etapa concluída (salvo automaticamente no navegador).</p>
+          </div>
+          <div class="seg-group" id="roleTabs">
+            <button class="seg-btn active" type="button" data-role="ciso">CISO / Gestor OT</button>
+            <button class="seg-btn" type="button" data-role="soc">Analista SOC / NOC</button>
+            <button class="seg-btn" type="button" data-role="engineer">Engenheiro OT</button>
+            <button class="seg-btn" type="button" data-role="auditor">Auditor 62443</button>
+          </div>
+        </div>
+        <div class="playbook-body">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div id="roleFocus" style="font-size: 13.5px; color: var(--text-secondary);"></div>
+            <div id="roleProgress" class="mono" style="font-size: 12px; color: var(--accent); font-weight: 600;"></div>
+          </div>
+          <div id="playbookSteps" class="playbook-steps"></div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 01 -->
+      <article id="dashboard" class="panel chapter" data-category="dashboard">
+        <div class="chapter-meta">
+          <span class="cat">DASHBOARD &amp; GRÁFICOS</span> · <span>Normas: IAGS-01 / IAGS-02 / IAGS-15</span>
+        </div>
+        <h2>01. Dashboard Executivo Dinâmico &amp; Arquitetura Cyber OT</h2>
+        <p class="chapter-subtitle">Barra de comando translúcida, menu lateral recolhível, filtros ao vivo e Mapa Purdue</p>
+        <p class="chapter-summary">
+          A versão 2.0 reformula completamente a experiência de navegação com um <strong>rail lateral compacto e expansível</strong>, uma <strong>gaveta pesquisável com as 15 Normas</strong> e fundos temáticos de <strong>Cyber OT</strong> para modos Claro e Escuro. No Dashboard, filtros globais de <em>Classe de Ativo</em> e <em>Status de Conformidade</em> atualizam instantaneamente KPIs, gráficos e o escopo analisado pela IA.
+        </p>
+
+        <div class="two-col">
+          <div class="col-block">
+            <h3>Principais Recursos</h3>
+            <ul>
+              <li><strong>4 Lentes Operacionais:</strong> alterne entre <em>Visão Dinâmica</em>, <em>Insights IA &amp; GMUDs</em>, <em>Relatórios Periódicos (IA)</em> e <em>Métricas &amp; Comitê</em>.</li>
+              <li><strong>KPIs Clicáveis:</strong> cada indicador no topo abre diretamente o módulo correspondente (Interações, Inventário OT, CVEs ou Lab SIEM).</li>
+              <li><strong>Mapa Interativo Purdue:</strong> distribui os ativos filtrados em Nível 3.5 (IDMZ), Nível 3 (SCADA/Historiador), Nível 2 (IHM/Engenharia) e Nível 1 (CLP/Remotas/Nobreak).</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Como Utilizar na Prática</h3>
+            <ol>
+              <li>Use a barra de filtros no topo do Dashboard para isolar uma classe crítica ou apenas ativos com pendências/incidentes.</li>
+              <li>Clique em qualquer equipamento no <strong>Mapa Purdue</strong> para ver seus 6 gates de hardening, CVEs abertas e últimos eventos SIEM.</li>
+              <li>Acione diretamente os botões <em>Perguntar à IA</em>, <em>Simular Impacto</em> ou <em>Abrir no Lab</em> no painel lateral do ativo.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="figure-grid">
+          <figure class="figure">
+            <img src="screenshots/01-executive-dashboard-light.png" alt="Dashboard Executivo IAGS v2.0 — Modo Claro" loading="lazy" />
+            <figcaption class="figure-caption"><span>Dashboard v2.0 — Modo Claro</span><span class="mono">Light Cyber OT</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="screenshots/02-executive-dashboard-dark.png" alt="Dashboard Executivo IAGS v2.0 — Modo Escuro" loading="lazy" />
+            <figcaption class="figure-caption"><span>Dashboard v2.0 — Modo Escuro</span><span class="mono">Dark Control Room</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="chapter-footer">
+          <span class="muted">Navegação relacionada:</span>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <a href="#graficos-dinamicos">02. Gráficos Dinâmicos →</a>
+            <a href="#insights-gmud">03. Insights &amp; GMUDs →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 02 -->
+      <article id="graficos-dinamicos" class="panel chapter" data-category="dashboard">
+        <div class="chapter-meta">
+          <span class="cat">DASHBOARD &amp; GRÁFICOS</span> · <span>Normas: IAGS-02 / IAGS-03 / IAGS-10 / IAGS-15</span>
+        </div>
+        <h2>02. Suíte de Gráficos Dinâmicos &amp; Filtragem Cruzada</h2>
+        <p class="chapter-subtitle">Visualizações reativas com troca de perspectiva, janelas temporais e clique para filtrar</p>
+        <p class="chapter-summary">
+          Todos os gráficos do Dashboard são calculados dinamicamente sobre a frota filtrada, oferecendo controles embutidos para explorar postura técnica, volume operacional, SLA de vulnerabilidades e alertas SIEM sem sair da tela inicial.
+        </p>
+
+        <div class="two-col">
+          <div class="col-block">
+            <h3>Os 4 Módulos Interativos</h3>
+            <ul>
+              <li><strong>Radar Vivo de Hardening (6 Gates OT):</strong> mede em tempo real Homologação, Sem Senha Padrão, Hardening OT, Scan Vuln, ERP↔CMDB e Logs SIEM contra a meta de 90%, apontando o gate mais frágil. Alterna para <em>Domínios IAGS</em>.</li>
+              <li><strong>Pulso Operacional OT:</strong> alterna janela entre <code>3M</code>, <code>6M</code> e <code>12M</code>, troca entre <em>Área com gradiente</em> e <em>Barras</em>, e permite ligar/desligar individualmente Mudanças, Incidentes e Alertas SIEM.</li>
+              <li><strong>Vulnerabilidades SLA ↔ Logs por Fonte:</strong> alterna entre barras de CVEs remediadas/abertas por severidade CVSS e barras horizontais de eventos SIEM por origem.</li>
+              <li><strong>Donut de Postura + Tabela de 6 Classes:</strong> clicar em qualquer fatia do Donut ou linha da tabela aplica <strong>filtragem cruzada</strong> instantânea em todo o Dashboard.</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Como Utilizar na Prática</h3>
+            <ol>
+              <li>Observe o rodapé do Radar para identificar imediatamente o <em>Ponto de Atenção</em> (gate com menor aderência).</li>
+              <li>No Pulso Operacional, clique em <code>12M</code> para análise anual e desmarque séries que não deseja comparar no momento.</li>
+              <li>Clique sobre a linha <strong>Estações de Automação</strong> ou na fatia laranja do Donut para filtrar KPIs, Radar e CVEs apenas para esse recorte.</li>
+            </ol>
+          </div>
+        </div>
+
+        <figure class="figure">
+          <img src="screenshots/10-dynamic-charts-dark.png" alt="Suíte completa de gráficos dinâmicos IAGS v2.0" loading="lazy" />
+          <figcaption class="figure-caption"><span>Suíte completa de 4 gráficos dinâmicos em modo 12M com filtragem cruzada</span><span class="mono">Recharts v3 · Live Reactive</span></figcaption>
+        </figure>
+
+        <div class="chapter-footer">
+          <span class="muted">Navegação relacionada:</span>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <a href="#inventario-ot">07. Inventário OT &amp; 6 Gates →</a>
+            <a href="#conformidade-auditoria">08. CVEs &amp; Auditoria →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 03 -->
+      <article id="insights-gmud" class="panel chapter" data-category="ai">
+        <div class="chapter-meta">
+          <span class="cat">INTELIGÊNCIA ARTIFICIAL</span> · <span>Normas: IAGS-03 / IAGS-10 / IAGS-14 / IAGS-15</span>
+        </div>
+        <h2>03. Motor de Insights Proativos (Ativos &amp; Logs) + Propostas de GMUD</h2>
+        <p class="chapter-subtitle">Correlação automática de riscos e guia estruturado para abertura segura de GMUDs / RDMs</p>
+        <p class="chapter-summary">
+          Integrado à lente <strong>Insights IA &amp; GMUDs</strong> do Dashboard, este motor cruza a postura dos ativos filtrados, gates pendentes, CVEs abertas e logs SIEM para antecipar falhas operacionais e propor exatamente como abrir cada GMUD/RDM dentro das exigências do CAB de Automação.
+        </p>
+
+        <div class="two-col">
+          <div class="col-block">
+            <h3>O que a IA Entrega</h3>
+            <ul>
+              <li><strong>Insights Priorizados:</strong> alertas estruturados vinculando ativos específicos, evidências de logs SIEM e procedimentos violados.</li>
+              <li><strong>Roteiro de Criação de GMUD:</strong> classifica a mudança (<em>Normal</em>, <em>Emergencial</em> ou <em>Padrão</em>), define pré-requisitos, janela de parada P6, aprovadores CAB e gatilho objetivo de rollback.</li>
+              <li><strong>Ação em 1 Clique:</strong> converte qualquer proposta de GMUD diretamente em um <em>Plano de Ação / RDM</em> rastreado no workspace.</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Como Utilizar na Prática</h3>
+            <ol>
+              <li>Selecione a aba <strong>Insights IA &amp; GMUDs</strong> no cabeçalho do Dashboard.</li>
+              <li>Clique em <strong>Gerar Insights &amp; Propostas de GMUD (IA)</strong> (respeita os filtros ativos de classe e status).</li>
+              <li>Revise o passo a passo sugerido e clique em <em>Criar Plano de Ação / RDM</em> ou envie o ativo diretamente ao Simulador de Impacto.</li>
+            </ol>
+          </div>
+        </div>
+
+        <figure class="figure">
+          <img src="screenshots/11-ai-insights-gmud-dark.png" alt="Motor de Insights Proativos e Propostas de GMUD" loading="lazy" />
+          <figcaption class="figure-caption"><span>Lente Insights IA &amp; GMUDs integrada ao Dashboard Dinâmico</span><span class="mono">POST /api/ai/insights</span></figcaption>
+        </figure>
+
+        <div class="chapter-footer">
+          <span class="muted">Navegação relacionada:</span>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap;">
+            <a href="#simulador-impacto">06. Simulador de Impacto &amp; RFC →</a>
+            <a href="#relatorios-periodicos">04. Relatórios Periódicos →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 04 -->
+      <article id="relatorios-periodicos" class="panel chapter" data-category="ai">
+        <div class="chapter-meta">
+          <span class="cat">INTELIGÊNCIA ARTIFICIAL</span> · <span>Normas: IAGS-01 / IAGS-02 / IAGS-10</span>
+        </div>
+        <h2>04. Central de Relatórios Periódicos de Ativos (IA)</h2>
+        <p class="chapter-subtitle">Agendamentos recorrentes, envio por webhook HTTPS, digest por e-mail e pacotes .md/.html</p>
+        <p class="chapter-summary">
+          Permite automatizar o reporte periódico da saúde e conformidade dos ativos OT para diretoria, CISO, SOC e engenharia. Cada agendamento pode ser disparado sob demanda para gerar um relatório executivo completo e registrá-lo no histórico de envios.
+        </p>
+
+        <div class="two-col">
+          <div class="col-block">
+            <h3>Recursos de Distribuição</h3>
+            <ul>
+              <li><strong>Cadências Flexíveis:</strong> Diário, Semanal, Quinzenal ou Mensal com escopo configurável (Todos os Ativos, Apenas Não Conformes ou Críticos/Incidentes).</li>
+              <li><strong>Webhook HTTPS Nativo:</strong> envie o relatório em JSON/Markdown diretamente para Teams, Slack, ServiceNow ou pipelines de automação.</li>
+              <li><strong>Digest &amp; Exportação:</strong> abra rascunho de e-mail pronto ou baixe o relatório em <code>.md</code> e <code>.html</code> formatado para impressão/PDF.</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Como Utilizar na Prática</h3>
+            <ol>
+              <li>Clique em <strong>Relatórios IA</strong> na barra superior ou selecione a lente <em>Relatórios Periódicos (IA)</em>.</li>
+              <li>Clique em <strong>+ Novo Agendamento</strong> para cadastrar destinatários, periodicidade, escopo e URL de webhook opcional.</li>
+              <li>Use <strong>Gerar &amp; Enviar Agora (IA)</strong> para emitir o relatório imediatamente e consultá-lo no histórico lateral.</li>
+            </ol>
+          </div>
+        </div>
+
+        <figure class="figure">
+          <img src="screenshots/12-periodic-reports-light.png" alt="Central de Relatórios Periódicos de Ativos com IA" loading="lazy" />
+          <figcaption class="figure-caption"><span>Central de Relatórios Periódicos de Ativos (Agendamentos, Histórico e Visualização)</span><span class="mono">POST /api/ai/periodic-report</span></figcaption>
+        </figure>
+      </article>
+
+      <!-- CHAPTER 05 -->
+      <article id="analista-ia" class="panel chapter" data-category="ai">
+        <div class="chapter-meta">
+          <span class="cat">INTELIGÊNCIA ARTIFICIAL</span> · <span>Normas: IAGS-04 / IAGS-08 / IAGS-09 / IAGS-15</span>
+        </div>
+        <h2>05. Analista IA Docked &amp; Laboratório de Telemetria SIEM OT</h2>
+        <p class="chapter-subtitle">Copiloto em streaming contextual e investigação correlacionada de eventos industriais</p>
+        <p class="chapter-summary">
+          O <strong>Analista IA</strong> pode ser aberto em qualquer tela pelo cabeçalho superior, mantendo contexto integral sobre o inventário OT, CVEs, logs SIEM e as 15 normas. Já o <strong>Lab de Telemetria OT</strong> oferece correlação estruturada de logs multi-fonte e diagnóstico profundo de ativos.
+        </p>
+
+        <div class="two-col">
+          <div class="col-block">
+            <h3>Capacidades de Investigação</h3>
+            <ul>
+              <li><strong>Streaming SSE com Citações Clicáveis:</strong> clique em qualquer código <code>IAGS-XX</code> ou tag de ativo nas respostas para abrir a norma ou o ativo.</li>
+              <li><strong>4 Cadeias Pré-Correlacionadas:</strong> sonda lateral P1 (<code>OWS-OP-012</code>), upload USB não autorizado (<code>EWS-ENG-004 → CLP-PROC-101</code>), comissionamento pendente (<code>IHM-LIN-207</code>) e patching/DRP (<code>SCADA-SRV-01</code>).</li>
+              <li><strong>Relatório Estruturado:</strong> classifica risco, causa raiz provável, linha do tempo correlacionada, raio de impacto Purdue e ações imediatas/CAB.</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Como Utilizar na Prática</h3>
+            <ol>
+              <li>Clique em <strong>Analista IA</strong> no topo direito para tirar dúvidas técnicas ou usar prompts rápidos recomendados.</li>
+              <li>Acesse <strong>IA · Logs &amp; Ativos</strong> no menu lateral para filtrar logs por fonte (SIEM, Firewall, PAM, PLC Audit, Endpoint, NTP) e rodar correlação IA.</li>
+              <li>Use <em>Continuar no Chat IA</em> a partir de qualquer diagnóstico para aprofundar medidas de contenção.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="figure-grid">
+          <figure class="figure">
+            <img src="screenshots/07-ai-telemetry-lab-dark.png" alt="Laboratório de Telemetria SIEM OT" loading="lazy" />
+            <figcaption class="figure-caption"><span>Lab de Telemetria OT &amp; Correlação SIEM</span><span class="mono">POST /api/ai/analyze</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="screenshots/09-ai-analyst-panel-dark.png" alt="Painel Analista IA Docked" loading="lazy" />
+            <figcaption class="figure-caption"><span>Painel Analista IA Ancorado (Streaming SSE)</span><span class="mono">POST /api/ai/chat</span></figcaption>
+          </figure>
+        </div>
+
+        <figure class="figure">
+          <img src="screenshots/08-ai-diagnostic-report-light.png" alt="Relatório de Diagnóstico Estruturado de IA" loading="lazy" />
+          <figcaption class="figure-caption"><span>Exemplo de Dossiê de Diagnóstico Estruturado gerado pela IA</span><span class="mono">JSON Schema Grounded</span></figcaption>
+        </figure>
+      </article>
+
+      <!-- CHAPTER 06 -->
+      <article id="simulador-impacto" class="panel chapter" data-category="operations">
+        <div class="chapter-meta">
+          <span class="cat">OPERAÇÃO &amp; SIMULAÇÃO</span> · <span>Normas: IAGS-03 / IAGS-11 / IAGS-13 / IAGS-14</span>
+        </div>
+        <h2>06. Simulador de Impacto de Mudanças &amp; Gerador de RFC OT-CAB (IA)</h2>
+        <p class="chapter-subtitle">Análise visual de propagação em camadas Purdue antes de intervir na planta</p>
+        <p class="chapter-summary">
+          Antes de atualizar firmware de CLP, reiniciar um servidor SCADA ou modificar regras de Firewall IDMZ, o Simulador exibe todos os ativos impactados direta e indiretamente, plantas afetadas, metas de RTO e requisitos obrigatórios do CAB — permitindo gerar o pacote completo de <strong>RFC &amp; Rollback com IA</strong>.
+        </p>
+
+        <div class="two-col">
+          <div class="col-block">
+            <h3>Recursos do Simulador</h3>
+            <ul>
+              <li><strong>5 Cenários de Intervenção:</strong> Lógica/Firmware, Patch/Reboot, Energia/Parada, Rede/Firewall e Falha/Crise.</li>
+              <li><strong>Tela Cheia (Maximize):</strong> expanda o grafo topológico para reuniões de CAB e apresentações executivas (<code>Esc</code> para sair).</li>
+              <li><strong>Gerador de RFC &amp; Rollback (IA):</strong> cria documento pronto com pré-requisitos, janela P6, critérios de reversão e exportação <code>.md</code>.</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Como Utilizar na Prática</h3>
+            <ol>
+              <li>Abra <strong>Simulador de Impacto</strong> no rail esquerdo e selecione o ativo industrial alvo.</li>
+              <li>Escolha o tipo de intervenção para visualizar o raio de explosão e as plantas afetadas.</li>
+              <li>Clique em <strong>Gerar RFC &amp; Rollback (IA)</strong> para baixar o pacote formal e registrar a RDM no Plano de Ação.</li>
+            </ol>
+          </div>
+        </div>
+
+        <figure class="figure">
+          <img src="screenshots/04-impact-simulator-light.png" alt="Simulador de Impacto de Mudanças OT" loading="lazy" />
+          <figcaption class="figure-caption"><span>Simulador de Impacto em Camadas Purdue + Gerador de RFC OT-CAB (IA)</span><span class="mono">POST /api/ai/rfc-draft</span></figcaption>
+        </figure>
+      </article>
+
+      <!-- CHAPTER 07 -->
+      <article id="inventario-ot" class="panel chapter" data-category="operations">
+        <div class="chapter-meta">
+          <span class="cat">OPERAÇÃO &amp; SIMULAÇÃO</span> · <span>Normas: IAGS-02 / IAGS-13 / IAGS-14</span>
+        </div>
+        <h2>07. Inventário de Ativos OT (CMDB) &amp; 6 Gates de Segurança</h2>
+        <p class="chapter-subtitle">Controle do ciclo de vida das 6 classes críticas de automação industrial</p>
+        <p class="chapter-summary">
+          Centraliza o cadastro de CLPs/Remotas, Servidores SCADA/Historiadores, IHMs, Estações de Engenharia, Infraestrutura de Rede Industrial, Nobreaks e Pacotes de Mercado, conciliando ERP ↔ CMDB ↔ PGA e validando interativamente os <strong>6 gates obrigatórios</strong> de cibersegurança.
+        </p>
+
+        <div class="two-col">
+          <div class="col-block">
+            <h3>Os 6 Gates Obrigatórios (IAGS-02)</h3>
+            <ul>
+              <li><strong>1. Homologação (IAGS-14):</strong> software e firmware aprovados pelo fabricante e engenharia.</li>
+              <li><strong>2. Troca de Senha Padrão (IAGS-08/09):</strong> eliminação de credenciais de fábrica e vínculo ao cofre PAM.</li>
+              <li><strong>3. Hardening OT (IAGS-13):</strong> portas/USB bloqueados e serviços desnecessários desativados.</li>
+              <li><strong>4. Scan de Vulnerabilidade (IAGS-10):</strong> avaliação passiva ou validada sem risco ao processo.</li>
+              <li><strong>5. Sincronismo ERP ↔ CMDB ↔ PGA:</strong> ativo reconciliado no inventário patrimonial e técnico.</li>
+              <li><strong>6. Logs no SIEM (IAGS-15):</strong> telemetria ativa com sincronismo NTP.</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Ações Interativas</h3>
+            <ol>
+              <li>Clique diretamente nos ícones dos 6 gates na tabela para aprovar/reprovar controles e atualizar o Dashboard em tempo real.</li>
+              <li>Cadastre novos equipamentos pelo formulário <em>Novo Ativo OT</em>.</li>
+              <li>Clique em <strong>Analisar com IA</strong> ou <strong>Correlacionar Logs</strong> em qualquer ativo para iniciar uma investigação focada.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 08 -->
+      <article id="conformidade-auditoria" class="panel chapter" data-category="governance">
+        <div class="chapter-meta">
+          <span class="cat">NORMAS &amp; AUDITORIA</span> · <span>Normas: IAGS-10 / IAGS-11 / IAGS-12</span>
+        </div>
+        <h2>08. Vulnerabilidades (GVT), Patching Seguro &amp; Simulador de Auditoria (IA)</h2>
+        <p class="chapter-subtitle">Gestão de CVEs por SLA, fluxo em 5 etapas, DRP/Física e prontidão ISA/IEC 62443</p>
+        <p class="chapter-summary">
+          Reúne a gestão técnica de vulnerabilidades (SLAs de <code>60d / 90d / 120d / 180d</code>), planos de ação/RDMs, perímetros físicos de salas de controle, metas RTO/RPO de continuidade (DRP) e o <strong>Simulador de Prontidão de Auditoria ISA/IEC 62443 com IA</strong>.
+        </p>
+
+        <div class="two-col">
+          <div class="col-block">
+            <h3>Regras de Segurança OT Embutidas</h3>
+            <ul>
+              <li><strong>Fluxo Seguro de Patching em 5 Etapas:</strong> Homologação Fabricante → Teste Off-line → Stand-by → Produção (RDM) → Mitigado.</li>
+              <li><strong>Exclusão de Pentest Ativo:</strong> preserva CLPs/Remotas e Nobreaks industriais contra varreduras invasivas (TDI/TDE).</li>
+              <li><strong>Simulador de Auditoria (IA):</strong> gera nota de prontidão (0–100), lacunas de evidência, perguntas prováveis de auditores e dossiê <code>.md</code>.</li>
+            </ul>
+          </div>
+          <div class="col-block">
+            <h3>Como Utilizar na Prática</h3>
+            <ol>
+              <li>Avance o estágio de remediação de cada CVE com 1 clique ou acione o botão <strong>IA</strong> na linha da CVE para parecer de risco.</li>
+              <li>Monitore Planos de Ação escalados à Segurança da Informação.</li>
+              <li>Execute <strong>Simular Auditoria (IA)</strong> antes de auditorias internas ou certificações ISA/IEC 62443.</li>
+            </ol>
+          </div>
+        </div>
+
+        <figure class="figure">
+          <img src="screenshots/06-compliance-audits-dark.png" alt="Vulnerabilidades, Patching Seguro e Simulador de Auditoria" loading="lazy" />
+          <figcaption class="figure-caption"><span>Gestão de Vulnerabilidades (GVT), Patching em 5 Etapas e Simulador de Auditoria IA</span><span class="mono">POST /api/ai/audit-readiness</span></figcaption>
+        </figure>
+      </article>
+
+      <!-- CHAPTER 09 -->
+      <article id="mapa-interacoes" class="panel chapter" data-category="governance">
+        <div class="chapter-meta">
+          <span class="cat">NORMAS &amp; AUDITORIA</span> · <span>Normas: IAGS-01 a IAGS-15</span>
+        </div>
+        <h2>09. Mapa de Interações, Matriz RACI, Comitê &amp; Workspaces de Normas</h2>
+        <p class="chapter-subtitle">Simulação animada entre os 15 procedimentos, papéis RACI e leitura/exportação normativa</p>
+        <p class="chapter-summary">
+          Permite compreender visualmente como os 15 procedimentos do IAGS conversam entre si em cenários reais (como resposta a incidentes SIEM ou remediação de CVE crítica), além de consultar a matriz RACI, sintetizar atas trimestrais do Comitê com IA e ler ou exportar o texto completo de cada procedimento.
+        </p>
+
+        <div class="figure-grid">
+          <figure class="figure">
+            <img src="screenshots/03-interaction-studio-dark.png" alt="Estúdio de Interações entre os 15 Procedimentos" loading="lazy" />
+            <figcaption class="figure-caption"><span>Mapa Animado de Interações entre os 15 Procedimentos</span><span class="mono">Cenários Ponta a Ponta</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="screenshots/05-procedure-detail-light.png" alt="Workspace Dedicado do Procedimento IAGS-03" loading="lazy" />
+            <figcaption class="figure-caption"><span>Workspace Dedicado de Norma (IAGS-03 Mudanças)</span><span class="mono">Exportação .md</span></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- CHAPTER 10: 15 NORMS CATALOG -->
+      <article id="normas-iags" class="panel chapter" data-category="governance">
+        <div class="chapter-meta">
+          <span class="cat">BIBLIOTECA NORMATIVA</span> · <span>Gaveta "15 Normas"</span>
+        </div>
+        <h2>10. Catálogo Completo das 15 Normas IAGS</h2>
+        <p class="chapter-subtitle">Todos os procedimentos estão disponíveis em PT, EN e ES na gaveta deslizante "15 Normas"</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Procedimento Normativo</th>
+                <th>Domínio de Governança</th>
+                <th>Foco Operacional</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono"><strong>IAGS-01</strong></td><td>Gerenciamento de Serviços da Automação</td><td>Governança &amp; Estratégia</td><td>Framework geral, comitê trimestral e indicadores</td></tr>
+              <tr><td class="mono"><strong>IAGS-02</strong></td><td>Gestão de Ativos de Automação</td><td>Ativos &amp; Configuração</td><td>6 classes críticas, 6 gates e conciliação ERP/CMDB</td></tr>
+              <tr><td class="mono"><strong>IAGS-03</strong></td><td>Gestão de Mudanças (GMUD / RDM)</td><td>Operação de Serviços</td><td>OT-CAB, janela P6, testes e plano de rollback</td></tr>
+              <tr><td class="mono"><strong>IAGS-04</strong></td><td>Gestão de Incidentes OT</td><td>Operação de Serviços</td><td>Triagem, contenção segura, escalonamento SI e RCA</td></tr>
+              <tr><td class="mono"><strong>IAGS-05</strong></td><td>Gestão de Catálogo de Serviços</td><td>Operação de Serviços</td><td>Serviços padronizados e SLAs de automação</td></tr>
+              <tr><td class="mono"><strong>IAGS-06</strong></td><td>Central de Serviços de Automação</td><td>Operação de Serviços</td><td>Ponto único de contato N1/N2/N3 industrial</td></tr>
+              <tr><td class="mono"><strong>IAGS-07</strong></td><td>Gestão de Solicitações de Serviço</td><td>Operação de Serviços</td><td>Requisições padrão sem risco ao processo produtivo</td></tr>
+              <tr><td class="mono"><strong>IAGS-08</strong></td><td>Gestão de Acesso Lógico (IAM OT)</td><td>Acessos &amp; Identidade</td><td>Privilégio mínimo, revisão periódica e desligamento</td></tr>
+              <tr><td class="mono"><strong>IAGS-09</strong></td><td>Gestão de Contas Privilegiadas (PAM)</td><td>Acessos &amp; Identidade</td><td>Cofre de senhas, sessões gravadas e aprovação JIT</td></tr>
+              <tr><td class="mono"><strong>IAGS-10</strong></td><td>Vulnerabilidades &amp; Conformidade Técnica</td><td>Defesa Cibernética</td><td>SLAs CVSS, patching 5 etapas e exclusão TDI/TDE</td></tr>
+              <tr><td class="mono"><strong>IAGS-11</strong></td><td>Continuidade da Infraestrutura Crítica (DRP)</td><td>Continuidade &amp; Proteção</td><td>Backups testados, metas RTO/RPO e planos de crise</td></tr>
+              <tr><td class="mono"><strong>IAGS-12</strong></td><td>Gestão de Segurança Física em Automação</td><td>Continuidade &amp; Proteção</td><td>Salas de controle, painéis elétricos e controle de acesso</td></tr>
+              <tr><td class="mono"><strong>IAGS-13</strong></td><td>Proteção &amp; Manutenção de Ativos Críticos</td><td>Continuidade &amp; Proteção</td><td>Hardening, proteção de portas/USB e manutenção segura</td></tr>
+              <tr><td class="mono"><strong>IAGS-14</strong></td><td>Homologação, Instalação e Atualização de Software</td><td>Ativos &amp; Configuração</td><td>Validação de fabricante e laboratório off-line</td></tr>
+              <tr><td class="mono"><strong>IAGS-15</strong></td><td>Gestão de Logs e Eventos de Segurança</td><td>Defesa Cibernética</td><td>Coleta SIEM, NTP sincronizado e retenção forense</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- CHAPTER 11: ARCHITECTURE & AI APIs -->
+      <article id="arquitetura-api" class="panel chapter" data-category="governance">
+        <div class="chapter-meta">
+          <span class="cat">ARQUITETURA &amp; SETUP</span> · <span>Express 4 + React 19 + Gemini API (Server-Side)</span>
+        </div>
+        <h2>11. Arquitetura Técnica, Endpoints de IA &amp; Execução Local</h2>
+        <p class="chapter-subtitle">Todas as chamadas de IA ocorrem no backend (server.ts) sem expor chaves no navegador</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Endpoint</th>
+                <th>Módulo na Interface</th>
+                <th>Formato &amp; Finalidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">GET /api/health</td><td>Sistema</td><td>Verifica saúde do servidor e disponibilidade da chave IA</td></tr>
+              <tr><td class="mono">POST /api/ai/chat</td><td>Analista IA (Docked)</td><td>Streaming SSE contextual com citações clicáveis</td></tr>
+              <tr><td class="mono">POST /api/ai/analyze</td><td>Lab de Telemetria OT</td><td>JSON estruturado para correlação SIEM e diagnóstico de ativos</td></tr>
+              <tr><td class="mono">POST /api/ai/insights</td><td>Dashboard · Insights &amp; GMUDs</td><td>Detecção proativa de riscos + propostas estruturadas de GMUD</td></tr>
+              <tr><td class="mono">POST /api/ai/periodic-report</td><td>Central de Relatórios Periódicos</td><td>Relatório executivo de ativos + despacho opcional Webhook HTTPS</td></tr>
+              <tr><td class="mono">POST /api/ai/rfc-draft</td><td>Simulador de Impacto</td><td>Pacote completo de RFC &amp; Rollback aderente ao OT-CAB</td></tr>
+              <tr><td class="mono">POST /api/ai/audit-readiness</td><td>Conformidade &amp; Auditorias</td><td>Simulação de auditoria ISA/IEC 62443 com score 0–100</td></tr>
+              <tr><td class="mono">POST /api/ai/committee-brief</td><td>Dashboard · Comitê</td><td>Síntese de ata trimestral pronta para arquivamento</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div class="col-block">
+            <h3>Execução em Desenvolvimento</h3>
+            <pre class="mono" style="margin:0; padding:12px; border:1px solid var(--border); background:var(--surface-alt); font-size:12px; overflow-x:auto;">npm install
+cp .env.example .env
+# Defina GEMINI_API_KEY no arquivo .env
+npm run dev
+# Acesse http://localhost:3000</pre>
+          </div>
+          <div class="col-block">
+            <h3>Validação &amp; Produção</h3>
+            <pre class="mono" style="margin:0; padding:12px; border:1px solid var(--border); background:var(--surface-alt); font-size:12px; overflow-x:auto;">npm run lint
+npm run build
+NODE_ENV=production npm start</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 12: FAQ -->
+      <article id="faq" class="panel chapter" data-category="governance">
+        <div class="chapter-meta">
+          <span class="cat">SUPORTE &amp; BOAS PRÁTICAS</span> · <span>Dúvidas Comuns</span>
+        </div>
+        <h2>12. Perguntas Frequentes (FAQ)</h2>
+
+        <details open>
+          <summary>As funcionalidades core funcionam mesmo sem chave de API de IA configurada?</summary>
+          <p>Sim. Todo o Dashboard Dinâmico, os 4 gráficos interativos com filtragem cruzada, o Mapa Purdue, o Inventário OT com 6 gates, o Simulador de Impacto, o Mapa de Interações, a Matriz RACI, o Manual Interativo e as 15 Normas em PT/EN/ES operam 100% de forma independente. A chave <code>GEMINI_API_KEY</code> habilita os 7 motores de IA.</p>
+        </details>
+        <details>
+          <summary>Como funciona a filtragem cruzada nos gráficos do Dashboard?</summary>
+          <p>Ao clicar em uma fatia do gráfico Donut de Postura da Frota ou em qualquer linha da tabela de 6 Classes Críticas, o IAGS aplica automaticamente o filtro correspondente na barra global, recalculando KPIs, Radar de 6 Gates, CVEs, Logs SIEM e Mapa Purdue. Clique novamente ou use "Limpar filtros" para retornar à frota completa.</p>
+        </details>
+        <details>
+          <summary>Como acessar o Manual Dinâmico diretamente dentro da aplicação?</summary>
+          <p>Clique no ícone de <strong>Manual Interativo</strong> no rail lateral esquerdo ou no botão <strong>Manual</strong> na barra superior. Dentro da ferramenta, todos os links do manual navegam ao vivo para abas, lentes do Dashboard, ativos no Simulador/Lab, normas específicas e Analista IA.</p>
+        </details>
+        <details>
+          <summary>Como exportar documentos para auditoria ou reuniões de diretoria?</summary>
+          <p>Você pode exportar procedimentos individuais ou o compêndio das 15 normas em <code>.md</code> pela gaveta <em>15 Normas</em>, baixar pacotes de RFC, Simulações de Auditoria e Atas do Comitê em <code>.md</code>, emitir Relatórios Periódicos em <code>.md</code>/<code>.html</code> ou baixar este Manual em HTML offline.</p>
+        </details>
+      </article>
+    </main>
+  </div>
+
+  <!-- Fullscreen Screenshot Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da imagem">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <footer>
+    IAGS v2.0 — Industrial Automation Governance Studio · Documentação Navegável Oficial · Alinhado à ISA/IEC 62443-2-1, ISO/IEC 27001 e ITIL v4
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Theme Persistence
+      const themeBtn = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('iags-manual-theme') || 'dark';
+      function applyTheme(mode) {
+        document.body.dataset.theme = mode;
+        themeBtn.textContent = mode === 'dark' ? 'Tema Claro' : 'Tema Escuro';
+        try { localStorage.setItem('iags-manual-theme', mode); } catch (e) {}
+      }
+      applyTheme(savedTheme);
+      themeBtn.addEventListener('click', () => {
+        applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // 2. Live Search & Category Filtering
+      const searchInput = document.getElementById('globalSearch');
+      const catButtons = Array.from(document.querySelectorAll('[data-cat]'));
+      const chapters = Array.from(document.querySelectorAll('article.chapter'));
+      const emptyState = document.getElementById('emptyState');
+      const visibleCounter = document.getElementById('visibleCounter');
+      const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+      let activeCat = 'all';
+
+      function filterChapters() {
+        const term = searchInput.value.trim().toLowerCase();
+        let shown = 0;
+        chapters.forEach((ch) => {
+          const catMatch = activeCat === 'all' || ch.dataset.category === activeCat;
+          const textMatch = !term || ch.textContent.toLowerCase().includes(term);
+          const visible = catMatch && textMatch;
+          ch.style.display = visible ? '' : 'none';
+          if (visible) shown += 1;
+        });
+        emptyState.style.display = shown === 0 ? 'block' : 'none';
+        visibleCounter.textContent =
+          shown === chapters.length
+            ? `Exibindo todos os ${chapters.length} capítulos`
+            : `Exibindo ${shown} de ${chapters.length} capítulos`;
+      }
+
+      searchInput.addEventListener('input', filterChapters);
+      catButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          catButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          filterChapters();
+        });
+      });
+      clearFiltersBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeCat = 'all';
+        catButtons.forEach((b) => b.classList.toggle('active', b.dataset.cat === 'all'));
+        filterChapters();
+      });
+      filterChapters();
+
+      // 3. Interactive Role Playbooks with Local Progress Persistence
+      const PLAYBOOKS = {
+        ciso: {
+          focus: 'Foco executivo: postura dos 6 gates, tendências de 12 meses, propostas de GMUD e relatórios periódicos.',
+          steps: [
+            { id: 'gh-ciso-1', title: 'Revisar Radar 6-Gates & Pulso 12M', desc: 'Identifique o gate mais frágil da frota e filtre classes críticas no Dashboard.', href: '#graficos-dinamicos', link: 'Ver Cap. 02' },
+            { id: 'gh-ciso-2', title: 'Gerar Insights Proativos & Propostas de GMUD', desc: 'Priorize riscos de ativos e logs antes da reunião semanal do OT-CAB.', href: '#insights-gmud', link: 'Ver Cap. 03' },
+            { id: 'gh-ciso-3', title: 'Agendar & Disparar Relatório Periódico', desc: 'Configure envio semanal por webhook HTTPS, e-mail digest ou pacote HTML/MD.', href: '#relatorios-periodicos', link: 'Ver Cap. 04' },
+            { id: 'gh-ciso-4', title: 'Sintetizar Ata do Comitê Trimestral com IA', desc: 'Consolide indicadores e escalonamentos para retenção normativa de 3 anos.', href: '#dashboard', link: 'Ver Cap. 01' }
+          ]
+        },
+        soc: {
+          focus: 'Foco SOC/NOC: detecção por camada Purdue, correlação SIEM multi-fonte e contenção IAGS-04 / IAGS-15.',
+          steps: [
+            { id: 'gh-soc-1', title: 'Inspecionar ativos suspeitos no Mapa Purdue', desc: 'Clique em OWS-OP-012 ou EWS-ENG-004 para revisar gates e logs recentes.', href: '#dashboard', link: 'Ver Cap. 01' },
+            { id: 'gh-soc-2', title: 'Correlacionar cadeia no Lab de Telemetria SIEM', desc: 'Cruze eventos SIEM, Firewall IDMZ, PAM e Auditoria de CLP com IA.', href: '#analista-ia', link: 'Ver Cap. 05' },
+            { id: 'gh-soc-3', title: 'Consultar SLAs de contenção (IAGS-04 / IAGS-15)', desc: 'Valide papéis de resposta e requisitos de retenção forense de logs.', href: '#normas-iags', link: 'Ver Cap. 10' },
+            { id: 'gh-soc-4', title: 'Aprofundar investigação no Analista IA Docked', desc: 'Solicite medidas seguras de isolamento sem interromper a operação da planta.', href: '#analista-ia', link: 'Ver Cap. 05' }
+          ]
+        },
+        engineer: {
+          focus: 'Foco Engenharia OT: simulação de impacto antes de mudanças, RFC/Rollback OT-CAB, 6 gates e patching seguro.',
+          steps: [
+            { id: 'gh-eng-1', title: 'Simular raio de explosão no Simulador de Impacto', desc: 'Verifique plantas afetadas e metas RTO antes de alterar CLPs ou SCADA.', href: '#simulador-impacto', link: 'Ver Cap. 06' },
+            { id: 'gh-eng-2', title: 'Gerar pacote RFC & Rollback com IA', desc: 'Obtenha checklist pré-mudança, janela P6 e critérios de reversão (IAGS-03).', href: '#simulador-impacto', link: 'Ver Cap. 06' },
+            { id: 'gh-eng-3', title: 'Validar os 6 gates no Inventário OT (CMDB)', desc: 'Confirme homologação, hardening, senhas e envio de logs ao SIEM.', href: '#inventario-ot', link: 'Ver Cap. 07' },
+            { id: 'gh-eng-4', title: 'Conduzir patching seguro em 5 etapas', desc: 'Avance homologação, laboratório off-line e stand-by antes da produção.', href: '#conformidade-auditoria', link: 'Ver Cap. 08' }
+          ]
+        },
+        auditor: {
+          focus: 'Foco Auditoria ISA/IEC 62443: pontuação de prontidão, evidências faltantes, matriz RACI e exportação normativa.',
+          steps: [
+            { id: 'gh-aud-1', title: 'Executar Simulador de Prontidão de Auditoria (IA)', desc: 'Avalie score 0–100, lacunas de evidência e perguntas críticas prováveis.', href: '#conformidade-auditoria', link: 'Ver Cap. 08' },
+            { id: 'gh-aud-2', title: 'Auditar donos e aprovadores na Matriz RACI', desc: 'Valide governança entre Automação, TI, Operação e Segurança da Informação.', href: '#mapa-interacoes', link: 'Ver Cap. 09' },
+            { id: 'gh-aud-3', title: 'Revisar mapa de interações entre as 15 normas', desc: 'Confirme entradas, saídas e controles integrados ponta a ponta.', href: '#mapa-interacoes', link: 'Ver Cap. 09' },
+            { id: 'gh-aud-4', title: 'Exportar compêndio normativo completo (.md)', desc: 'Baixe as 15 normas traduzidas para compor o dossiê formal de auditoria.', href: '#normas-iags', link: 'Ver Cap. 10' }
+          ]
+        }
+      };
+
+      let checks = {};
+      try { checks = JSON.parse(localStorage.getItem('iags-manual-gh-checks') || '{}'); } catch (e) {}
+      let currentRole = 'ciso';
+      const roleButtons = Array.from(document.querySelectorAll('[data-role]'));
+      const roleFocusEl = document.getElementById('roleFocus');
+      const roleProgressEl = document.getElementById('roleProgress');
+      const playbookStepsEl = document.getElementById('playbookSteps');
+
+      function renderPlaybook() {
+        const pb = PLAYBOOKS[currentRole];
+        roleFocusEl.textContent = pb.focus;
+        const doneCount = pb.steps.filter((s) => checks[s.id]).length;
+        roleProgressEl.textContent = `${doneCount}/${pb.steps.length} concluídos`;
+        playbookStepsEl.innerHTML = '';
+
+        pb.steps.forEach((step, idx) => {
+          const isDone = Boolean(checks[step.id]);
+          const card = document.createElement('div');
+          card.className = 'step-card' + (isDone ? ' done' : '');
+          card.innerHTML = `
+            <div class="step-top">
+              <input class="step-check" type="checkbox" ${isDone ? 'checked' : ''} aria-label="${step.title}" />
+              <div>
+                <div class="mono" style="font-size:11px; color:var(--muted);">0${idx + 1}</div>
+                <h4 class="step-title">${step.title}</h4>
+                <p class="step-desc">${step.desc}</p>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <a class="btn" style="height:30px; padding:0 10px;" href="${step.href}">${step.link} →</a>
+            </div>
+          `;
+          const cb = card.querySelector('input');
+          cb.addEventListener('change', () => {
+            checks[step.id] = cb.checked;
+            try { localStorage.setItem('iags-manual-gh-checks', JSON.stringify(checks)); } catch (e) {}
+            renderPlaybook();
+          });
+          playbookStepsEl.appendChild(card);
+        });
+      }
+
+      roleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentRole = btn.dataset.role;
+          roleButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          renderPlaybook();
+        });
+      });
+      renderPlaybook();
+
+      // 4. Scroll-Spy TOC Highlighting
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const observedSections = tocLinks
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = '#' + entry.target.id;
+                tocLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === id));
+              }
+            });
+          },
+          { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 }
+        );
+        observedSections.forEach((sec) => observer.observe(sec));
+      }
+
+      // 5. Image Lightbox Zoom
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      document.querySelectorAll('.figure img').forEach((img) => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add('open');
+        });
+      });
+      lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') lightbox.classList.remove('open');
+      });
+    })();
+  </script>
+</body>
+</html>
